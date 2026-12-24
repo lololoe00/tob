@@ -1,0 +1,65 @@
+name: Auto-sync tobiphone (no-login)
+
+# 每 6 小时从官网抓最新版，打上免登录补丁后覆盖根目录 index.html；
+# main 分支变化后，本仓库已启用的 GitHub Pages 会自动重新部署。
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # UTC，即北京时间 08:00 / 14:00 / 20:00 / 02:00
+  workflow_dispatch:        # 也可在 Actions 页面手动触发
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tob-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest from tobiphone.cn
+        run: |
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 180 \
+            -A 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36' \
+            'https://tobiphone.cn/' -o /tmp/source.html
+
+      - name: Apply no-login patch to index.html
+        run: |
+          python3 scripts/patch.py /tmp/source.html index.html
+          rm -f /tmp/source.html
+          VER="$(python3 -c "import re; m=re.search(r\"window.XJT_APP_VER='([^']+)'\", open('index.html',encoding='utf-8').read()); print(m.group(1) if m else 'unknown')")"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "官网内容与当前 index.html 一致（版本 ${VER}），无需更新"
+          else
+            git commit -m "chore: sync tobiphone ${VER} (no-login)"
+            git push
+            echo "已更新到 ${VER}，GitHub Pages 将自动重新部署"
+          fi
+
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BODY="自动同步失败：可能是官网临时不可达，或官网改版导致补丁锚点失效。请查看 Actions 日志；若确为改版，请更新 scripts/patch.py 后重新运行。"
+          OPEN="$(gh issue list --state open --search 'in:title "[自动同步失败]"' --json number --jq '.[0].number // empty')"
+          if [ -n "$OPEN" ]; then
+            gh issue comment "$OPEN" --body "$BODY"
+          else
+            gh issue create --title '[自动同步失败] 官网改版或不可达' --body "$BODY"
+          fi
