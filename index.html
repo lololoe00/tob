@@ -1318,7 +1318,7 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .dk-card-rm{left:-6px!important;top:-6px!important;width:20px;height:20px;line-height:1;font-size:14px;
     display:none;place-items:center;padding:0;box-sizing:border-box;
     background:rgba(52,52,54,.95);border:2px solid rgba(255,255,255,.95);box-shadow:0 2px 9px rgba(0,0,0,.32);
-    transform:translateZ(0)}
+    transform:translateZ(0);z-index:30;pointer-events:auto;touch-action:manipulation}
   .desk.editing .dk-card-rm{display:grid}
   .dk-removed{display:none!important}
   /* 卡片插件：跨两列的灰阶毛玻璃小组件（iOS 透明质感，透出主界面） */
@@ -1719,6 +1719,17 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .dkc-grp-hd b{font-size:12px;letter-spacing:.02em;color:var(--ink,#3a3a3a)}
   .dkc-grp-hd span{font-family:Georgia,serif;font-size:9px;letter-spacing:.1em;color:#a0a0a0}
   .dkc-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+  .dkc-pick button{min-width:0;overflow:hidden;align-items:stretch!important;text-align:left!important}
+  .dkc-live{position:relative;width:100%;height:92px;border-radius:13px;overflow:hidden;background:rgba(242,242,244,.86);border:1px solid rgba(0,0,0,.06);pointer-events:none}
+  .dkc-live .dk-card{position:absolute!important;left:0!important;top:0!important;margin:0!important;transform-origin:0 0!important;box-shadow:none!important;pointer-events:none!important}
+  .dkc-live.sz22 .dk-card{width:200%;height:184px!important;min-height:184px!important;transform:scale(.5)}
+  .dkc-live.sz24{height:124px}.dkc-live.sz24 .dk-card{width:200%;height:248px!important;min-height:248px!important;transform:scale(.5)}
+  .dkc-live.sz42 .dk-card,.dkc-live.sz44 .dk-card{width:142.86%;height:131px!important;min-height:131px!important;transform:scale(.7)}
+  .dkc-live.sz44{height:112px}.dkc-live.sz44 .dk-card{height:160px!important;min-height:160px!important}
+  .dkc-live .dk-card-rm,.dkc-live .dk-pal{display:none!important}
+  .dkc-card-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px;width:100%}
+  .dkc-card-meta b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dkc-footprint{flex:none;font-size:9px;font-weight:600;color:#777;background:#f0f0f2;border-radius:999px;padding:3px 6px}
   .dkc-pick button{border:1px solid #e9e9eb;background:#fff;border-radius:14px;padding:14px 8px;
     display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
   .dkc-pick button:active{background:#f5f5f6}
@@ -1772,6 +1783,34 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .dkc-pi-social::before{content:'';position:absolute;left:6px;top:9px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #f4f4f4;z-index:1}
   .dkc-pi-bigclock{position:relative;background:linear-gradient(160deg,#fafafa,#eaeaea)}
   .dkc-pi-bigclock::after{content:'12:45';position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:11px;font-weight:700;color:#3a3a3a}
+  /* 仿 Ins 聊天、点赞评论组件 */
+  .dk-card-dmthread .nw-dm{height:100%;display:flex;flex-direction:column;position:relative;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.72)}
+  .nw-dm-hd{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.06)}
+  .nw-dm-av{width:28px;height:28px;border-radius:50%;padding:2px;flex:0 0 auto;background:linear-gradient(135deg,#f09433,#dc2743,#bc1888)}
+  .nw-dm-av .cp-box,.nw-dm-mini .cp-box,.nw-dm1-av .cp-box{width:100%;height:100%;border-radius:50%}.nw-dm-av img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+  .nw-dm-hd .who{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}.nw-dm-hd .who b{font-size:10.5px;color:var(--dpc-text,#3a3a3a)}.nw-dm-hd .who span{font-size:8px;color:#9a9a9a}.nw-dm-hd .more{font-size:14px;color:#8a8a8a;letter-spacing:1px;line-height:1}
+  .nw-dm-body{flex:1;min-height:0;padding:8px 12px;display:flex;flex-direction:column;gap:5px;overflow:hidden}.nw-dm-row{display:flex;align-items:flex-end;gap:6px}.nw-dm-row.out{justify-content:flex-end}
+  .nw-dm-mini{width:20px;height:20px;border-radius:50%;flex:0 0 auto;overflow:hidden;background:#eee}.nw-dm-mini img{width:100%;height:100%;object-fit:cover;display:block}.nw-dm-col{display:flex;flex-direction:column;max-width:80%}
+  .nw-dm-bub{padding:6px 10px;border-radius:16px;background:#f0f0f2;color:#3a3a3a;font-size:9.5px;line-height:1.4;border-bottom-left-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.05)}.nw-dm-row.out .nw-dm-bub{background:linear-gradient(135deg,#f58529,#dd2a7b 60%,#8134af);color:#fff;border-radius:16px;border-bottom-right-radius:5px;box-shadow:0 3px 8px rgba(221,42,123,.22)}
+  .nw-dm-photo{width:96px;height:48px;border-radius:12px;border-bottom-left-radius:4px;overflow:hidden}.nw-dm-photo .cp-box{width:100%;height:100%;border-radius:0}.nw-dm-time{font-size:7px;color:#a4a4a8;margin-top:2px;padding-left:2px}.nw-dm-row.out .nw-dm-time{text-align:right;padding-left:0;padding-right:2px}
+  .nw-dm-ft{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid rgba(0,0,0,.06)}.nw-dm-input{flex:1;border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:6px 12px;font-size:9.5px;color:#9a9a9a;background:rgba(255,255,255,.85)}.nw-dm-ico{width:20px;height:20px;flex:0 0 auto;color:#6a6a6a;display:grid;place-items:center}.nw-dm-ico svg{width:15px;height:15px}
+  .dk-card-dmbubble .nw-dm1{height:100%;display:flex;align-items:center;justify-content:center;gap:11px;padding:0 16px}.nw-dm1-av{width:44px;height:44px;border-radius:50%;padding:2.5px;flex:0 0 auto;background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);box-shadow:0 3px 10px rgba(0,0,0,.12)}.nw-dm1-av img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+  .nw-dm1-wrap{display:flex;flex-direction:column;gap:5px;max-width:235px}.nw-dm1-bub{position:relative;padding:13px 16px;border-radius:18px;background:#f1f1f3;border-bottom-left-radius:6px;font-size:12px;line-height:1.5;color:#3a3a3a;box-shadow:0 4px 12px rgba(24,24,32,.07),inset 0 1px 0 #fff}.nw-dm1-react{position:absolute;right:-6px;bottom:-9px;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:999px;padding:2px 7px;font-size:9px;color:#e1306c;box-shadow:0 2px 6px rgba(0,0,0,.12)}.nw-dm1-time{font-size:8px;color:#a0a0a4;padding-left:4px}
+  .dk-card-igstatus .nw-igb{height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 18px}.nw-igb-top{display:flex;align-items:center;gap:6px}.nw-igb-top .ct-txt{font-size:10.5px;color:#4a4a4a}.nw-igb-ico{width:18px;height:18px;display:grid;place-items:center;flex:0 0 auto}.nw-igb-ico svg{width:17px;height:17px}.nw-igb-heart{color:#e1306c}.nw-igb-heart svg{fill:#e1306c;stroke:#e1306c}.nw-igb-gap{width:10px}.nw-igb-bm{margin-left:auto}
+  .nw-igb-likers{display:flex;align-items:center;gap:8px;font-size:9px;color:#8a8a8e}.nw-igb-avs{display:flex;padding-left:2px}.nw-igb-avs .cp-box{width:20px;height:20px;border-radius:50%;border:1.5px solid #fff;margin-left:-5px;overflow:hidden;background:#eee;flex:0 0 auto}.nw-igb-avs .cp-box:first-child{margin-left:0}.nw-igb-avs img{width:100%;height:100%;object-fit:cover;display:block}
+  .nw-igb-input{display:flex;align-items:center;gap:8px;border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:8px 12px;background:rgba(255,255,255,.75)}.nw-igb-input .ct-txt{flex:1;font-size:10px;color:#9a9a9a}.nw-igb-send{font-size:12px;color:#6a6a6a}
+  .dk-card-dmtext .nw-dmt{height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 12px}.nw-dmt-row{display:flex;align-items:center;gap:7px}.nw-dmt-row.out{justify-content:flex-end}.nw-dmt-av{width:22px;height:22px;border-radius:50%;flex:0 0 auto;overflow:hidden;background:#eee}.nw-dmt-av .cp-box{width:100%;height:100%;border-radius:50%}.nw-dmt-col{display:flex;flex-direction:column;max-width:90%}
+  .nw-dmt-bub{padding:9px 13px;border-radius:17px;background:#f0f0f2;color:#3a3a3a;font-size:10.5px;line-height:1.45;white-space:nowrap;border-bottom-left-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.05)}.nw-dmt-row.out .nw-dmt-bub{background:#1c1c1e;color:#fff;border-radius:17px;border-bottom-right-radius:5px;box-shadow:0 3px 9px rgba(0,0,0,.16)}.nw-dmt-time{font-size:7.5px;color:#a4a4a8;margin-top:3px;padding-left:2px}.nw-dmt-row.out .nw-dmt-time{text-align:right;padding-left:0;padding-right:2px}
+  .desk-grid .dk-card.dk-card-igaction,.desk-grid .dk-card.dk-card-iginput{display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}.dk-card-igaction .nw-iga{width:calc(100% - 24px);height:42px;display:flex;align-items:center;gap:9px;padding:0 18px;background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:8px;box-shadow:0 3px 12px rgba(24,24,32,.06)}.dk-card-igaction .nw-iga .ct-txt{font-size:12px;color:#3a3a3a}.dk-card-igaction .nw-iga .nw-igb-ico{width:22px;height:22px}.dk-card-igaction .nw-iga .nw-igb-ico svg{width:21px;height:21px}.dk-card-igaction .nw-iga .nw-igb-gap{width:16px}
+  .dk-card-iginput .nw-igi{width:calc(100% - 8px);height:52px;display:flex;align-items:center}.dk-card-iginput .nw-igb-input{width:100%;height:100%;padding:0 20px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,.05);box-shadow:0 3px 12px rgba(24,24,32,.06)}.dk-card-iginput .nw-igb-input .ct-txt{font-size:13px;color:#9a9a9a}.dk-card-iginput .nw-igb-send svg{width:19px;height:19px}
+  .desk-grid .dk-card.dk-card-quote,.desk-grid .dk-card.dk-card-toy,.desk-grid .dk-card.dk-card-pola,.desk-grid .dk-card.dk-card-cam,.desk-grid .dk-card.dk-card-bigclock,.desk-grid .dk-card.dk-card-dmbubble,.desk-grid .dk-card.dk-card-dmtext{background:transparent;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}.desk-grid .dk-card-bigclock .dkc-time{font-family:"Times New Roman",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+  .desk-grid .dk-card-quote .nw-q2-paper{padding:12px 10px 10px;box-shadow:0 12px 26px rgba(24,24,32,.11),0 2px 6px rgba(24,24,32,.06),inset 0 1px 0 #fff}.desk-grid .dk-card-quote .nw-q2-paper p{font-size:14px;letter-spacing:.02em}.desk-grid .dk-card-quote .nw-tape{top:4px;width:58px;height:14px;background:rgba(224,224,227,.88)}.desk-grid .dk-card-toy .nw-tp{box-shadow:4px 9px 20px rgba(24,24,32,.17),inset 0 1px 0 #fff}
+  .desk-grid .dk-card-pola .nw-dc-body{box-shadow:4px 9px 20px rgba(24,24,32,.13),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 5px rgba(0,0,0,.04)}.desk-grid .dk-card-pola .nw-dc-print{box-shadow:3px 7px 16px rgba(24,24,32,.16)}.desk-grid .dk-card-cam .nw-ins{border-radius:15px;border:1px solid rgba(255,255,255,.55);box-shadow:0 14px 30px rgba(24,24,32,.18),0 3px 8px rgba(24,24,32,.08)}
+  .desk-grid .dk-card-pola .nw-dc-cap{white-space:nowrap;font-size:7px;letter-spacing:.1em}.desk-grid .dk-card-cam .nw-ins-reply{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 10px;font-size:9.5px}.desk-grid .dk-card-cam .nw-ins-hd{gap:5px;left:9px;right:9px}.desk-grid .dk-card-cam .nw-ins-hd b{font-size:10px}.desk-grid .dk-card-cam .nw-ins-av{width:22px;height:22px}
+  .desk-grid .dk-card-instax,.desk-grid .dk-card-mp3,.desk-grid .dk-card-pola,.desk-grid .dk-card-cam{height:228px!important;min-height:228px!important;margin-bottom:64px}.desk-grid .dk-card-instax .nw-ix-bar{height:44px}.desk-grid .dk-card-instax .nw-ix-paper{margin:-3px 13px 0;padding:11px 10px 8px}.desk-grid .dk-card-instax .nw-ix-cap{padding-top:6px;font-size:8px}
+  .desk-grid .dk-card-mp3 .nw-mp3{gap:8px}.desk-grid .dk-card-mp3 .nw-mp3-screen{padding:9px 11px;gap:4px}.desk-grid .dk-card-mp3 .nw-eq{height:20px}.desk-grid .dk-card-mp3 .nw-mp3-time{margin-top:-1px}.desk-grid .dk-card-mp3 .nw-mp3-prog{margin-top:0}.desk-grid .dk-card-mp3 .nw-mp3-ctl{gap:4px;padding:0 2px}.desk-grid .dk-card-mp3 .nw-mp3-play{width:40px;height:40px;flex:0 0 auto}.desk-grid .dk-card-mp3 .nw-ab{gap:6px}.desk-grid .dk-card-mp3 .nw-ab i{width:20px;height:20px}
+  .desk-grid .dk-card-pola .nw-dcam{gap:5px}.desk-grid .dk-card-pola .nw-dc-body{padding:9px;gap:6px}.desk-grid .dk-card-pola .nw-dc-screen{min-height:52px}.desk-grid .dk-card-pola .nw-dc-keys{padding:0 2px}.desk-grid .dk-card-pola .nw-dc-key{width:20px;height:20px}.desk-grid .dk-card-pola .nw-dc-out{gap:3px}.desk-grid .dk-card-pola .nw-dc-print{height:54px;padding:4px 4px 10px}
+  .desk-grid .dk-card-social .nw-social{gap:9px}.desk-grid .dk-card-social .nw-so-cover{height:auto;flex:1 1 auto;min-height:116px;max-height:134px}.desk-grid .dk-card-social .nw-so-profile{margin-top:-18px;padding:0 12px;gap:9px}.desk-grid .dk-card-social .nw-so-av{width:40px;height:40px}.desk-grid .dk-card-social .nw-so-bio{margin:0 12px;font-size:9.5px;line-height:1.5}.desk-grid .dk-card-social .nw-so-stats{padding:8px 12px;gap:22px;border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.05)}.desk-grid .dk-card-social .nw-so-tabs{padding:8px 12px 0}
   /* 分页点只跟 dock 的相对位置有关：固定在 dock 上方 8px，不随屏高变化 */
   .dk{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;color:inherit;
     user-select:none;-webkit-user-select:none;touch-action:none;position:relative}
@@ -11155,6 +11194,10 @@ button svg.ui-ic, .jbtn svg.ui-ic, .btn svg.ui-ic{vertical-align:-0.16em}
 
   .fm-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .fm-list{padding:10px 14px calc(118px + var(--safe-b));display:flex;flex-direction:column;gap:9px}
+  .fm-feed-filters{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}
+  .fm-feed-filters::-webkit-scrollbar{display:none}
+  .fm-feed-filter{flex:0 0 auto;border:1px solid var(--fm-line);border-radius:999px;background:var(--fm-paper);color:var(--fm-ink2);padding:6px 10px;font:inherit;font-size:11px;cursor:pointer}
+  .fm-feed-filter.on{background:var(--fm-ink);border-color:var(--fm-ink);color:#fff}
 
   /* 帖子卡：简洁线框（去渐变、去填充） */
   .fm-card{
@@ -11259,6 +11302,11 @@ button svg.ui-ic, .jbtn svg.ui-ic, .btn svg.ui-ic{vertical-align:-0.16em}
   .fm-f-sep{display:flex;align-items:center;gap:8px;margin:16px 16px 2px;font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--fm-ink3)}
   .fm-f-sep::before,.fm-f-sep::after{content:"";flex:1;height:1px;background:var(--fm-line)}
   .fm-d-end{text-align:center;font-size:10.5px;color:var(--fm-ink3);letter-spacing:1.2px;padding:18px 0 calc(10px + var(--safe-b))}
+  .fm-updates{margin:12px 14px 2px;border-left:2px solid var(--fm-ink);padding-left:11px}
+  .fm-update{padding:9px 0;border-bottom:1px dashed var(--fm-line);font-size:12.5px;line-height:1.7;color:var(--fm-ink)}
+  .fm-update:last-child{border-bottom:0}.fm-update b{display:block;font-size:10px;color:var(--fm-ink3);margin-bottom:2px}
+  .fm-more-btn{width:calc(100% - 28px);margin:10px 14px 0;border:1px dashed var(--fm-line);border-radius:11px;background:var(--fm-bg2);color:var(--fm-ink2);padding:9px;font:inherit;font-size:11.5px;cursor:pointer}
+  .fm-more-btn:disabled{opacity:.55}
 
   /* 回复栏 */
   .fm-replybar{
@@ -18394,8 +18442,8 @@ img.ph-prof-av{display:block}
 </div>
 <script>
 /* 版本与更新内容：更新弹窗、关于与更新、公众号「小手机情报局」共用这一份 */
-window.XJT_APP_VER='1.1.122';
-window.XJT_RELEASES=[{v:'1.1.122',d:'2026-12-24',t:'角色相簿与聊天背景',k:'头像 · 背景 · 心声翻译',brief:['相簿顶部左右滑动选择角色，上传头像后可按人设自动更换。'],items:['聊天设置可分别更换聊天背景和顶栏图片。','普通心声和状态面板跟随翻译目标语言。外语内容在查看时自动调用翻译接口，可能产生费用。']},{v:'1.1.121',d:'2026-12-24',t:'设置与世界书显示调整',k:'字号 · 书架',brief:['缩小恢复字号按钮，书架英文标题随可用宽度缩放。'],items:['优化窄屏和大字号下的排版。']},{v:'1.1.120',d:'2026-12-24',t:'角色表达调整',k:'人设 · 世界书',brief:['线上、心声和线下按人设与关系决定语气和情绪强度。'],items:['保留符合角色的反问、调侃与内外反差，自定义心声规则继续生效。']},{v:'1.1.119',d:'2026-12-24',t:'聊天与线下互动调整',k:'世界书 · 心声 · 邀请',brief:['调整日常语气和心声，减少无依据的揣测与反问。'],items:['连同记忆清空后，本会话不再自动引用清空前的线下记录，线下存档保留。','优化世界书触发、情侣空间邀请识别和回复格式兼容，增加线下回复篇幅余量。']},{v:'1.1.118',d:'2026-12-24',t:'登录提示修复',k:'小屏适配',brief:['登录长提示自动换行，左右保留空隙。'],items:['修复旧账号升级提示超出屏幕的问题。']},{v:'1.1.117',d:'2026-12-24',t:'约会同行与店铺修复',k:'同行钱包 · 记忆 · 行程',brief:['角色请客和离店记忆跟随实际同行角色，切换店铺时忽略迟到的回复。'],items:['约会对话、点单与行程总结支持生活独立接口。','修复行程总结返回后写错角色的问题。']},{v:'1.1.116',d:'2026-12-24',t:'桌面美化预设修复',k:'导入后另存 · 卡片恢复',brief:['从磨砂切换到新拟态后，预设栏随桌面同步更新。'],items:['勾选保存布局时一并保存已摆放的卡片模板和照片。','预设写入完成后再提示保存成功。']},{v:'1.1.115',d:'2026-12-24',t:'旧版桌面美化包兼容修复',k:'桌面类型 · 布局 · 底栏',brief:['旧版自由布局美化包可在导入时切换到新拟态桌面。'],items:['导入自由布局后显示第一页，恢复方案中指定的图标。','兼容旧方案底栏中的 3Ds 图标。']},{v:'1.1.114',d:'2026-12-24',t:'圣诞灰白信纸',k:'平安夜 · 圣诞节',brief:['平安夜和圣诞节的来信换成灰白信纸。'],items:['拆信和重读使用同款信纸，保留灰色信封与红色火漆。']},{v:'1.1.113',d:'2026-12-24',t:'线下心声入口修复',k:'立即见面 · 剧情剧场',brief:['进入线下故事后，点击顶部或对话旁的角色头像都可以查看心声。'],items:['点击对话正文仍可打开消息操作，封面头像仍用于切换角色。','线下心声卡片重新生成时读取当前剧情。']},{v:'1.1.112',d:'2026-12-24',t:'心声触发与保存修复',k:'自动补算 · 手动刷新',brief:['修复普通心声重新推算后没有更新的问题。','连续聊天时按当前会话的轮数触发心声。'],items:['修复上一轮仍在推算时漏掉新一轮心声的问题。','线下心声支持消息独立接口，关闭自动推算后仍可手动刷新。']},{v:'1.1.111',d:'2026-12-24',t:'我们之间 · 手账与种花',k:'手账装饰 · 自动浇水',brief:['TA 来写会显示进度，贴上便签和装饰，页面放满后自动开新页。','已加入空间的角色每天首次进入种花页时自动浇一次水。'],items:['在纸张空白处左右滑动可翻页，手账最多保留 100 页。','已开花或 TA 当天已浇过水时跳过自动浇水。']},{v:'1.1.110',d:'2026-12-24',t:'显示设置与资料保护',k:'显示与控制 · 备份检查',brief:['全局字号、全屏显示、显示状态栏和悬浮控制台集中到显示与控制。','保留聊天、线下剧场和桌面美化，移除功能页 CSS 编辑器。'],items:['整包导入前检查设置、角色和身份资料。','本机数据库暂时无法读取时暂停启动，避免写入默认资料。']},{v:'1.1.109',d:'2026-12-24',t:'桌面图标与显示设置',k:'透明图标 · 独立底栏 · 全局字号',brief:['第一套桌面可调图标大小、圆角、底色、透明度与阴影。','设置内可调整字号，支持的浏览器可进入全屏。'],items:['修复内置风格颜色被覆盖、批量换图后底栏未刷新。','底栏可直接上传图片、调节透明度或分离显示。']},{v:'1.1.108',d:'2026-12-24',t:'功能页美化与文风调整',k:'分页面美化 · 番外续写 · 剧情连贯',brief:['导入备份时可选择只合并身份资料。','新增功能页 CSS 编辑器，区分番外、剧情剧场、立即见面与深渊回廊。'],items:['保留暂时读不到的头像和锁脸图片引用，设置存储失败时提醒。','线下按当前协议排版，剧本隔离日常聊天，番外续写沿用原笔法，深渊实时推演强调线索与后果。']},{v:'1.1.107',d:'2026-12-24',t:'按组件导出 CSS 框架',k:'心声、聊天卡片与其他美化分栏',brief:['美化工作台可搜索并单独导出 44 份框架，未写过 CSS 也能使用。'],items:['可选附带原生参考。修改后使用上传本栏导回，保留文件标记可按组件合并。','区分群红包和个人红包、亲属卡和支付记录、阅读和听歌记录。补齐位置与游戏卡片作用范围。']},{v:'1.1.106',d:'2026-12-24',t:'分场景预设与心声修复',k:'80 条默认预设 · 按场景选用',brief:['新增 57 条预设，支持搜索、展开正文和独立开关。','修复关闭心声或未到更新轮次仍要求输出标记的问题。'],items:['普通聊天、主动消息和线下相处分开选择规则，原有独立方案不自动追加。','修复心声混进气泡、面板重复请求及多行心声干扰条数检查的问题。','查手机后不再强制角色心虚。']},{v:'1.1.105',d:'2026-12-23',t:'本周使用时长',k:'黑白灰表盘 · 每周 60 分钟',brief:['北京时间每周一零点重新累计，满 60 分钟即达标。'],items:['超过目标继续记录，未达标不会自动停用。']},{v:'1.1.104',d:'2026-12-23',t:'设置首页 · 使用时长',k:'在账户下方看今日时长',brief:['蓝灰色半圆表盘显示今日使用时长，底部保留累计时长和活跃天数。'],items:['在卡片右上角管理统计参与状态，取消单独的时长详情页。']},{v:'1.1.103',d:'2026-12-23',t:'内测使用时长',k:'设置 → 数据与维护 → 使用时长',brief:['本轮自愿选择，拒绝不影响正常使用。无需额外邀请码。'],items:['同意后记录有效前台时长、活跃日期和功能次数。可在设置里查看或撤回。','后续轮次将重新展示参与条件，保留备份导出入口。']},{v:'1.1.102',d:'2026-12-23',t:'查手机内容修复',k:'按角色关系和实际对话显示消息。',brief:['不再固定补出妈妈、老陈、阿哲，预览跟随双方最近一句，修正双方头像，取消固定的小号对话和随机互动。','翻整台时切换角色或退出会停止后续请求，失败后可重试。'],items:['角色资料识别读取人设、日常及开场白，支持长文与本地明确关系，保留手动名单。','支持小手机副 API，修复生成异常时旧内容被覆盖、相册配图写错位置。']},{v:'1.1.101',d:'2026-12-23',t:'私信、配图与角色切换修复',k:'切换窗口后，回复和图片回到原来的位置。',brief:['修复 X 私信回复落到其他会话、生成私信覆盖新消息。','小红书切换到微博后，配图仍保存到原笔记，旧版卡住的图片可以重试。'],items:['按当前身份筛选社交、论坛和陪伴的候选角色。切换角色后，情侣空间忽略过期的生成结果。','修复社交副 API 识别，关闭编辑页后不再自动弹回草稿。','日程、入镜与外卖分享按身份筛选。亲属卡发送给选定角色，购物记录校验收卡人、当月累计额度与余额。','社交推荐分批生成，减少同时发起的请求。']},{v:'1.1.100',d:'2026-12-23',t:'安卓后台运行优化',k:'减少隐藏页面的绘制和图片处理。',brief:['退出五款单人小游戏后暂停画面刷新，重新打开继续。','关闭美化工作台后释放预览页面。'],items:['应用切到后台时暂缓相册缩略图队列，降低蛋仔闲逛的渲染分辨率。']},{v:'1.1.99',d:'2026-12-23',t:'备份恢复与美化修复',k:'导入备份时等待照片和聊天数据写入完成。',brief:['修复整页 CSS 分区识别与返回键丢失草稿。','修复取消小组件配色后仍保留预览色。'],items:['修复悬浮球回桌面后组队游戏仍运行，以及深渊回廊退出后仍加载的问题。','整页文件误传到分栏时提供提示。导入备份出错时停止自动刷新。']},{v:'1.1.98',d:'2026-12-23',t:'聊天与线下整页 CSS',k:'在美化工作台编辑、导入和导出整页样式。',brief:['聊天与线下分别导出为 CSS 文件，支持复制和实时示例。'],items:['保留分栏和专属样式，导入先预览，保存后应用。']},{v:'1.1.97',d:'2026-12-23',t:'桌面小组件文字配色',k:'修复部分小组件文字不跟随选色的问题。',brief:['内置与自制卡片支持嵌套文字、数字、弧形文字和动态更新内容改色。'],items:['资料卡心情栏文字可单独选色。','单卡可恢复跟随全局，取消修改时还原原有颜色。']}, {v:'1.1.96',d:'2026-12-23',t:'深渊回廊 · 双人同行',k:'组队后开启自由推演，可与队友一起进入新副本。',brief:['使用小手机接口时角色可婉拒邀请。队友有独立行动、对白、生命和理智值。','双人结算记录本局经历并同步到队友聊天。'],items:['新副本可以选择单人进入。存档保留实际队友和关键行动。','修复重复提交行动和重试上下文丢失。默认跟随游戏副 API 或当前对话接口。']},{v:'1.1.95',d:'2026-12-22',t:'组队游戏 · 角色行动',k:'在组队大厅查看最近一次角色行动的调用结果。',brief:['临时调用失败后，后续回合可恢复接口决策。'],items:['兼容数字字符串形式的行动编号。','保留组队模式，明确标注本地规则、接口选择和失败原因。']}, {v:'1.1.94',d:'2026-12-22',t:'游戏大厅入口和返回修复',k:'撤下磨砂桌面上的七个独立游戏入口。',brief:['七款游戏统一从游戏大厅打开。','修复奶油玩偶盒返回大厅和小游戏加载失败后无法重试。'],items:['统一小游戏返回方式，保留本次游戏进度。大富翁再来一局沿用当前模式。']},{v:'1.1.92',d:'2026-12-22',t:'磨砂玻璃桌面 · 全部应用',k:'第二页补齐应用入口。',brief:['补上日历、相册和设置，首页快捷应用也保留在全部应用中。'],items:['全部应用与快捷区候选列表统一去重，保留原有快捷排列和导入应用。']},{v:'1.1.91',d:'2026-12-22',t:'安卓稳定性优化与异常记录',k:'降低长时间使用时的内存占用。',brief:['安卓按需读取历史语音，减少相册和游戏缓存。','贴纸列表使用小图，添加时保留原图清晰度。'],items:['合并短时间内重复触发的桌面恢复。','Tobi 异常记录增加最近页面、打开时长和浏览器可提供的内存信息。系统直接结束浏览器时可能无法记录原因。']},{v:'1.1.90',d:'2026-12-22',t:'桌面恢复、聊天时间和好友互动',k:'修复桌面壁纸和卡片改色，更新组队状态判断。',brief:['修复壁纸预设与卡片配色被默认样式覆盖，回到前台重新应用桌面。','朋友圈角色互动检查关系网，全部已读原地刷新。'],items:['聊天持续标记早前消息，明早、明晚的约定不立即弹出线下邀请。','峡谷按队员身份、分路与对局阶段回复。新域名接收推送时兼容旧站链接。']},{v:'1.1.89',d:'2026-12-22',t:'拍照锁脸、贴纸和单条删除',k:'双人照片按选人顺序匹配参考图。',brief:['修复英文性别识别，区分左右人物，缺图和单图接口会提示。','101 张 PNG 贴纸随页面加载，拍照历史与礼物记录支持单条删除。'],items:['小焦糖只保留日程提醒，关闭主动闲聊、购物分享、听歌邀请和节日送礼。','删除记录不会删除另存入相册的照片。']},{v:'1.1.88',d:'2026-12-22',t:'随信照片 · 拆信时刻',k:'揭开火漆，取下夹在信上的照片。',brief:['照片和信纸依次抽出，点照片可单独查看。','支持保存到 Tobi 相册、重新生成和放回信纸。'],items:['照片尚未生成时可先读信，冲印完成后会自动夹入。','保留节日限定和双人照锁脸检查。']},{v:'1.1.87',d:'2026-12-22',t:'节日礼物与火漆信封',k:'仅节日当天送礼，平日不再送礼。',brief:['聊天右上角 → 设置和行为 → 节日礼物，可按角色开启送礼和自动附照，默认关闭。','许愿瓶右侧仅保留礼物记录。'],items:['拆信改为揭开火漆、翻开信封、抽出信纸。','须开启主动消息，同一身份每个节日当天最多收到一份。']},{v:'1.1.86',d:'2026-12-22',t:'来自常聊角色的礼物',k:'打开桌面，看看谁寄来一封信。',brief:['近两周互聊且开启主动消息的角色，每天合计最多送一份礼物。','在记忆的许愿瓶右侧查看礼物记录，可关闭惊喜或自动附照。'],items:['信件和礼物使用对话接口，照片使用生图接口，可能产生费用。双人照要求当前身份与角色均开启锁脸、有不同参考图且接口支持双图。','修复悬浮球回桌面后应用页仍遮挡的问题。']},{v:'1.1.85',d:'2026-12-22',t:'拍照 · 奶油风 PNG 贴纸',k:'换回手绘质感，保留透明白边。',brief:['新增整套 101 款透明 PNG 贴纸，打开贴纸面板时加载。','两顶圣诞帽保留完整帽檐和绒球。'],items:['气泡、爪印、铃铛、冬青、拐杖糖、水晶球、花环等可分别选择。','保留旋转防裁边和保存比例修复，移除圆嘴贴纸。']},{v:'1.1.84',d:'2026-12-22',t:'拍照 · 高清贴纸',k:'重绘两顶圣诞帽，拆开组合贴纸。',brief:['内置贴纸改为矢量绘制，支持独立移动、缩放和旋转。','修复圣诞帽裁边、保存时贴纸被拉伸的问题。'],items:['拆分气泡、爪印、耳朵、尾巴和圣诞装饰，移除圆嘴贴纸。','按相纸范围限制贴纸位置，保留旧照片中的原贴纸。']},{v:'1.1.83',d:'2026-12-22',t:'自制卡片 · 自由尺寸',k:'选择自定义，分别填写列数和行数。',brief:['新增 4×2 横卡和自定义尺寸，支持 1×5、1×6 等组合。','也可用 data-size 标记自动识别。'],items:['普通桌面最多四列，自由布局中的卡片按画布可用空间放置。']},
+window.XJT_APP_VER='1.1.129';
+window.XJT_RELEASES=[{v:'1.1.129',d:'2026-12-25',t:'桌面卡片扩展',k:'仿 Ins 聊天与动态组件',brief:['新增聊天对话、单条气泡、点赞评论、状态栏和输入框等卡片，可单独组合使用。'],items:['即影相机、数码拍立得、ins动态和 MP3 卡片本体缩短，保留原桌面占位尺寸。','卡片照片和文字继续支持独立编辑。']},{v:'1.1.122',d:'2026-12-24',t:'角色相簿与聊天背景',k:'头像 · 背景 · 心声翻译',brief:['相簿顶部左右滑动选择角色，上传头像后可按人设自动更换。'],items:['聊天设置可分别更换聊天背景和顶栏图片。','普通心声和状态面板跟随翻译目标语言。外语内容在查看时自动调用翻译接口，可能产生费用。']},{v:'1.1.121',d:'2026-12-24',t:'设置与世界书显示调整',k:'字号 · 书架',brief:['缩小恢复字号按钮，书架英文标题随可用宽度缩放。'],items:['优化窄屏和大字号下的排版。']},{v:'1.1.120',d:'2026-12-24',t:'角色表达调整',k:'人设 · 世界书',brief:['线上、心声和线下按人设与关系决定语气和情绪强度。'],items:['保留符合角色的反问、调侃与内外反差，自定义心声规则继续生效。']},{v:'1.1.119',d:'2026-12-24',t:'聊天与线下互动调整',k:'世界书 · 心声 · 邀请',brief:['调整日常语气和心声，减少无依据的揣测与反问。'],items:['连同记忆清空后，本会话不再自动引用清空前的线下记录，线下存档保留。','优化世界书触发、情侣空间邀请识别和回复格式兼容，增加线下回复篇幅余量。']},{v:'1.1.118',d:'2026-12-24',t:'登录提示修复',k:'小屏适配',brief:['登录长提示自动换行，左右保留空隙。'],items:['修复旧账号升级提示超出屏幕的问题。']},{v:'1.1.117',d:'2026-12-24',t:'约会同行与店铺修复',k:'同行钱包 · 记忆 · 行程',brief:['角色请客和离店记忆跟随实际同行角色，切换店铺时忽略迟到的回复。'],items:['约会对话、点单与行程总结支持生活独立接口。','修复行程总结返回后写错角色的问题。']},{v:'1.1.116',d:'2026-12-24',t:'桌面美化预设修复',k:'导入后另存 · 卡片恢复',brief:['从磨砂切换到新拟态后，预设栏随桌面同步更新。'],items:['勾选保存布局时一并保存已摆放的卡片模板和照片。','预设写入完成后再提示保存成功。']},{v:'1.1.115',d:'2026-12-24',t:'旧版桌面美化包兼容修复',k:'桌面类型 · 布局 · 底栏',brief:['旧版自由布局美化包可在导入时切换到新拟态桌面。'],items:['导入自由布局后显示第一页，恢复方案中指定的图标。','兼容旧方案底栏中的 3Ds 图标。']},{v:'1.1.114',d:'2026-12-24',t:'圣诞灰白信纸',k:'平安夜 · 圣诞节',brief:['平安夜和圣诞节的来信换成灰白信纸。'],items:['拆信和重读使用同款信纸，保留灰色信封与红色火漆。']},{v:'1.1.113',d:'2026-12-24',t:'线下心声入口修复',k:'立即见面 · 剧情剧场',brief:['进入线下故事后，点击顶部或对话旁的角色头像都可以查看心声。'],items:['点击对话正文仍可打开消息操作，封面头像仍用于切换角色。','线下心声卡片重新生成时读取当前剧情。']},{v:'1.1.112',d:'2026-12-24',t:'心声触发与保存修复',k:'自动补算 · 手动刷新',brief:['修复普通心声重新推算后没有更新的问题。','连续聊天时按当前会话的轮数触发心声。'],items:['修复上一轮仍在推算时漏掉新一轮心声的问题。','线下心声支持消息独立接口，关闭自动推算后仍可手动刷新。']},{v:'1.1.111',d:'2026-12-24',t:'我们之间 · 手账与种花',k:'手账装饰 · 自动浇水',brief:['TA 来写会显示进度，贴上便签和装饰，页面放满后自动开新页。','已加入空间的角色每天首次进入种花页时自动浇一次水。'],items:['在纸张空白处左右滑动可翻页，手账最多保留 100 页。','已开花或 TA 当天已浇过水时跳过自动浇水。']},{v:'1.1.110',d:'2026-12-24',t:'显示设置与资料保护',k:'显示与控制 · 备份检查',brief:['全局字号、全屏显示、显示状态栏和悬浮控制台集中到显示与控制。','保留聊天、线下剧场和桌面美化，移除功能页 CSS 编辑器。'],items:['整包导入前检查设置、角色和身份资料。','本机数据库暂时无法读取时暂停启动，避免写入默认资料。']},{v:'1.1.109',d:'2026-12-24',t:'桌面图标与显示设置',k:'透明图标 · 独立底栏 · 全局字号',brief:['第一套桌面可调图标大小、圆角、底色、透明度与阴影。','设置内可调整字号，支持的浏览器可进入全屏。'],items:['修复内置风格颜色被覆盖、批量换图后底栏未刷新。','底栏可直接上传图片、调节透明度或分离显示。']},{v:'1.1.108',d:'2026-12-24',t:'功能页美化与文风调整',k:'分页面美化 · 番外续写 · 剧情连贯',brief:['导入备份时可选择只合并身份资料。','新增功能页 CSS 编辑器，区分番外、剧情剧场、立即见面与深渊回廊。'],items:['保留暂时读不到的头像和锁脸图片引用，设置存储失败时提醒。','线下按当前协议排版，剧本隔离日常聊天，番外续写沿用原笔法，深渊实时推演强调线索与后果。']},{v:'1.1.107',d:'2026-12-24',t:'按组件导出 CSS 框架',k:'心声、聊天卡片与其他美化分栏',brief:['美化工作台可搜索并单独导出 44 份框架，未写过 CSS 也能使用。'],items:['可选附带原生参考。修改后使用上传本栏导回，保留文件标记可按组件合并。','区分群红包和个人红包、亲属卡和支付记录、阅读和听歌记录。补齐位置与游戏卡片作用范围。']},{v:'1.1.106',d:'2026-12-24',t:'分场景预设与心声修复',k:'80 条默认预设 · 按场景选用',brief:['新增 57 条预设，支持搜索、展开正文和独立开关。','修复关闭心声或未到更新轮次仍要求输出标记的问题。'],items:['普通聊天、主动消息和线下相处分开选择规则，原有独立方案不自动追加。','修复心声混进气泡、面板重复请求及多行心声干扰条数检查的问题。','查手机后不再强制角色心虚。']},{v:'1.1.105',d:'2026-12-23',t:'本周使用时长',k:'黑白灰表盘 · 每周 60 分钟',brief:['北京时间每周一零点重新累计，满 60 分钟即达标。'],items:['超过目标继续记录，未达标不会自动停用。']},{v:'1.1.104',d:'2026-12-23',t:'设置首页 · 使用时长',k:'在账户下方看今日时长',brief:['蓝灰色半圆表盘显示今日使用时长，底部保留累计时长和活跃天数。'],items:['在卡片右上角管理统计参与状态，取消单独的时长详情页。']},{v:'1.1.103',d:'2026-12-23',t:'内测使用时长',k:'设置 → 数据与维护 → 使用时长',brief:['本轮自愿选择，拒绝不影响正常使用。无需额外邀请码。'],items:['同意后记录有效前台时长、活跃日期和功能次数。可在设置里查看或撤回。','后续轮次将重新展示参与条件，保留备份导出入口。']},{v:'1.1.102',d:'2026-12-23',t:'查手机内容修复',k:'按角色关系和实际对话显示消息。',brief:['不再固定补出妈妈、老陈、阿哲，预览跟随双方最近一句，修正双方头像，取消固定的小号对话和随机互动。','翻整台时切换角色或退出会停止后续请求，失败后可重试。'],items:['角色资料识别读取人设、日常及开场白，支持长文与本地明确关系，保留手动名单。','支持小手机副 API，修复生成异常时旧内容被覆盖、相册配图写错位置。']},{v:'1.1.101',d:'2026-12-23',t:'私信、配图与角色切换修复',k:'切换窗口后，回复和图片回到原来的位置。',brief:['修复 X 私信回复落到其他会话、生成私信覆盖新消息。','小红书切换到微博后，配图仍保存到原笔记，旧版卡住的图片可以重试。'],items:['按当前身份筛选社交、论坛和陪伴的候选角色。切换角色后，情侣空间忽略过期的生成结果。','修复社交副 API 识别，关闭编辑页后不再自动弹回草稿。','日程、入镜与外卖分享按身份筛选。亲属卡发送给选定角色，购物记录校验收卡人、当月累计额度与余额。','社交推荐分批生成，减少同时发起的请求。']},{v:'1.1.100',d:'2026-12-23',t:'安卓后台运行优化',k:'减少隐藏页面的绘制和图片处理。',brief:['退出五款单人小游戏后暂停画面刷新，重新打开继续。','关闭美化工作台后释放预览页面。'],items:['应用切到后台时暂缓相册缩略图队列，降低蛋仔闲逛的渲染分辨率。']},{v:'1.1.99',d:'2026-12-23',t:'备份恢复与美化修复',k:'导入备份时等待照片和聊天数据写入完成。',brief:['修复整页 CSS 分区识别与返回键丢失草稿。','修复取消小组件配色后仍保留预览色。'],items:['修复悬浮球回桌面后组队游戏仍运行，以及深渊回廊退出后仍加载的问题。','整页文件误传到分栏时提供提示。导入备份出错时停止自动刷新。']},{v:'1.1.98',d:'2026-12-23',t:'聊天与线下整页 CSS',k:'在美化工作台编辑、导入和导出整页样式。',brief:['聊天与线下分别导出为 CSS 文件，支持复制和实时示例。'],items:['保留分栏和专属样式，导入先预览，保存后应用。']},{v:'1.1.97',d:'2026-12-23',t:'桌面小组件文字配色',k:'修复部分小组件文字不跟随选色的问题。',brief:['内置与自制卡片支持嵌套文字、数字、弧形文字和动态更新内容改色。'],items:['资料卡心情栏文字可单独选色。','单卡可恢复跟随全局，取消修改时还原原有颜色。']}, {v:'1.1.96',d:'2026-12-23',t:'深渊回廊 · 双人同行',k:'组队后开启自由推演，可与队友一起进入新副本。',brief:['使用小手机接口时角色可婉拒邀请。队友有独立行动、对白、生命和理智值。','双人结算记录本局经历并同步到队友聊天。'],items:['新副本可以选择单人进入。存档保留实际队友和关键行动。','修复重复提交行动和重试上下文丢失。默认跟随游戏副 API 或当前对话接口。']},{v:'1.1.95',d:'2026-12-22',t:'组队游戏 · 角色行动',k:'在组队大厅查看最近一次角色行动的调用结果。',brief:['临时调用失败后，后续回合可恢复接口决策。'],items:['兼容数字字符串形式的行动编号。','保留组队模式，明确标注本地规则、接口选择和失败原因。']}, {v:'1.1.94',d:'2026-12-22',t:'游戏大厅入口和返回修复',k:'撤下磨砂桌面上的七个独立游戏入口。',brief:['七款游戏统一从游戏大厅打开。','修复奶油玩偶盒返回大厅和小游戏加载失败后无法重试。'],items:['统一小游戏返回方式，保留本次游戏进度。大富翁再来一局沿用当前模式。']},{v:'1.1.92',d:'2026-12-22',t:'磨砂玻璃桌面 · 全部应用',k:'第二页补齐应用入口。',brief:['补上日历、相册和设置，首页快捷应用也保留在全部应用中。'],items:['全部应用与快捷区候选列表统一去重，保留原有快捷排列和导入应用。']},{v:'1.1.91',d:'2026-12-22',t:'安卓稳定性优化与异常记录',k:'降低长时间使用时的内存占用。',brief:['安卓按需读取历史语音，减少相册和游戏缓存。','贴纸列表使用小图，添加时保留原图清晰度。'],items:['合并短时间内重复触发的桌面恢复。','Tobi 异常记录增加最近页面、打开时长和浏览器可提供的内存信息。系统直接结束浏览器时可能无法记录原因。']},{v:'1.1.90',d:'2026-12-22',t:'桌面恢复、聊天时间和好友互动',k:'修复桌面壁纸和卡片改色，更新组队状态判断。',brief:['修复壁纸预设与卡片配色被默认样式覆盖，回到前台重新应用桌面。','朋友圈角色互动检查关系网，全部已读原地刷新。'],items:['聊天持续标记早前消息，明早、明晚的约定不立即弹出线下邀请。','峡谷按队员身份、分路与对局阶段回复。新域名接收推送时兼容旧站链接。']},{v:'1.1.89',d:'2026-12-22',t:'拍照锁脸、贴纸和单条删除',k:'双人照片按选人顺序匹配参考图。',brief:['修复英文性别识别，区分左右人物，缺图和单图接口会提示。','101 张 PNG 贴纸随页面加载，拍照历史与礼物记录支持单条删除。'],items:['小焦糖只保留日程提醒，关闭主动闲聊、购物分享、听歌邀请和节日送礼。','删除记录不会删除另存入相册的照片。']},{v:'1.1.88',d:'2026-12-22',t:'随信照片 · 拆信时刻',k:'揭开火漆，取下夹在信上的照片。',brief:['照片和信纸依次抽出，点照片可单独查看。','支持保存到 Tobi 相册、重新生成和放回信纸。'],items:['照片尚未生成时可先读信，冲印完成后会自动夹入。','保留节日限定和双人照锁脸检查。']},{v:'1.1.87',d:'2026-12-22',t:'节日礼物与火漆信封',k:'仅节日当天送礼，平日不再送礼。',brief:['聊天右上角 → 设置和行为 → 节日礼物，可按角色开启送礼和自动附照，默认关闭。','许愿瓶右侧仅保留礼物记录。'],items:['拆信改为揭开火漆、翻开信封、抽出信纸。','须开启主动消息，同一身份每个节日当天最多收到一份。']},{v:'1.1.86',d:'2026-12-22',t:'来自常聊角色的礼物',k:'打开桌面，看看谁寄来一封信。',brief:['近两周互聊且开启主动消息的角色，每天合计最多送一份礼物。','在记忆的许愿瓶右侧查看礼物记录，可关闭惊喜或自动附照。'],items:['信件和礼物使用对话接口，照片使用生图接口，可能产生费用。双人照要求当前身份与角色均开启锁脸、有不同参考图且接口支持双图。','修复悬浮球回桌面后应用页仍遮挡的问题。']},{v:'1.1.85',d:'2026-12-22',t:'拍照 · 奶油风 PNG 贴纸',k:'换回手绘质感，保留透明白边。',brief:['新增整套 101 款透明 PNG 贴纸，打开贴纸面板时加载。','两顶圣诞帽保留完整帽檐和绒球。'],items:['气泡、爪印、铃铛、冬青、拐杖糖、水晶球、花环等可分别选择。','保留旋转防裁边和保存比例修复，移除圆嘴贴纸。']},{v:'1.1.84',d:'2026-12-22',t:'拍照 · 高清贴纸',k:'重绘两顶圣诞帽，拆开组合贴纸。',brief:['内置贴纸改为矢量绘制，支持独立移动、缩放和旋转。','修复圣诞帽裁边、保存时贴纸被拉伸的问题。'],items:['拆分气泡、爪印、耳朵、尾巴和圣诞装饰，移除圆嘴贴纸。','按相纸范围限制贴纸位置，保留旧照片中的原贴纸。']},{v:'1.1.83',d:'2026-12-22',t:'自制卡片 · 自由尺寸',k:'选择自定义，分别填写列数和行数。',brief:['新增 4×2 横卡和自定义尺寸，支持 1×5、1×6 等组合。','也可用 data-size 标记自动识别。'],items:['普通桌面最多四列，自由布局中的卡片按画布可用空间放置。']},
   {v:'1.1.82',d:'2026-12-22',t:'自制卡片尺寸与排版修复',k:'自制卡片默认自动识别尺寸，也可以手动指定。',brief:['支持 2×2、2×4、4×4，保存后再次添加会沿用模板尺寸。','修复部分卡片指令丢失模板编号和尺寸的问题。','调整保存按钮和提示条的间距。'],items:['根据尺寸标记、设计尺寸或外框比例识别卡片。无法确定时提示手选。','编辑已有模板可同步更新已放置的卡片。']},
   {v:'1.1.81',d:'2026-12-22',t:'壁纸配色对齐修复',k:'调整桌面美化中的图案配色。',brief:['图案色 A、底色 B 和「黑白」按钮等高对齐。'],items:['修复壁纸配色区的按钮偏高问题，保留主屏幕图标原样。']},
   {v:'1.1.80',d:'2026-12-22',t:'桌面美化功能页排版调整',k:'主屏幕和底栏图标恢复至 1.1.78 的显示方式。',brief:['桌面美化页的按钮和选项按列对齐。','保留长按新增卡片和折叠式卡片管理。'],items:['统一壁纸、图标、卡片和代码页的操作按钮高度和间距。','恢复主屏幕和底栏图标的原有尺寸及间距，保留自定义图片和布局。']},
@@ -73301,22 +73349,28 @@ controls109(body);
     // v2 卡片体系：按 2×2 / 2×4 / 4×4 三种网格尺寸分类（5/4/5 款），多款支持点击换照片
     var CARD_TYPES=['clock','weather','battery','toy','quote',
                     'pola','cam','instax','mp3',
-                    'album','vinyl','sketch','social','bigclock'];
+                    'album','vinyl','sketch','social','bigclock',
+                    'dmthread','dmbubble','igstatus','dmtext','igaction','iginput'];
     var CARD_NAMES={
       clock:'时钟',weather:'天气',battery:'电量',toy:'双相纸 · 拍立得相纸',quote:'便签一言',
       pola:'数码拍立得',cam:'ins动态',instax:'即影相机',mp3:'MP3播放器',
-      album:'平板相册',vinyl:'唱片机',sketch:'作品卡',social:'社交主页',bigclock:'时间大卡'
+      album:'平板相册',vinyl:'唱片机',sketch:'作品卡',social:'社交主页',bigclock:'时间大卡',
+      dmthread:'聊天对话气泡 · 仿Ins',dmbubble:'单条聊天气泡 · 仿Ins',igstatus:'点赞评论状态栏',
+      dmtext:'文字对话气泡 · 仅气泡',igaction:'点赞评论栏 · 仅状态',iginput:'评论输入框 · 仅输入'
     };
     // 尺寸档：22=2×2 小方卡 / 24=2×4 竖长卡 / 44=4×4 大卡；旧类型保留渲染兼容
     var CARD_SIZE={clock:22,weather:22,battery:22,toy:22,quote:22,
       pola:24,cam:24,instax:24,mp3:24,
       album:44,vinyl:22,sketch:44,social:44,bigclock:44,
+      dmthread:44,dmbubble:42,igstatus:42,dmtext:42,igaction:42,iginput:42,
       note:22,calendar:22,todo:24,countdown:24,music:44,player:22};
     var CARD_GROUPS=[
-      {sz:22,name:'2 × 2 · 小方卡',types:['clock','weather','battery','toy','quote','vinyl']},
-      {sz:24,name:'2 × 4 · 竖长卡',types:['pola','cam','instax','mp3']},
-      {sz:44,name:'4 × 4 · 大卡',types:['album','sketch','social','bigclock']}
+      {sz:22,name:'轻量小组件',hint:'适合与桌面图标混排',types:['clock','weather','battery','quote','vinyl']},
+      {sz:24,name:'照片与播放器',hint:'竖卡约占两排图标',types:['toy','pola','cam','instax','mp3']},
+      {sz:44,name:'整行展示卡',hint:'优先放到空间充足的页面',types:['album','sketch','social','bigclock','dmthread']},
+      {sz:42,name:'聊天与动态组件',hint:'可整行放置，也可与小图标混排',types:['dmbubble','igstatus','dmtext','igaction','iginput']}
     ];
+    var CARD_FOOTPRINT={22:'2列 · 一排',24:'2列 · 两排',42:'4列 · 一排',44:'4列 · 两排'};
     function cardSize(t){ return CARD_SIZE[t]||22; }
     var cardDefs=load(CARDS,[]);
     // —— 自定义卡片模板：代码 tab 写/选代码 → 生成模板 → 进入长按「增加卡片」列表，可反复添加 ——
@@ -73342,6 +73396,14 @@ controls109(body);
       var tv=(def.txt||{})[field]; tag=tag||'span';
       return '<'+tag+' class="ct-txt'+(cls?' '+cls:'')+'" contenteditable="true" spellcheck="false" data-cardtxt="'+esc(field)+'" data-cardid="'+esc(def.id)+'" title="点击修改文字">'+esc(tv==null?dflt:String(tv))+'</'+tag+'>';
     }
+    var CARD_ICONS={
+      heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
+      heartOn:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
+      comment:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-4-.9L3 21l1.9-5.4a8.9 8.9 0 0 1-.9-4.1A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg>',
+      camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>',
+      bookmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg>',
+      send:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>'
+    };
     function cardInner(def){
       var rm='<span class="dk-card-rm" data-rmcard="'+esc(def.id)+'" aria-label="移除卡片">×</span>';
       /* ——— 2×2 小方卡 ——— */
@@ -73410,6 +73472,25 @@ controls109(body);
         CT(def,'bio','记录生活里细碎的光。慢一点，也能到远方。','nw-so-bio','p')+
         '<div class="nw-so-stats"><span>'+CT(def,'s1v','128','','b')+CT(def,'s1l','关注')+'</span><span>'+CT(def,'s2v','2.4k','','b')+CT(def,'s2l','粉丝')+'</span><span>'+CT(def,'s3v','876','','b')+CT(def,'s3l','微博')+'</span></div>'+
         '<div class="nw-so-tabs">'+CT(def,'tab1','微博','on')+CT(def,'tab2','照片')+CT(def,'tab3','喜欢')+'</div></div>';
+      if(def.type==='dmthread') return rm+'<div class="nw-dm">'+
+        '<div class="nw-dm-hd"><div class="nw-dm-av">'+cpBox(def,'av','','')+'</div>'+ 
+          '<div class="who">'+CT(def,'who','yehangxing','','b')+CT(def,'sub','活跃中 · 2分钟前')+'</div><span class="more">···</span></div>'+ 
+        '<div class="nw-dm-body">'+
+          '<div class="nw-dm-row"><div class="nw-dm-mini">'+cpBox(def,'av','','')+'</div><div class="nw-dm-col"><div class="nw-dm-bub">'+CT(def,'m1','刚才路过那家咖啡店，光线很温柔。')+'</div><div class="nw-dm-time">'+CT(def,'t1','16:26')+'</div></div></div>'+ 
+          '<div class="nw-dm-row out"><div class="nw-dm-col"><div class="nw-dm-bub">'+CT(def,'m2','等我十分钟，马上到！')+'</div><div class="nw-dm-time">'+CT(def,'t2','已读 16:28')+'</div></div></div>'+ 
+          '<div class="nw-dm-row"><div class="nw-dm-mini">'+cpBox(def,'av','','')+'</div><div class="nw-dm-col"><div class="nw-dm-photo">'+cpBox(def,'photo','','照片 · 换图')+'</div></div></div>'+ 
+        '</div><div class="nw-dm-ft"><div class="nw-dm-input">'+CT(def,'input','发消息…')+'</div><span class="nw-dm-ico">'+CARD_ICONS.heart+'</span><span class="nw-dm-ico">'+CARD_ICONS.camera+'</span></div></div>';
+      if(def.type==='dmbubble') return rm+'<div class="nw-dm1"><div class="nw-dm1-av">'+cpBox(def,'av','','')+'</div>'+ 
+        '<div class="nw-dm1-wrap"><div class="nw-dm1-bub">'+CT(def,'msg','晚点一起去看海吧，带上相机。')+'<span class="nw-dm1-react">♥ 2</span></div>'+ 
+        '<div class="nw-dm1-time">'+CT(def,'time','今天 16:28 · 已读')+'</div></div></div>';
+      if(def.type==='igstatus') return rm+'<div class="nw-igb"><div class="nw-igb-top"><span class="nw-igb-ico nw-igb-heart">'+CARD_ICONS.heartOn+'</span>'+CT(def,'likes','2,418 次赞')+'<span class="nw-igb-gap"></span><span class="nw-igb-ico">'+CARD_ICONS.comment+'</span>'+CT(def,'comments','36 条评论')+'<span class="nw-igb-ico nw-igb-bm">'+CARD_ICONS.bookmark+'</span></div>'+ 
+        '<div class="nw-igb-likers"><span class="nw-igb-avs">'+cpBox(def,'a1','','')+cpBox(def,'a2','','')+cpBox(def,'a3','','')+'</span>'+CT(def,'liker','yehangxing、tobi 和其他 2,416 人赞了')+'</div>'+ 
+        '<div class="nw-igb-input">'+CT(def,'reply','添加评论…')+'<span class="nw-igb-send">'+CARD_ICONS.send+'</span></div></div>';
+      if(def.type==='dmtext') return rm+'<div class="nw-dmt"><div class="nw-dmt-row"><div class="nw-dmt-av">'+cpBox(def,'av','','')+'</div>'+ 
+        '<div class="nw-dmt-col"><div class="nw-dmt-bub">'+CT(def,'m1','刚才路过那家咖啡店，光线很温柔。')+'</div><div class="nw-dmt-time">'+CT(def,'t1','16:26')+'</div></div></div>'+ 
+        '<div class="nw-dmt-row out"><div class="nw-dmt-col"><div class="nw-dmt-bub">'+CT(def,'m2','等我十分钟，马上到！')+'</div><div class="nw-dmt-time">'+CT(def,'t2','已读 16:28')+'</div></div><div class="nw-dmt-av">'+cpBox(def,'av2','','')+'</div></div></div>';
+      if(def.type==='igaction') return rm+'<div class="nw-iga"><span class="nw-igb-ico nw-igb-heart">'+CARD_ICONS.heartOn+'</span>'+CT(def,'likes','2,418 次赞')+'<span class="nw-igb-gap"></span><span class="nw-igb-ico">'+CARD_ICONS.comment+'</span>'+CT(def,'comments','36 条评论')+'<span class="nw-igb-ico nw-igb-bm">'+CARD_ICONS.bookmark+'</span></div>';
+      if(def.type==='iginput') return rm+'<div class="nw-igi"><div class="nw-igb-input">'+CT(def,'reply','添加评论…')+'<span class="nw-igb-send">'+CARD_ICONS.send+'</span></div></div>';
       // 时间大卡 4×4
       if(def.type==='bigclock') return rm+'<div class="nw-bigclock">'+CT(def,'pill','TODAY · NOW','nw-pill')+
         '<b class="dkc-time">--:--</b><span class="nw-bc-date dkc-date"></span>'+
@@ -74271,9 +74352,11 @@ controls109(body);
     function openCardPicker(){
       var built=CARD_GROUPS.map(function(g){
         var items=g.types.map(function(t){
-          return '<button data-pickcard="'+t+'"><span class="dkc-pi dkc-pi-'+t+'"></span><b>'+(CARD_NAMES[t]||t)+'</b></button>';
+          var sz=cardSize(t), demo={id:'preview-'+t,type:t,page:0,size:sz,bat:82,freq:98.6};
+          var live='<div class="dkc-live sz'+sz+'"><div class="dk-card dk-card-'+t+' dk-sz-'+sz+'">'+cardInner(demo)+'</div></div>';
+          return '<button data-pickcard="'+t+'">'+live+'<span class="dkc-card-meta"><b>'+(CARD_NAMES[t]||t)+'</b><i class="dkc-footprint">'+(CARD_FOOTPRINT[sz]||'自定义')+'</i></span></button>';
         }).join('');
-        return '<div class="dkc-grp"><div class="dkc-grp-hd"><b>'+g.name+'</b><span>'+g.types.length+' 款</span></div><div class="dkc-pick">'+items+'</div></div>';
+        return '<div class="dkc-grp"><div class="dkc-grp-hd"><b>'+g.name+'</b><span>'+g.hint+'</span></div><div class="dkc-pick">'+items+'</div></div>';
       }).join('');
       var ucs=usercardsLoad();
       var custom=ucs.map(function(u){
@@ -74651,6 +74734,10 @@ controls109(body);
       setFixedHidden(_kind, true);
       // 之前点了没任何提示，用户以为“无反应”：明确告知已移除、如何恢复
       try{ toast('已移除「'+(_kind==='profile'?'个人资料卡':'音乐播放器')+'」，可在「新增卡片」里重新添加'); }catch(_){}
+    },true);
+    document.addEventListener('pointerdown',function(e){
+      var rf=e.target.closest('[data-rmfixed]'); if(!rf) return;
+      e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
     },true);
     document.addEventListener('keydown',function(e){
       if(e.key!=='Enter'&&e.key!==' ') return;
@@ -81670,7 +81757,7 @@ var cid=selected117||biliConvLatest(rid||cur);
     return socPlat(kind).flow.map(function(s,i){ return (i+1)+'. '+s; }).join('\n');
   }
   function rolePublicBio(r){
-    return [r.personality,r.habits,r.schedule,r.description,r.occupation].filter(Boolean).map(function(v){return String(v).slice(0,120);}).join(' / ');
+    return [r.personality,r.habits,r.schedule,r.description,r.occupation,r.scenario,r.system_prompt].filter(Boolean).map(function(v){return String(v).slice(0,180);}).join(' / ').slice(0,900);
   }
   function socialIdentity(p){
     if(!p)return p;
@@ -81701,20 +81788,49 @@ var cid=selected117||biliConvLatest(rid||cur);
     var flowCustom=!!flowTxt;
 
     var daily={
-      xhs:'从自己试过的一件事写起。可以是穿搭实拍、一次失败的做饭、逛店记录或向同好求助。写清当时的需求、使用感受或不方便的地方，读者能据此判断适不适合自己。允许纯记录。',
-      weibo:'发一条此刻想让互关看到的碎碎念。可以接上刚发生的糗事、通勤见闻、追剧感受，或顺手问一句。公共话题只写你在意的那个细节，允许没结论。',
-      x:'写一条时间线里的即时观察。可以是兴趣圈的小发现、正在折腾的东西、失败后的自嘲或对某件事的简短反应。默认一两句，允许省略背景，按账号习惯用语。'
+      xhs:'写一篇这个角色真的会发的小红书笔记。先从今天发生的一件具体小事、一个真实需求或一次亲自体验切入；保留符合人设的小习惯、审美、消费观和表达方式。可以是不完美的随手记录，不必每篇都像攻略。若写体验，只写亲自用过后能感受到的细节，不编参数、不端水、不营销。',
+      weibo:'写一条这个角色此刻真的会发的微博。抓住刚发生的一个微小瞬间：手边的东西、通勤、工作缝隙、饭、天气、兴趣或一句没忍住的吐槽。语气由人设决定，可以冷淡、嘴硬、话少、絮叨或幽默；不强行治愈，不总结人生，不为了互动硬问问题。',
+      x:'写一条这个角色时间线里自然出现的即时动态。像本人顺手敲下的短句：一个观察、兴趣圈反应、正在做的事、失败后的自嘲或克制的情绪。允许上下文不完整、句子很短和人设特有的标点习惯，不写成中文微博营销号。'
     };
     return '你正在使用'+p.name+'。'+daily[kind]+'\n'+
       (flowCustom?'用户自定义偏好：'+flowTxt+'\n':'')+
       '账号资料：'+brief.join('')+'\n'+
-      '沿用人设里的作息、生活环境和用词，选一个与主题有关的微小动作或物件写出现场感。避免套用例子、报履历、营销开头、强行升华和每条都提问。不要泄露私聊、联系方式或私人行程。\n'+
+      '先判断这个人按当前职业、作息、性格和关系边界，此刻最可能公开什么；没有充分理由时宁可写小事，不凭空安排旅行、聚会、恋爱或昂贵消费。沿用人设里的口头禅、句长、标点、情绪外露程度和生活环境，用一个动作、声音、气味、物件或小失误提供现场感。\n'+
+      '禁止套用“今日份/被治愈/松弛感/氛围感拉满/狠狠爱住/谁懂/生活需要仪式感”等万能网感句；禁止报履历、营销开头、强行升华、连续感叹、每条都提问。不要泄露私聊原文、联系方式、精确住址或未公开行程。\n'+
       '话题方向：'+dim.n+' '+dim.p+'。用自己的日常切入，避免照抄题目。\n'+
 
 
       (kind==='xhs'
         ? '第一行写20字内的自然标题，下一行开始写笔记正文。按需要分段，表情和标签可省。只输出标题与正文。'
         : '只输出正文：不要引号、不要解释、不要写“以下是”、不要把心路历程写出来。');
+  }
+
+  // 社交平台统一生图：角色发图使用该角色自己的锁脸资料；本人发图不借用角色脸。
+  function socComposeImgPrompt(kind,c,desc){
+    var platform=kind==='xhs'?'小红书生活笔记封面':(kind==='weibo'?'微博随手配图':'X 时间线配图');
+    var copy=kind==='xhs'?((c.title||'')+'。'+(c.body||'')):String(c.text||'');
+    return platform+'，真实手机随手拍，不是广告摄影。自然光，真实生活环境，构图允许轻微不完美，保留生活痕迹和环境细节，色彩自然克制，不磨皮，不过度景深。'+
+      (desc?('画面要求：'+desc+'。'):'')+(copy.trim()?('发帖内容：'+copy.replace(/\s+/g,' ').slice(0,220)+'。'):'')+
+      '画面必须与发帖内容、时间和人物身份一致；不要文字、标题、Logo、水印、拼图、边框或界面截图。';
+  }
+  function socGenerateComposeImage(kind,c,done){
+    if(!igcAiReady()){ toast('还没配置图像 API：设置 → 图像生成 API'); return; }
+    var role=c.byThem&&c.roleId?roleFind(c.roleId):null;
+    openSheet('<h3>AI 生成配图</h3><p class="hint">会结合当前文案生成。角色身份会使用该角色自己的锁脸资料。</p>'+ 
+      '<div class="field"><label>补充画面要求（可不填）</label><textarea id="socImgPrompt" rows="4" placeholder="例如：下班后坐在便利店窗边，桌上有一杯热饮，像朋友随手拍的"></textarea></div>'+ 
+      '<div class="actions"><button class="btn ghost" id="socImgCancel" type="button">取消</button><button class="btn primary" id="socImgGo" type="button">生成图片</button></div>');
+    $('socImgCancel').onclick=function(){ done(''); };
+    $('socImgGo').onclick=function(){
+      var b=this, desc=String(($('socImgPrompt')||{}).value||'').trim(); b.disabled=true; b.textContent='生成中…';
+      var opts=role?roleImgOpts(role.id):{noLock:true};
+      if(role){ opts.forceFace=true; opts.forceRef=true; }
+      aiGenImage(socComposeImgPrompt(kind,c,desc),'1024x1024',opts).then(function(url){
+        if(!url) throw new Error('接口没有返回图片');
+        try{ if(typeof phShrinkImg==='function') return phShrinkImg(url,900,0.74); }catch(e){}
+        return url;
+      }).then(function(url){ c.img=String(url||''); done(c.img); toast('配图生成好了'); })
+      .catch(function(e){ b.disabled=false;b.textContent='生成图片';toast('生成失败：'+String((e&&e.message)||e).slice(0,60)); });
+    };
   }
   function socFlowSheet(kind){
     var keys=['weibo','xhs','x'];
@@ -81966,7 +82082,9 @@ var cid=selected117||biliConvLatest(rid||cur);
   function xiAiGenerate(prompt,cb){
     if(!igcAiReady()){ toast('还没配置图像 API，已用文字图代替'); cb(xiTextDataURL(prompt||'AI')); return; }
     toast('正在生成图片…');
-    aiGenImage(prompt, undefined, (X_COMPOSE.byThem && X_COMPOSE.roleId) ? roleImgOpts(X_COMPOSE.roleId) : null).then(cb)
+    var xiOpts=(X_COMPOSE.byThem && X_COMPOSE.roleId) ? roleImgOpts(X_COMPOSE.roleId) : {noLock:true};
+    if(X_COMPOSE.byThem && X_COMPOSE.roleId){ xiOpts.forceFace=true; xiOpts.forceRef=true; }
+    aiGenImage(prompt, undefined, xiOpts).then(cb)
       .catch(function(e){ toast('生图失败，已用文字图代替：'+String((e&&e.message)||e).slice(0,30)); cb(xiTextDataURL(prompt||'AI')); });
   }
   function xAddImage(){
@@ -83650,13 +83768,15 @@ if(SOC.tab!=='home')return;
     var cover=c.img?'<img src="'+esc(c.img)+'" alt="">':'<span class="xc-ph">📷<small>添加封面</small></span>';
     openSheet('<div class="soc-compose xhs-compose">'+
       '<h3>发布小红书笔记</h3>'+
-      '<p class="hint">选择身份，添加封面图，写下标题与正文。</p>'+
+      '<p class="hint">选择身份，上传封面或用 AI 生成配图，再写下标题与正文。</p>'+ 
       '<div style="max-height:132px;overflow-y:auto;border:1px solid var(--scline);border-radius:12px;padding:4px;margin-bottom:10px">'+idRows+'</div>'+
       '<label class="xc-cover-pick" id="xcCoverPick">'+cover+'</label>'+
       '<input type="file" id="xcCoverFile" accept="image/*" style="display:none">'+
       '<input class="xc-title-in" id="xcTitle" placeholder="标题（必填，像真实笔记标题）" maxlength="40" value="'+esc(c.title||'')+'">'+
       '<textarea id="xcBody" placeholder="正文内容，分享你的真实体验…">'+esc(c.body||'')+'</textarea>'+
-      (c.byThem&&c.roleId?'<div class="actions"><button class="btn ghost" id="socCpGen" type="button">按人设生成</button></div>':'')+
+      '<div class="actions"><button class="btn ghost" id="socCpAiImg" type="button">AI 生成配图</button>'+
+        (c.img?'<button class="btn ghost" id="socCpImgClear" type="button">移除封面</button>':'')+'</div>'+ 
+      (c.byThem&&c.roleId?'<div class="actions"><button class="btn ghost" id="socCpGen" type="button">按人设生成文案</button></div>':'')+
       '<div class="actions" style="margin-top:10px">'+
         '<button class="btn ghost" id="socCpCancel" type="button">取消</button>'+
         '<button class="btn primary" id="socCpSend" type="button" disabled>发布</button></div>'+
@@ -83692,6 +83812,8 @@ if(SOC.tab!=='home')return;
       };
       rd.readAsDataURL(f);
     };
+    if($('socCpAiImg')) $('socCpAiImg').onclick=function(){ val(); socGenerateComposeImage('xhs',c,function(url){ if(url) socRenderXhsCompose(); else socRenderXhsCompose(); }); };
+    if($('socCpImgClear')) $('socCpImgClear').onclick=function(){ c.img=''; val(); socRenderXhsCompose(); };
     Array.prototype.forEach.call(document.querySelectorAll('#sheetBody .soc-idrow'),function(row){
       row.onclick=function(){
         var id=row.getAttribute('data-socid');
@@ -83734,7 +83856,10 @@ if(SOC.tab!=='home')return;
       '<p class="hint">选择身份：以本人或某个角色发布。</p>'+
       '<div style="max-height:150px;overflow-y:auto;border:1px solid var(--scline);border-radius:12px;padding:4px;margin-bottom:10px">'+idRows+'</div>'+
       '<textarea id="socCpText" placeholder="'+esc(cfg.placeholder)+'">'+esc(c.text)+'</textarea>'+
-      (c.byThem&&c.roleId?'<div class="actions"><button class="btn ghost" id="socCpGen" type="button">按人设生成</button></div>':'')+
+      (c.img?'<div class="xc-cover-pick" style="height:150px;margin-top:10px"><img src="'+esc(c.img)+'" alt="配图"></div>':'')+
+      '<div class="actions"><button class="btn ghost" id="socCpAiImg" type="button">AI 生成配图</button>'+
+        (c.img?'<button class="btn ghost" id="socCpImgClear" type="button">移除配图</button>':'')+'</div>'+ 
+      (c.byThem&&c.roleId?'<div class="actions"><button class="btn ghost" id="socCpGen" type="button">按人设生成文案</button></div>':'')+
       '<div class="actions" style="margin-top:10px">'+
         '<button class="btn ghost" id="socCpCancel" type="button">取消</button>'+
         '<button class="btn primary" id="socCpSend" type="button"'+(c.text.trim()?'':' disabled')+'>发布</button></div>'+
@@ -83748,6 +83873,8 @@ if(SOC.tab!=='home')return;
         socRenderCompose();
       };
     });
+    if($('socCpAiImg')) $('socCpAiImg').onclick=function(){ if(ta)c.text=ta.value; socGenerateComposeImage(SOC.kind,c,function(url){ socRenderCompose(); }); };
+    if($('socCpImgClear')) $('socCpImgClear').onclick=function(){ c.img=''; socRenderCompose(); };
     if($('socCpGen')) $('socCpGen').onclick=function(){
       if(!socApiReady()){ toast('还没配置 API，请先去设置里配置模型接口'); return; }
       var r=roleFind(c.roleId)||{}; var button=this,kind=SOC.kind,rid=c.roleId,owner=world101(),draft=JSON.stringify(c);button.disabled=true;
@@ -83971,10 +84098,12 @@ XHS_IMG_BUSY[id]=true;
       var ss=btn.querySelector('span'); if(ss) ss.textContent='AI 正在按笔记内容画图，请稍等';
     }
     var title=xhsTitle(p), body=xhsBody(p), dim=p.dimName||'';
-    var prompt='小红书风格的生活笔记配图，真实手机随手拍质感，自然光，干净通透，有生活气息，构图简洁，不要文字、不要水印、不要拼图。'+
-      (dim?('题材：'+dim+'。'):'')+'笔记标题：'+title+'。笔记内容：'+body.replace(/\s+/g,' ').slice(0,180);
+    var prompt='小红书生活笔记配图，真实手机随手拍，不是广告摄影。自然光，真实生活环境，构图允许轻微不完美，保留使用痕迹和环境细节，色彩自然克制，不磨皮。'+
+      (dim?('题材：'+dim+'。'):'')+'笔记标题：'+title+'。笔记内容：'+body.replace(/\s+/g,' ').slice(0,180)+'。画面与人物身份、行为和时间一致；不要文字、Logo、水印、拼图、边框或界面截图。';
     var pr=null;
-    try{ pr=(typeof aiGenImage==='function')?aiGenImage(prompt,'1024x1024'):null; }catch(e){ pr=Promise.reject(e); }
+    var imgOpts=(p.byThem&&p.roleId)?roleImgOpts(p.roleId):{noLock:true};
+    if(p.byThem&&p.roleId){ imgOpts.forceFace=true; imgOpts.forceRef=true; }
+    try{ pr=(typeof aiGenImage==='function')?aiGenImage(prompt,'1024x1024',imgOpts):null; }catch(e){ pr=Promise.reject(e); }
     if(!pr || typeof pr.then!=='function'){
 unlock();
 
@@ -86481,6 +86610,30 @@ var ib=!!XHS_IMG_BUSY[p.id];
     '不吃香菜','小满','阿柚','沈知','程一','白露','江屿','孟夏','闻溪','陆川','宋屿','阮青','季川','安禾',
     '脆皮大学生','打工皇后','深夜emo选手','瓜田里的猹','纯路人甲','吃瓜第一名','暴富幻想家','今天也想躺平',
     '爱吃锅包肉','海边的卡夫卡','追剧达人','奶茶三分糖','一只重点班','摸鱼冠军','早八困难户','赛博observation'];
+  // 常驻网友不是一次性群众演员：昵称、性格和常逛板块固定，跨帖子会保持同一种说话方式。
+  var FM_REGULARS=[
+    {id:'rg_night',name:'夜航船',boards:['life','chat'],bio:'夜班编辑，话少，常在凌晨出现；先问事实再安慰，不爱灌鸡汤。'},
+    {id:'rg_sugar',name:'半糖去冰',boards:['life'],bio:'普通上班族，爱研究便宜好用的小东西；回复务实，偶尔吐槽通勤。'},
+    {id:'rg_orange',name:'橘子汽水',boards:['chat','star'],bio:'消息灵通但谨慎，喜欢追问来源；吃瓜归吃瓜，不轻易把猜测说成实锤。'},
+    {id:'rg_noise',name:'白噪音',boards:['life'],bio:'自由职业者，慢热，偶尔分享独居和做饭经验；表达平静但不故作文艺。'},
+    {id:'rg_lin',name:'小林同学',boards:['life','star'],bio:'大学生，课多预算少，回帖直接，有时会跑题或接梗。'},
+    {id:'rg_chen',name:'楼下修车的老陈',boards:['life','chat'],bio:'修车店老板，懂一点动手维修和人情世故；不懂的事会直说。'},
+    {id:'rg_capy',name:'瓜田里的猹',boards:['chat','star'],bio:'高频吃瓜用户，反应快但会被新证据说服，不固定站队。'},
+    {id:'rg_moon',name:'山月和十七',boards:['star','life'],bio:'摄影和舞台爱好者，更关注镜头、造型和作品本身，不喜欢控评。'}
+  ];
+  function fmRegularAvatar(u){
+    var h=0,s=String(u&&u.id||u&&u.name||'u');for(var i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))>>>0;
+    var hue=h%360,n=String(u&&u.name||'?').charAt(0);
+    return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="hsl('+hue+',24%,72%)"/><text x="40" y="53" font-size="34" text-anchor="middle" fill="#fff" font-family="sans-serif">'+n+'</text></svg>');
+  }
+  function fmAffinity(){var o=load('forum.affinity.v1',null);return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}
+  function fmAffinityAdd(id,n){if(!id)return;var o=fmAffinity();o[id]=Math.max(0,Math.min(30,(Number(o[id])||0)+(n||1)));save('forum.affinity.v1',o);}
+  function fmPickRegular(used,board){
+    var pool=FM_REGULARS.filter(function(u){return !used['u'+u.id]&&(!board||u.boards.indexOf(board)>=0);});
+    if(!pool.length)pool=FM_REGULARS.filter(function(u){return !used['u'+u.id];});
+    if(!pool.length)return null;var af=fmAffinity(),u=pool[0],best=-1;pool.forEach(function(x){var score=Math.random()*(3+(af[x.id]||0));if(score>best){best=score;u=x;}});used['u'+u.id]=1;
+    return {name:u.name,avatar:fmRegularAvatar(u),roleId:null,residentId:u.id,bio:u.bio};
+  }
   function fmFakeUser(){
     var nm=FM_FAKE_NAMES[Math.floor(Math.random()*FM_FAKE_NAMES.length)];
     var hue=Math.floor(Math.random()*360);
@@ -86488,7 +86641,7 @@ var ib=!!XHS_IMG_BUSY[p.id];
     return { name:nm, avatar:av, roleId:null };
   }
   // 随机挑一个发帖人：大部分是虚拟人物，偶尔掺一个真实角色；保证不重复
-  function fmRandomPerson(used, allowRole){
+  function fmRandomPerson(used, allowRole, board){
     used=used||{};
     var pick=null;
     if(allowRole){
@@ -86497,6 +86650,7 @@ var ib=!!XHS_IMG_BUSY[p.id];
       if(avail.length && Math.random()<0.28){ var r=avail[Math.floor(Math.random()*avail.length)]; used['r'+r.id]=1;
         pick={ name:r.name||'角色', avatar:r.avatar||'', roleId:r.id||null }; }
     }
+    if(!pick && Math.random()<0.78) pick=fmPickRegular(used,board);
     if(!pick){
       var guard=0, nm;
       do{ pick=fmFakeUser(); nm=pick.name; guard++; }while(used['n'+nm] && guard<30);
@@ -86645,7 +86799,7 @@ var ib=!!XHS_IMG_BUSY[p.id];
     {k:'star',n:'追星',  d:'IDOL'},
     {k:'anon',n:'匿名区',d:'ANON'}
   ];
-  var FM={ board:'all', tab:'home', pid:null, onlyFollow:false, xray:false, preset:false };
+  var FM={ board:'all', tab:'home', pid:null, onlyFollow:false, xray:false, preset:false, feed:'all' };
   function fmBoardName(k){
     if(k==='mine') return '我的';
     if(k==='fav') return '收藏';
@@ -86745,17 +86899,17 @@ var ib=!!XHS_IMG_BUSY[p.id];
         body:'这里是树洞，也是碎碎念角落：有情绪、有日常吐槽、有分享。\n深夜的心事、下班的晚霞、合租的糟心事，都能在这儿说。\n不必精致，不必正能量，真实就好。',
         replies:[['夜航船','先顶一个，规则看完了。'],['橘子汽水','这个板块我喜欢。']]}),
       mk({i:1, board:'life', anon:true,
-        title:'凌晨两点，突然觉得生活好没意思。',
-        body:'刚加完班走在路上，风特别大。翻遍微信，连个能发“我好累”的人都没有。感觉自己像个孤岛。',
-        replies:[['网友A','抱抱楼主，去吃点热乎的，洗个热水澡早点睡。'],['网友B','哎，成年人的崩溃就在一瞬间，明天还要早起搬砖。']]}),
+        title:'连续加班后把门禁卡落在工位了',
+        body:'到楼下才发现，办公室已经锁门。物业说只能等明早同事来，我现在坐在便利店里，主要是不知道该去酒店还是在附近等几个小时。有人遇到过吗？',
+        replies:[['夜航船','先问物业能不能联系值班安保，很多楼不是完全没人。别在外面硬熬一夜。'],['半糖去冰','酒店临时订可能贵，看看公司附近有没有24小时自习室，至少能充电和坐着。']]}),
       mk({i:2, board:'life', name:'住在风里',
-        title:'今天下班路上拍到的晚霞！',
-        body:'路边随手拍的，粉紫色的云，感觉今天一整天的疲惫都被治愈了。',
-        replies:[['网友C','好美啊，像油画一样！'],['网友D','楼主的网名好文艺，是不是平时喜欢写诗？']]}),
+        title:'楼下早餐店终于把塑料凳换了',
+        body:'以前那几张一坐就晃，今天全换成木头的了。老板还在凳腿下面垫纸壳，豆浆还是原来的味道。',
+        replies:[['白噪音','这种每天路过的小变化反而很容易记住。'],['小林同学','重点是有没有涨价，我学校门口换完桌椅第二天就贵了两块。']]}),
       mk({i:3, board:'life', name:'小林同学',
-        title:'无语，合租室友总是不洗碗怎么办？',
-        body:'水槽里的碗堆了三天了，我真的要疯了，又不想因为这点破事撕破脸。',
-        replies:[['网友E','把他的碗扔垃圾桶，问就是不知道。'],['网友F','打不过就加入，你也放那别洗。']]}),
+        title:'二手平台买的电饭煲有股香水味，怎么去掉？',
+        body:'内胆和盖子都洗了两遍，也空煮过一次，饭没味道但机器加热时还是能闻到。卖家说之前放衣柜旁边。还能处理吗，还是直接退？',
+        replies:[['楼下修车的老陈','先别拆机，密封圈能取就单独泡。加热还有味多半进了塑料件，能退就退，别拿吃饭的东西赌。'],['半糖去冰','拍视频留证据再申请退，别先点确认收货。']]}),
 
       /* ===== 板块二 · 八卦：吃瓜茶水间 ===== */
       mk({i:4, board:'chat', pinned:true, digest:true, name:'版务组',
@@ -86805,6 +86959,15 @@ var ib=!!XHS_IMG_BUSY[p.id];
         localStorage.setItem('forum.posts.pinfix.v1','1');
       }
     }catch(e){}
+    // 旧安装里三篇最明显的模板帖只在原文未被用户改过时替换，用户自己的帖子与回复不动。
+    try{
+      if(!localStorage.getItem('forum.posts.seedrefresh.v2')){
+        var fresh=fmSeed(),map={};fresh.forEach(function(p){map[p.id]=p;});var changed=false;
+        var oldTitles={'fp1':'凌晨两点，突然觉得生活好没意思。','fp2':'今天下班路上拍到的晚霞！','fp3':'无语，合租室友总是不洗碗怎么办？'};
+        a.forEach(function(p){if(oldTitles[p.id]===p.title&&map[p.id]){var keep={liked:p.liked,faved:p.faved,views:p.views};Object.keys(map[p.id]).forEach(function(k){p[k]=map[p.id][k];});p.liked=keep.liked;p.faved=keep.faved;p.views=keep.views;changed=true;}});
+        if(changed)fmSavePosts(a);localStorage.setItem('forum.posts.seedrefresh.v2','1');
+      }
+    }catch(e){}
     return false;
   }
 
@@ -86815,6 +86978,9 @@ var ib=!!XHS_IMG_BUSY[p.id];
     else if(FM.board==='fav') a=a.filter(function(p){ return !!p.faved; });
     else if(FM.board==='anon') a=a.filter(function(p){ return !!p.anon; });
     else if(FM.board!=='all') a=a.filter(function(p){ return p.board===FM.board; });
+    if(FM.feed==='roles') a=a.filter(function(p){ return !!p.roleId || (p.floors||[]).some(function(f){return !!f.roleId;}); });
+    else if(FM.feed==='joined') a=a.filter(function(p){ return !!p.isMe || (p.floors||[]).some(function(f){return !!f.isMe;}); });
+    else if(FM.feed==='updates') a=a.filter(function(p){ return Array.isArray(p.updates)&&p.updates.length; });
     a.sort(function(x,y){
       if(!!x.pinned!==!!y.pinned) return x.pinned?-1:1;
       return (y.ts||0)-(x.ts||0);
@@ -86954,15 +87120,18 @@ var ib=!!XHS_IMG_BUSY[p.id];
     var list=$('fmList'); if(!list) return;
     fmRenderBoards();
     var a=fmVisible();
-    var hero='<div class="fm-tp-hero"><h3>推荐</h3><p>最新、最热的帖子，挑一个进去逛逛。</p></div>';
+    var hero='<div class="fm-tp-hero"><h3>推荐</h3><p>帖子会继续盖楼，也可能出现补充、反转和后续。</p></div>'+ 
+      '<div class="fm-feed-filters">'+[['all','全部'],['roles','角色参与'],['joined','我参与的'],['updates','有后续']].map(function(x){return '<button class="fm-feed-filter'+(FM.feed===x[0]?' on':'')+'" data-fmfeed="'+x[0]+'" type="button">'+x[1]+'</button>';}).join('')+'</div>';
     if(!a.length){
       var tip=FM.board==='mine'?'你还没发过帖子':(FM.board==='fav'?'还没有收藏的帖子':(FM.board==='anon'?'匿名区还没有帖子':'这个板块还没有帖子'));
       var sub=FM.board==='mine'?'点发布写一帖，论坛就会记住你。':(FM.board==='fav'?'在帖子里点「收藏」，就会收在这里。':(FM.board==='anon'?'发帖时勾选「匿名发帖」，帖子的署名就会变成「匿名」。':'点发布写一帖，或等角色们冒个泡。'));
       list.innerHTML=hero+'<div class="fm-empty"><b>'+tip+'</b>'+sub+'</div>';
+      Array.prototype.forEach.call(list.querySelectorAll('[data-fmfeed]'),function(b){b.onclick=function(){FM.feed=b.getAttribute('data-fmfeed')||'all';fmRenderHome();};});
       return;
     }
     list.innerHTML=hero+a.map(fmCardHTML).join('');
     fmBindCards(list);
+    Array.prototype.forEach.call(list.querySelectorAll('[data-fmfeed]'),function(b){b.onclick=function(){FM.feed=b.getAttribute('data-fmfeed')||'all';fmRenderHome();};});
   }
   function fmRenderTopic(){
     var list=$('fmList'); if(!list) return;
@@ -87103,13 +87272,17 @@ var ib=!!XHS_IMG_BUSY[p.id];
       '</div>'+
     '</div>';
     html+=fmFloorHTML(opFloor,p);
+    if(Array.isArray(p.updates)&&p.updates.length){
+      html+='<div class="fm-updates">'+p.updates.map(function(u,i){return '<div class="fm-update"><b>楼主更新 '+(i+1)+' · '+socTimeAgo(u.ts)+'</b>'+fmTxtHTML(u.text)+'</div>';}).join('')+'</div>';
+    }
     if(floors.length){
       html+='<div class="fm-f-sep"><span>全部回复 · '+floors.length+'</span></div>';
       html+=floors.map(function(f){ return fmFloorHTML(f,p); }).join('');
     }else{
       html+='<div class="fm-empty sm"><b>还没有人回复</b>你可以坐一楼。</div>';
     }
-    html+='<div class="fm-d-end">— 到底了，说两句 —</div>';
+    html+='<button class="fm-more-btn" id="fmThreadMore" type="button">看看后来怎么样了</button>'+
+      '<div class="fm-d-end">— 到底了，说两句 —</div>';
     box.innerHTML=html;
     box.scrollTop=0;
     Array.prototype.forEach.call(box.querySelectorAll('[data-fmact]'),function(b){
@@ -87125,23 +87298,24 @@ var ib=!!XHS_IMG_BUSY[p.id];
         else if(act==='fav') fmFavPost();
       };
     });
+    var more=$('fmThreadMore'); if(more) more.onclick=function(){ fmContinueThread(p.id,more); };
   }
   function fmLikeFloor(fid){
     if(fid==='op'){ fmLikePost(); return; }
     fmMutate(FM.pid, function(p){
       (p.floors||[]).forEach(function(f){
-        if(f.id===fid){ f.liked=!f.liked; f.likes=Math.max(0,(f.likes||0)+(f.liked?1:-1)); }
+        if(f.id===fid){ f.liked=!f.liked; f.likes=Math.max(0,(f.likes||0)+(f.liked?1:-1)); if(f.liked&&f.residentId)fmAffinityAdd(f.residentId,1); }
       });
     });
     fmRenderDetail();
   }
   function fmLikePost(){
-    fmMutate(FM.pid, function(p){ p.liked=!p.liked; p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1)); });
+    fmMutate(FM.pid, function(p){ p.liked=!p.liked; p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1)); if(p.liked&&p.residentId)fmAffinityAdd(p.residentId,1); });
     fmRenderDetail();
   }
   function fmFavPost(){
     var faved=false;
-    fmMutate(FM.pid, function(p){ p.faved=!p.faved; faved=p.faved; });
+    fmMutate(FM.pid, function(p){ p.faved=!p.faved; faved=p.faved; if(p.faved&&p.residentId)fmAffinityAdd(p.residentId,2); });
     fmRenderDetail();
     toast(faved?'已收藏这篇帖子':'已取消收藏');
   }
@@ -87170,6 +87344,45 @@ var ib=!!XHS_IMG_BUSY[p.id];
     }catch(e){}
   }
 
+  function fmRoleWave(pid, reason, count){
+    if(!fmAiReady()) return;
+    var owner=world101(), roles=[]; try{ roles=(visibleRoles101()||[]).slice(); }catch(e){}
+    if(!roles.length)return;
+    roles.sort(function(){return Math.random()-.5;}); roles=roles.slice(0,Math.max(1,Math.min(count||2,3)));
+    var at=0;
+    function next(){
+      if(at>=roles.length||owner!==world101())return;
+      var r=roles[at++],p=fmById(pid);if(!p||!roleFind(r.id)||!roleInCurrentWorld(r)){next();return;}
+      var floors=(p.floors||[]).slice(-7), last=floors.map(function(f){return (f.name||'网友')+'：'+String(f.text||'').replace(/\s+/g,' ').slice(0,150);}).join('\n');
+      var addressed=floors.length?floors[floors.length-1].name:'';
+      var persona=[r.name,r.occupation,r.personality,r.habits,r.schedule,r.description,r.scenario].filter(Boolean).join(' / ').slice(0,900);
+      var prompt='你是论坛用户「'+(r.name||'角色')+'」。人设：'+persona+'。\n帖子《'+p.title+'》：'+String(p.body||'').slice(0,260)+'。\n最近楼层：\n'+(last||'还没人回复')+'\n'+
+        '触发原因：'+String(reason||'你刚刷到这帖')+'。请决定你是否真有话可说；有就回复最近某个具体观点，也可以不同意、追问、接梗或只说一个实用细节。不要复述主帖，不要统一安慰，不要假装知道人设外的信息。'+(addressed?('可以自然接「'+addressed+'」上一层，但不必每次都@。'):'')+'只输出15-80字正文；实在不会参与就输出 SKIP。';
+      callAPI([{role:'system',content:'你是论坛里的真实用户。只输出回帖正文或 SKIP，不要署名和解释。'},{role:'user',content:prompt}],{temperature:1.02,maxTokens:150,timeout:45000,app:'forum'})
+      .then(function(t){if(owner!==world101())return;var s=String(t||'').trim().replace(/^[“"']|[”"']$/g,'');if(!s||/^SKIP[。.!！]?$/i.test(s))return;
+        fmMutate(pid,function(pp){pp.floors=pp.floors||[];pp.floors.push({id:uid(),no:pp.floors.length+2,name:r.name||'角色',avatar:r.avatar||'',roleId:r.id,isMe:false,text:s.slice(0,220),ts:Date.now(),likes:0,liked:false});});
+        if(FM.pid===pid)fmRenderDetail();
+      }).catch(function(){}).then(function(){setTimeout(next,500+Math.floor(Math.random()*900));});
+    }
+    next();
+  }
+
+  function fmContinueThread(pid,btn){
+    var p=fmById(pid);if(!p)return;if(!fmAiReady()){toast('配置模型接口后才能推演帖子后续');return;}
+    if(btn){btn.disabled=true;btn.textContent='正在看看后续…';}
+    var r=p.roleId?roleFind(p.roleId):null;
+    var author=r?('楼主是角色「'+r.name+'」，人设：'+rolePublicBio(r)):('楼主是论坛用户「'+(p.realName||p.name||'匿名')+'」，账号习惯：'+(p.authorBio||'普通网友'));
+    var history=(p.floors||[]).slice(-8).map(function(f){return (f.name||'网友')+'：'+String(f.text||'').slice(0,160);}).join('\n');
+    var old=(p.updates||[]).map(function(u){return u.text;}).join(' / ');
+    var prompt=author+'。原帖《'+p.title+'》：'+String(p.body||'').slice(0,300)+'。\n已有回复：\n'+(history||'暂无')+'\n已有后续：'+(old||'暂无')+'。\n'+
+      '推演一个合乎时间和事实边界的新后续。可以是楼主补充结果、澄清、改口、发现问题没解决，或说明暂时没有结论；不要强行反转和圆满。再写2条立场不同的自然回帖。只输出 JSON：{"update":"楼主更新","replies":["回复1","回复2"]}。';
+    callAPI([{role:'system',content:'你负责延续论坛帖子，只输出合法 JSON，不写 Markdown。'},{role:'user',content:prompt}],{temperature:.92,maxTokens:420,timeout:45000,app:'forum'})
+    .then(function(t){var o=parseJSONish(String(t||''));if(!o||!o.update)throw new Error('empty');var used={};
+      fmMutate(pid,function(pp){pp.updates=Array.isArray(pp.updates)?pp.updates:[];pp.updates.push({text:String(o.update).slice(0,500),ts:Date.now()});pp.lastUpdateTs=Date.now();pp.floors=pp.floors||[];(Array.isArray(o.replies)?o.replies:[]).slice(0,2).forEach(function(tx){var u=fmPickRegular(used,pp.board)||fmFakeUser();pp.floors.push({id:uid(),no:pp.floors.length+2,name:u.name,avatar:u.avatar||'',residentId:u.residentId||'',roleId:null,isMe:false,text:String(tx).slice(0,220),ts:Date.now(),likes:0,liked:false});});});
+      fmRenderDetail();fmMem('论坛帖「'+p.title+'」有了新后续');toast('帖子有新后续了');fmRoleWave(pid,'楼主刚补充了后续，其他网友也在讨论',2);
+    }).catch(function(){toast('后续生成失败，检查一下接口');}).then(function(){if(btn){btn.disabled=false;btn.textContent='再看看后续';}});
+  }
+
   /* —— 回复：本人回帖 → 楼主角色可能接话 —— */
   function fmSendReply(text){
     var t=String(text||'').trim(); if(!t) return false;
@@ -87185,8 +87398,9 @@ var ib=!!XHS_IMG_BUSY[p.id];
     fmMem('你在「'+title+'」里回帖：'+t.slice(0,40));
     var box=$('fmDScroll'); if(box) box.scrollTop=box.scrollHeight;
     toast('已回复');
-    // 楼主是角色的话，有一定概率接一句
-    if(roleId && Math.random()<0.7) setTimeout(function(){ fmRoleReply(pid,true); }, 1400);
+    // 不再只有楼主接话：相关角色会分批看到帖子，也可能彼此接楼。
+    if(roleId && Math.random()<0.82) setTimeout(function(){ fmRoleReply(pid,true); }, 900);
+    setTimeout(function(){ fmRoleWave(pid,'用户刚在帖子里回复了，讨论继续',2); },1500);
     return true;
   }
   function fmRoleReply(pid, auto){
@@ -87264,8 +87478,8 @@ var ib=!!XHS_IMG_BUSY[p.id];
       fmRender(); fmOpenPost(id);
       fmMem('你在论坛发了一帖：「'+title+'」');
       toast('已发布');
-      // 角色刷到就来坐个沙发
-      fmRoleSofa(id);
+      // 多个角色分批刷到，不再永远只有一个固定“沙发”。
+      fmRoleWave(id,'用户刚发布了一篇新帖',Math.min(3,Math.max(1,(visibleRoles101()||[]).length)));
     };
   }
   function fmRoleSofa(pid){
@@ -87384,7 +87598,7 @@ var ib=!!XHS_IMG_BUSY[p.id];
         return /明星|艺人|歌手|演员|爱豆|偶像|idol|rapper|男团|女团|团体|演员|模特/i.test(t);
       });
     }catch(e){}
-    var me=fmMeName(),taken={},authors=[0,1,2].map(function(){return fmRandomPerson(taken,true);});
+    var me=fmMeName(),taken={},authors=[0,1,2].map(function(_,i){return fmRandomPerson(taken,true,(pool[i%pool.length]||pool[0]||{}).k);});
     var prompt='【本次生成参数】\n'+
       'boardType：'+types+'（从这些板块里选，其中 gossip＝八卦、life＝生活、star＝追星）\n'+
       'is_virtual_star：'+isVirtualStar+'\n'+
@@ -87393,7 +87607,7 @@ var ib=!!XHS_IMG_BUSY[p.id];
       '每个帖子可带 reply 数组作为评论区回复（star／gossip 板块务必带）。\n'+
       '输出的每个对象请额外附带：board（life/gossip/star）、anon（布尔，生活板块的 emo 树洞设为 true）、title、body、reply（字符串数组）。\n'+
       '——— 规则开始 ———\n'+fmRule()+'\n——— 规则结束 ———';
-    prompt+='\n按顺序使用以下三位楼主的视角，资料只决定语气和生活背景，正文不署名：'+JSON.stringify(authors.map(function(a){var r=a.roleId&&roleFind(a.roleId);return r?rolePublicBio(r):'普通网友';}))+
+    prompt+='\n按顺序使用以下三位楼主的视角，资料只决定语气和生活背景，正文不署名：'+JSON.stringify(authors.map(function(a){var r=a.roleId&&roleFind(a.roleId);return r?rolePublicBio(r):(a.bio||'普通网友');}))+
       '\n像常逛这个版的网友开楼。生活版从具体困扰或个人经历起帖，交代已试过的办法或纠结之处。八卦版区分亲眼所见和听说，追星版写具体舞台、抢票或同好交流。回复只写正文，有人追问楼主漏掉的细节，有人分享不同经历，长短错开，可以歪楼。';
     var btn=$('fmRuleBtn'); if(btn)btn.classList.add('spin');
     callAPI([{role:'system',content:'你是论坛后端推演引擎。严格按用户给的规则输出，只输出纯 JSON 数组，不要任何解释或 Markdown 标记。'},{role:'user',content:prompt}],
@@ -87412,15 +87626,15 @@ var ib=!!XHS_IMG_BUSY[p.id];
           var replies=Array.isArray(x.reply)?x.reply:(x.replies&&Array.isArray(x.replies)?x.replies:(x.reply?[x.reply]:[]));
           var ts=Date.now()-Math.floor(Math.random()*60000);
           var post={ id:uid(), board:bd, title:String(x.title||'无标题').slice(0,48), body:String(x.body||''),
-            name:anon?'匿名':person.name, avatar:anon?'':person.avatar, roleId:anon?null:person.roleId,
+            name:anon?'匿名':person.name, avatar:anon?'':person.avatar, roleId:anon?null:person.roleId, residentId:person.residentId||'', authorBio:person.bio||'',
             anon:anon, realName:anon?person.name:'', realAvatar:anon?person.avatar:'',
             isMe:false, ts:ts, views:30+Math.floor(Math.random()*260), likes:Math.floor(Math.random()*30),
             liked:false, faved:false, pinned:false, digest:false, floors:[] };
           replies.slice(0,3).forEach(function(rt,ix){
-            var r2=fmRandomPerson(taken,false);
+            var r2=fmRandomPerson(taken,false,bd);
             var rAnon=/^匿名|纯路人|网友[A-Za-z]?$/.test(String(rt)) && Math.random()<0.3;
             post.floors.push({ id:uid(), no:ix+2, name:rAnon?'匿名':r2.name, avatar:rAnon?'':r2.avatar,
-              roleId:rAnon?null:r2.roleId, anon:rAnon, realName:rAnon?r2.name:'',
+              roleId:rAnon?null:r2.roleId, residentId:r2.residentId||'', anon:rAnon, realName:rAnon?r2.name:'',
               isMe:false, text:String(rt), ts:ts+(ix+1)*60000, likes:0, liked:false });
           });
           a.push(post); add++;
