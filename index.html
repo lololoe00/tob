@@ -1328,7 +1328,7 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
     color:var(--dpc-text,#3a3a3a);user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer;overflow:visible}
   .desk-grid:not(.tb-free) .dk-card-user.uc-custom-grid{grid-column:span var(--uc-cols);height:var(--uc-height);min-height:var(--uc-height);padding:var(--uc-pad,8px)}
   #ucGrid[hidden]{display:none}
-  .dk-card.dk-sz-22{grid-column:span 2;height:154px;min-height:154px}
+  .dk-card.dk-sz-22{grid-column:span 2;grid-row:span 2;height:auto;min-height:176px}
   .dk-card.dk-sz-42{grid-column:span 4;height:154px;min-height:154px} .dk-card.dk-sz-24{grid-column:span 2;height:292px;min-height:292px}
   .dk-card.dk-sz-44{grid-column:span 4;height:282px;min-height:282px}
   .dk-card.dk-sz-44 .dkc-figma{height:100%}
@@ -6814,7 +6814,7 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
 .bt-studio input[type=checkbox],.bt-check input[type=checkbox]{appearance:auto;width:17px;height:17px;flex:0 0 17px;accent-color:#317060}
 .bt-studio details{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:9px 11px}
 .bt-studio summary{cursor:pointer;font-weight:650}
-.bt-studio iframe{width:100%;display:block;height:170px;border:none;border-radius:12px;background:#f6f7f8;margin:8px 0}
+.bt-studio iframe{width:100%;display:block;height:clamp(260px,45vh,430px);min-height:240px;border:none;border-radius:12px;background:#f6f7f8;margin:8px 0}
 .bt-tools{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
 .bt-tools button,.bt-tools .btn{min-width:0;padding:8px 10px;font-size:12px;flex:1 0 auto;border-radius:10px}
 .bt-tools button:not(.btn){background:var(--them);color:var(--ink);border:1px solid var(--line)}
@@ -6914,8 +6914,8 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .dbp-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
   .dbp-hd b{font-size:13.5px;color:var(--ink)}
   .dbp-hd span{font-size:10px;color:var(--ink-soft)}
-  .dbp-stage{width:100%;max-width:300px;margin:0 auto;border-radius:20px;overflow:hidden;
-    background:var(--desk-wall,var(--neu-bg));box-shadow:0 8px 26px rgba(0,0,0,.16);padding:14px 14px 12px}
+  .dbp-stage{width:100%;max-width:340px;margin:0 auto;border-radius:20px;overflow:visible;
+    background:var(--desk-wall,var(--neu-bg));box-shadow:0 8px 26px rgba(0,0,0,.16);padding:26px 14px 12px}
   .dbp-card{position:relative;background:var(--dpc-card);border-radius:16px;padding:26px 10px 10px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
   html[data-pat-card="true"] .dbp-card{border:0;
     background:var(--pat-card),var(--patb-card)}
@@ -7158,6 +7158,8 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .off-footer textarea:focus{border-color:var(--ink-soft)}
   .off-gen,.off-send{flex:0 0 34px;width:34px;height:38px;border:0;border-radius:0;background:transparent;
     cursor:pointer;display:grid;place-items:center;padding:0}
+  .off-photo{flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink-soft);font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer}
+  .off-photo:disabled{opacity:.48;cursor:wait}
   .off-gen{color:#b6b6bc}   /* 浅灰：向上的箭头 */
   .off-send{color:#8a8a90}  /* 中灰：纸飞机 */
   .off-gen:disabled,.off-send:disabled{opacity:.35;cursor:default}
@@ -7968,6 +7970,9 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .ig-eng-row{display:flex;gap:8px}
   .ig-eng{flex:1;border:1px solid rgba(0,0,0,.08);background:#fff;border-radius:12px;padding:10px 8px;font-size:12.5px;font-weight:600;color:var(--ink);font-family:inherit;cursor:pointer}
   .ig-eng.on{border-color:var(--ink);background:var(--ink);color:var(--panel)}
+  .ig-ratio-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 1px 2px}
+  .ig-ratio-row label{font-size:12px;color:var(--ink-soft)}
+  .ig-ratio-row select{width:auto;min-width:112px;padding:6px 24px 6px 9px;font-size:12px;border-radius:9px}
   .ig-api .ig-tabs{margin-left:12px;margin-right:12px}
   .ig-api .set-note{margin-left:12px;margin-right:12px}
   .ig-api .set-card .set-note{margin-left:0;margin-right:0}
@@ -18481,8 +18486,8 @@ img.ph-prof-av{display:block}
 </div>
 <script>
 /* 版本与更新内容：更新弹窗、关于与更新、公众号「小手机情报局」共用这一份 */
-window.XJT_APP_VER='1.1.129';
-window.XJT_RELEASES=[{v:'1.1.129',d:'2026-12-25',t:'桌面卡片扩展',k:'仿 Ins 聊天与动态组件',brief:['新增聊天对话、单条气泡、点赞评论、状态栏和输入框等卡片，可单独组合使用。'],items:['即影相机、数码拍立得、ins动态和 MP3 卡片本体缩短，保留原桌面占位尺寸。','卡片照片和文字继续支持独立编辑。']},{v:'1.1.122',d:'2026-12-24',t:'角色相簿与聊天背景',k:'头像 · 背景 · 心声翻译',brief:['相簿顶部左右滑动选择角色，上传头像后可按人设自动更换。'],items:['聊天设置可分别更换聊天背景和顶栏图片。','普通心声和状态面板跟随翻译目标语言。外语内容在查看时自动调用翻译接口，可能产生费用。']},{v:'1.1.121',d:'2026-12-24',t:'设置与世界书显示调整',k:'字号 · 书架',brief:['缩小恢复字号按钮，书架英文标题随可用宽度缩放。'],items:['优化窄屏和大字号下的排版。']},{v:'1.1.120',d:'2026-12-24',t:'角色表达调整',k:'人设 · 世界书',brief:['线上、心声和线下按人设与关系决定语气和情绪强度。'],items:['保留符合角色的反问、调侃与内外反差，自定义心声规则继续生效。']},{v:'1.1.119',d:'2026-12-24',t:'聊天与线下互动调整',k:'世界书 · 心声 · 邀请',brief:['调整日常语气和心声，减少无依据的揣测与反问。'],items:['连同记忆清空后，本会话不再自动引用清空前的线下记录，线下存档保留。','优化世界书触发、情侣空间邀请识别和回复格式兼容，增加线下回复篇幅余量。']},{v:'1.1.118',d:'2026-12-24',t:'登录提示修复',k:'小屏适配',brief:['登录长提示自动换行，左右保留空隙。'],items:['修复旧账号升级提示超出屏幕的问题。']},{v:'1.1.117',d:'2026-12-24',t:'约会同行与店铺修复',k:'同行钱包 · 记忆 · 行程',brief:['角色请客和离店记忆跟随实际同行角色，切换店铺时忽略迟到的回复。'],items:['约会对话、点单与行程总结支持生活独立接口。','修复行程总结返回后写错角色的问题。']},{v:'1.1.116',d:'2026-12-24',t:'桌面美化预设修复',k:'导入后另存 · 卡片恢复',brief:['从磨砂切换到新拟态后，预设栏随桌面同步更新。'],items:['勾选保存布局时一并保存已摆放的卡片模板和照片。','预设写入完成后再提示保存成功。']},{v:'1.1.115',d:'2026-12-24',t:'旧版桌面美化包兼容修复',k:'桌面类型 · 布局 · 底栏',brief:['旧版自由布局美化包可在导入时切换到新拟态桌面。'],items:['导入自由布局后显示第一页，恢复方案中指定的图标。','兼容旧方案底栏中的 3Ds 图标。']},{v:'1.1.114',d:'2026-12-24',t:'圣诞灰白信纸',k:'平安夜 · 圣诞节',brief:['平安夜和圣诞节的来信换成灰白信纸。'],items:['拆信和重读使用同款信纸，保留灰色信封与红色火漆。']},{v:'1.1.113',d:'2026-12-24',t:'线下心声入口修复',k:'立即见面 · 剧情剧场',brief:['进入线下故事后，点击顶部或对话旁的角色头像都可以查看心声。'],items:['点击对话正文仍可打开消息操作，封面头像仍用于切换角色。','线下心声卡片重新生成时读取当前剧情。']},{v:'1.1.112',d:'2026-12-24',t:'心声触发与保存修复',k:'自动补算 · 手动刷新',brief:['修复普通心声重新推算后没有更新的问题。','连续聊天时按当前会话的轮数触发心声。'],items:['修复上一轮仍在推算时漏掉新一轮心声的问题。','线下心声支持消息独立接口，关闭自动推算后仍可手动刷新。']},{v:'1.1.111',d:'2026-12-24',t:'我们之间 · 手账与种花',k:'手账装饰 · 自动浇水',brief:['TA 来写会显示进度，贴上便签和装饰，页面放满后自动开新页。','已加入空间的角色每天首次进入种花页时自动浇一次水。'],items:['在纸张空白处左右滑动可翻页，手账最多保留 100 页。','已开花或 TA 当天已浇过水时跳过自动浇水。']},{v:'1.1.110',d:'2026-12-24',t:'显示设置与资料保护',k:'显示与控制 · 备份检查',brief:['全局字号、全屏显示、显示状态栏和悬浮控制台集中到显示与控制。','保留聊天、线下剧场和桌面美化，移除功能页 CSS 编辑器。'],items:['整包导入前检查设置、角色和身份资料。','本机数据库暂时无法读取时暂停启动，避免写入默认资料。']},{v:'1.1.109',d:'2026-12-24',t:'桌面图标与显示设置',k:'透明图标 · 独立底栏 · 全局字号',brief:['第一套桌面可调图标大小、圆角、底色、透明度与阴影。','设置内可调整字号，支持的浏览器可进入全屏。'],items:['修复内置风格颜色被覆盖、批量换图后底栏未刷新。','底栏可直接上传图片、调节透明度或分离显示。']},{v:'1.1.108',d:'2026-12-24',t:'功能页美化与文风调整',k:'分页面美化 · 番外续写 · 剧情连贯',brief:['导入备份时可选择只合并身份资料。','新增功能页 CSS 编辑器，区分番外、剧情剧场、立即见面与深渊回廊。'],items:['保留暂时读不到的头像和锁脸图片引用，设置存储失败时提醒。','线下按当前协议排版，剧本隔离日常聊天，番外续写沿用原笔法，深渊实时推演强调线索与后果。']},{v:'1.1.107',d:'2026-12-24',t:'按组件导出 CSS 框架',k:'心声、聊天卡片与其他美化分栏',brief:['美化工作台可搜索并单独导出 44 份框架，未写过 CSS 也能使用。'],items:['可选附带原生参考。修改后使用上传本栏导回，保留文件标记可按组件合并。','区分群红包和个人红包、亲属卡和支付记录、阅读和听歌记录。补齐位置与游戏卡片作用范围。']},{v:'1.1.106',d:'2026-12-24',t:'分场景预设与心声修复',k:'80 条默认预设 · 按场景选用',brief:['新增 57 条预设，支持搜索、展开正文和独立开关。','修复关闭心声或未到更新轮次仍要求输出标记的问题。'],items:['普通聊天、主动消息和线下相处分开选择规则，原有独立方案不自动追加。','修复心声混进气泡、面板重复请求及多行心声干扰条数检查的问题。','查手机后不再强制角色心虚。']},{v:'1.1.105',d:'2026-12-23',t:'本周使用时长',k:'黑白灰表盘 · 每周 60 分钟',brief:['北京时间每周一零点重新累计，满 60 分钟即达标。'],items:['超过目标继续记录，未达标不会自动停用。']},{v:'1.1.104',d:'2026-12-23',t:'设置首页 · 使用时长',k:'在账户下方看今日时长',brief:['蓝灰色半圆表盘显示今日使用时长，底部保留累计时长和活跃天数。'],items:['在卡片右上角管理统计参与状态，取消单独的时长详情页。']},{v:'1.1.103',d:'2026-12-23',t:'内测使用时长',k:'设置 → 数据与维护 → 使用时长',brief:['本轮自愿选择，拒绝不影响正常使用。无需额外邀请码。'],items:['同意后记录有效前台时长、活跃日期和功能次数。可在设置里查看或撤回。','后续轮次将重新展示参与条件，保留备份导出入口。']},{v:'1.1.102',d:'2026-12-23',t:'查手机内容修复',k:'按角色关系和实际对话显示消息。',brief:['不再固定补出妈妈、老陈、阿哲，预览跟随双方最近一句，修正双方头像，取消固定的小号对话和随机互动。','翻整台时切换角色或退出会停止后续请求，失败后可重试。'],items:['角色资料识别读取人设、日常及开场白，支持长文与本地明确关系，保留手动名单。','支持小手机副 API，修复生成异常时旧内容被覆盖、相册配图写错位置。']},{v:'1.1.101',d:'2026-12-23',t:'私信、配图与角色切换修复',k:'切换窗口后，回复和图片回到原来的位置。',brief:['修复 X 私信回复落到其他会话、生成私信覆盖新消息。','小红书切换到微博后，配图仍保存到原笔记，旧版卡住的图片可以重试。'],items:['按当前身份筛选社交、论坛和陪伴的候选角色。切换角色后，情侣空间忽略过期的生成结果。','修复社交副 API 识别，关闭编辑页后不再自动弹回草稿。','日程、入镜与外卖分享按身份筛选。亲属卡发送给选定角色，购物记录校验收卡人、当月累计额度与余额。','社交推荐分批生成，减少同时发起的请求。']},{v:'1.1.100',d:'2026-12-23',t:'安卓后台运行优化',k:'减少隐藏页面的绘制和图片处理。',brief:['退出五款单人小游戏后暂停画面刷新，重新打开继续。','关闭美化工作台后释放预览页面。'],items:['应用切到后台时暂缓相册缩略图队列，降低蛋仔闲逛的渲染分辨率。']},{v:'1.1.99',d:'2026-12-23',t:'备份恢复与美化修复',k:'导入备份时等待照片和聊天数据写入完成。',brief:['修复整页 CSS 分区识别与返回键丢失草稿。','修复取消小组件配色后仍保留预览色。'],items:['修复悬浮球回桌面后组队游戏仍运行，以及深渊回廊退出后仍加载的问题。','整页文件误传到分栏时提供提示。导入备份出错时停止自动刷新。']},{v:'1.1.98',d:'2026-12-23',t:'聊天与线下整页 CSS',k:'在美化工作台编辑、导入和导出整页样式。',brief:['聊天与线下分别导出为 CSS 文件，支持复制和实时示例。'],items:['保留分栏和专属样式，导入先预览，保存后应用。']},{v:'1.1.97',d:'2026-12-23',t:'桌面小组件文字配色',k:'修复部分小组件文字不跟随选色的问题。',brief:['内置与自制卡片支持嵌套文字、数字、弧形文字和动态更新内容改色。'],items:['资料卡心情栏文字可单独选色。','单卡可恢复跟随全局，取消修改时还原原有颜色。']}, {v:'1.1.96',d:'2026-12-23',t:'深渊回廊 · 双人同行',k:'组队后开启自由推演，可与队友一起进入新副本。',brief:['使用小手机接口时角色可婉拒邀请。队友有独立行动、对白、生命和理智值。','双人结算记录本局经历并同步到队友聊天。'],items:['新副本可以选择单人进入。存档保留实际队友和关键行动。','修复重复提交行动和重试上下文丢失。默认跟随游戏副 API 或当前对话接口。']},{v:'1.1.95',d:'2026-12-22',t:'组队游戏 · 角色行动',k:'在组队大厅查看最近一次角色行动的调用结果。',brief:['临时调用失败后，后续回合可恢复接口决策。'],items:['兼容数字字符串形式的行动编号。','保留组队模式，明确标注本地规则、接口选择和失败原因。']}, {v:'1.1.94',d:'2026-12-22',t:'游戏大厅入口和返回修复',k:'撤下磨砂桌面上的七个独立游戏入口。',brief:['七款游戏统一从游戏大厅打开。','修复奶油玩偶盒返回大厅和小游戏加载失败后无法重试。'],items:['统一小游戏返回方式，保留本次游戏进度。大富翁再来一局沿用当前模式。']},{v:'1.1.92',d:'2026-12-22',t:'磨砂玻璃桌面 · 全部应用',k:'第二页补齐应用入口。',brief:['补上日历、相册和设置，首页快捷应用也保留在全部应用中。'],items:['全部应用与快捷区候选列表统一去重，保留原有快捷排列和导入应用。']},{v:'1.1.91',d:'2026-12-22',t:'安卓稳定性优化与异常记录',k:'降低长时间使用时的内存占用。',brief:['安卓按需读取历史语音，减少相册和游戏缓存。','贴纸列表使用小图，添加时保留原图清晰度。'],items:['合并短时间内重复触发的桌面恢复。','Tobi 异常记录增加最近页面、打开时长和浏览器可提供的内存信息。系统直接结束浏览器时可能无法记录原因。']},{v:'1.1.90',d:'2026-12-22',t:'桌面恢复、聊天时间和好友互动',k:'修复桌面壁纸和卡片改色，更新组队状态判断。',brief:['修复壁纸预设与卡片配色被默认样式覆盖，回到前台重新应用桌面。','朋友圈角色互动检查关系网，全部已读原地刷新。'],items:['聊天持续标记早前消息，明早、明晚的约定不立即弹出线下邀请。','峡谷按队员身份、分路与对局阶段回复。新域名接收推送时兼容旧站链接。']},{v:'1.1.89',d:'2026-12-22',t:'拍照锁脸、贴纸和单条删除',k:'双人照片按选人顺序匹配参考图。',brief:['修复英文性别识别，区分左右人物，缺图和单图接口会提示。','101 张 PNG 贴纸随页面加载，拍照历史与礼物记录支持单条删除。'],items:['小焦糖只保留日程提醒，关闭主动闲聊、购物分享、听歌邀请和节日送礼。','删除记录不会删除另存入相册的照片。']},{v:'1.1.88',d:'2026-12-22',t:'随信照片 · 拆信时刻',k:'揭开火漆，取下夹在信上的照片。',brief:['照片和信纸依次抽出，点照片可单独查看。','支持保存到 Tobi 相册、重新生成和放回信纸。'],items:['照片尚未生成时可先读信，冲印完成后会自动夹入。','保留节日限定和双人照锁脸检查。']},{v:'1.1.87',d:'2026-12-22',t:'节日礼物与火漆信封',k:'仅节日当天送礼，平日不再送礼。',brief:['聊天右上角 → 设置和行为 → 节日礼物，可按角色开启送礼和自动附照，默认关闭。','许愿瓶右侧仅保留礼物记录。'],items:['拆信改为揭开火漆、翻开信封、抽出信纸。','须开启主动消息，同一身份每个节日当天最多收到一份。']},{v:'1.1.86',d:'2026-12-22',t:'来自常聊角色的礼物',k:'打开桌面，看看谁寄来一封信。',brief:['近两周互聊且开启主动消息的角色，每天合计最多送一份礼物。','在记忆的许愿瓶右侧查看礼物记录，可关闭惊喜或自动附照。'],items:['信件和礼物使用对话接口，照片使用生图接口，可能产生费用。双人照要求当前身份与角色均开启锁脸、有不同参考图且接口支持双图。','修复悬浮球回桌面后应用页仍遮挡的问题。']},{v:'1.1.85',d:'2026-12-22',t:'拍照 · 奶油风 PNG 贴纸',k:'换回手绘质感，保留透明白边。',brief:['新增整套 101 款透明 PNG 贴纸，打开贴纸面板时加载。','两顶圣诞帽保留完整帽檐和绒球。'],items:['气泡、爪印、铃铛、冬青、拐杖糖、水晶球、花环等可分别选择。','保留旋转防裁边和保存比例修复，移除圆嘴贴纸。']},{v:'1.1.84',d:'2026-12-22',t:'拍照 · 高清贴纸',k:'重绘两顶圣诞帽，拆开组合贴纸。',brief:['内置贴纸改为矢量绘制，支持独立移动、缩放和旋转。','修复圣诞帽裁边、保存时贴纸被拉伸的问题。'],items:['拆分气泡、爪印、耳朵、尾巴和圣诞装饰，移除圆嘴贴纸。','按相纸范围限制贴纸位置，保留旧照片中的原贴纸。']},{v:'1.1.83',d:'2026-12-22',t:'自制卡片 · 自由尺寸',k:'选择自定义，分别填写列数和行数。',brief:['新增 4×2 横卡和自定义尺寸，支持 1×5、1×6 等组合。','也可用 data-size 标记自动识别。'],items:['普通桌面最多四列，自由布局中的卡片按画布可用空间放置。']},
+window.XJT_APP_VER='1.1.138';
+window.XJT_RELEASES=[{v:'1.1.135',d:'2026-12-26',t:'编辑角色消息',k:'长按编辑 · 同步短期记忆',brief:['长按单聊中的角色文字消息即可编辑。'],items:['保存后同步到当前身份的短期记忆，再次修改更新同一条记录。']},{v:'1.1.134',d:'2026-12-26',t:'内测时长限制与白名单豁免',k:'未达标暂停 · 后台解除限制',brief:['完整统计周未达到 60 分钟的账号会暂时受限，并提示联系管理员。','管理员可在使用统计账号详情解除限制，放行名单自动免除时长限制。'],items:['使用时长限制在账号 Worker 服务端判断，白名单和解除状态由管理口令保护。']},{v:'1.1.133',d:'2026-12-26',t:'使用时长限制状态支持',k:'服务端停用提示 · 白名单豁免',brief:['客户端支持按账号服务返回的时长限制状态暂停访问并提示联系管理员。','支持账号服务返回白名单豁免状态，不显示统计同意门槛，也不计入使用时长。'],items:['管理员解除限制和白名单增删必须由账号服务端鉴权并保存，不能靠本地开关伪造。']},{v:'1.1.132',d:'2026-12-26',t:'内置生图画质与比例',k:'清爽通透 · 清晰自然',brief:['优化内置照片预设，增加自然透气感、主体清晰和细节表现，同时避免磨皮与过度锐化。','图像生成 API 设置新增默认比例，可选 1:1、3:4、4:3。'],items:['通用 AI 生图按 API 设置使用比例，相册拍照页继续优先自己的 DIY 比例。','按钮采用紧凑尺寸，保持现有 Tobi 风格。']},{v:'1.1.131',d:'2026-12-26',t:'分区美化重置与线下 CG',k:'当前分区重置 · 见面插图',brief:['美化页可单独重置当前分区样式，保留其他页面和桌面布局。','线下见面可按当前对话生成锁脸 CG，支持切换生成版本并保存到相册。'],items:['完善线下动作描写边界，要求承接当前场景，只写角色动作、表情与直接细节。','检查美化和线下操作按钮的尺寸与窄屏适配。']},{v:'1.1.130',d:'2026-12-26',t:'聊天互动与桌面布局修复',k:'位置 · 引用 · 拍一拍 · 一键重置',brief:['位置卡片和引用消息进入模型上下文，角色可按需引用用户原话。','双击角色头像拍一拍，按角色随机使用自定义后缀。'],items:['2×2 桌面卡片跨两行占位，另一侧可排 2×2 图标。','美化工具收起低频操作，增加一键重置与存储用量提示，修复预览被截断。']},{v:'1.1.129',d:'2026-12-25',t:'桌面卡片扩展',k:'仿 Ins 聊天与动态组件',brief:['新增聊天对话、单条气泡、点赞评论、状态栏和输入框等卡片，可单独组合使用。'],items:['即影相机、数码拍立得、ins动态和 MP3 卡片本体缩短，保留原桌面占位尺寸。','卡片照片和文字继续支持独立编辑。']},{v:'1.1.122',d:'2026-12-24',t:'角色相簿与聊天背景',k:'头像 · 背景 · 心声翻译',brief:['相簿顶部左右滑动选择角色，上传头像后可按人设自动更换。'],items:['聊天设置可分别更换聊天背景和顶栏图片。','普通心声和状态面板跟随翻译目标语言。外语内容在查看时自动调用翻译接口，可能产生费用。']},{v:'1.1.121',d:'2026-12-24',t:'设置与世界书显示调整',k:'字号 · 书架',brief:['缩小恢复字号按钮，书架英文标题随可用宽度缩放。'],items:['优化窄屏和大字号下的排版。']},{v:'1.1.120',d:'2026-12-24',t:'角色表达调整',k:'人设 · 世界书',brief:['线上、心声和线下按人设与关系决定语气和情绪强度。'],items:['保留符合角色的反问、调侃与内外反差，自定义心声规则继续生效。']},{v:'1.1.119',d:'2026-12-24',t:'聊天与线下互动调整',k:'世界书 · 心声 · 邀请',brief:['调整日常语气和心声，减少无依据的揣测与反问。'],items:['连同记忆清空后，本会话不再自动引用清空前的线下记录，线下存档保留。','优化世界书触发、情侣空间邀请识别和回复格式兼容，增加线下回复篇幅余量。']},{v:'1.1.118',d:'2026-12-24',t:'登录提示修复',k:'小屏适配',brief:['登录长提示自动换行，左右保留空隙。'],items:['修复旧账号升级提示超出屏幕的问题。']},{v:'1.1.117',d:'2026-12-24',t:'约会同行与店铺修复',k:'同行钱包 · 记忆 · 行程',brief:['角色请客和离店记忆跟随实际同行角色，切换店铺时忽略迟到的回复。'],items:['约会对话、点单与行程总结支持生活独立接口。','修复行程总结返回后写错角色的问题。']},{v:'1.1.116',d:'2026-12-24',t:'桌面美化预设修复',k:'导入后另存 · 卡片恢复',brief:['从磨砂切换到新拟态后，预设栏随桌面同步更新。'],items:['勾选保存布局时一并保存已摆放的卡片模板和照片。','预设写入完成后再提示保存成功。']},{v:'1.1.115',d:'2026-12-24',t:'旧版桌面美化包兼容修复',k:'桌面类型 · 布局 · 底栏',brief:['旧版自由布局美化包可在导入时切换到新拟态桌面。'],items:['导入自由布局后显示第一页，恢复方案中指定的图标。','兼容旧方案底栏中的 3Ds 图标。']},{v:'1.1.114',d:'2026-12-24',t:'圣诞灰白信纸',k:'平安夜 · 圣诞节',brief:['平安夜和圣诞节的来信换成灰白信纸。'],items:['拆信和重读使用同款信纸，保留灰色信封与红色火漆。']},{v:'1.1.113',d:'2026-12-24',t:'线下心声入口修复',k:'立即见面 · 剧情剧场',brief:['进入线下故事后，点击顶部或对话旁的角色头像都可以查看心声。'],items:['点击对话正文仍可打开消息操作，封面头像仍用于切换角色。','线下心声卡片重新生成时读取当前剧情。']},{v:'1.1.112',d:'2026-12-24',t:'心声触发与保存修复',k:'自动补算 · 手动刷新',brief:['修复普通心声重新推算后没有更新的问题。','连续聊天时按当前会话的轮数触发心声。'],items:['修复上一轮仍在推算时漏掉新一轮心声的问题。','线下心声支持消息独立接口，关闭自动推算后仍可手动刷新。']},{v:'1.1.111',d:'2026-12-24',t:'我们之间 · 手账与种花',k:'手账装饰 · 自动浇水',brief:['TA 来写会显示进度，贴上便签和装饰，页面放满后自动开新页。','已加入空间的角色每天首次进入种花页时自动浇一次水。'],items:['在纸张空白处左右滑动可翻页，手账最多保留 100 页。','已开花或 TA 当天已浇过水时跳过自动浇水。']},{v:'1.1.110',d:'2026-12-24',t:'显示设置与资料保护',k:'显示与控制 · 备份检查',brief:['全局字号、全屏显示、显示状态栏和悬浮控制台集中到显示与控制。','保留聊天、线下剧场和桌面美化，移除功能页 CSS 编辑器。'],items:['整包导入前检查设置、角色和身份资料。','本机数据库暂时无法读取时暂停启动，避免写入默认资料。']},{v:'1.1.109',d:'2026-12-24',t:'桌面图标与显示设置',k:'透明图标 · 独立底栏 · 全局字号',brief:['第一套桌面可调图标大小、圆角、底色、透明度与阴影。','设置内可调整字号，支持的浏览器可进入全屏。'],items:['修复内置风格颜色被覆盖、批量换图后底栏未刷新。','底栏可直接上传图片、调节透明度或分离显示。']},{v:'1.1.108',d:'2026-12-24',t:'功能页美化与文风调整',k:'分页面美化 · 番外续写 · 剧情连贯',brief:['导入备份时可选择只合并身份资料。','新增功能页 CSS 编辑器，区分番外、剧情剧场、立即见面与深渊回廊。'],items:['保留暂时读不到的头像和锁脸图片引用，设置存储失败时提醒。','线下按当前协议排版，剧本隔离日常聊天，番外续写沿用原笔法，深渊实时推演强调线索与后果。']},{v:'1.1.107',d:'2026-12-24',t:'按组件导出 CSS 框架',k:'心声、聊天卡片与其他美化分栏',brief:['美化工作台可搜索并单独导出 44 份框架，未写过 CSS 也能使用。'],items:['可选附带原生参考。修改后使用上传本栏导回，保留文件标记可按组件合并。','区分群红包和个人红包、亲属卡和支付记录、阅读和听歌记录。补齐位置与游戏卡片作用范围。']},{v:'1.1.106',d:'2026-12-24',t:'分场景预设与心声修复',k:'80 条默认预设 · 按场景选用',brief:['新增 57 条预设，支持搜索、展开正文和独立开关。','修复关闭心声或未到更新轮次仍要求输出标记的问题。'],items:['普通聊天、主动消息和线下相处分开选择规则，原有独立方案不自动追加。','修复心声混进气泡、面板重复请求及多行心声干扰条数检查的问题。','查手机后不再强制角色心虚。']},{v:'1.1.105',d:'2026-12-23',t:'本周使用时长',k:'黑白灰表盘 · 每周 60 分钟',brief:['北京时间每周一零点重新累计，满 60 分钟即达标。'],items:['超过目标继续记录，未达标不会自动停用。']},{v:'1.1.104',d:'2026-12-23',t:'设置首页 · 使用时长',k:'在账户下方看今日时长',brief:['蓝灰色半圆表盘显示今日使用时长，底部保留累计时长和活跃天数。'],items:['在卡片右上角管理统计参与状态，取消单独的时长详情页。']},{v:'1.1.103',d:'2026-12-23',t:'内测使用时长',k:'设置 → 数据与维护 → 使用时长',brief:['本轮自愿选择，拒绝不影响正常使用。无需额外邀请码。'],items:['同意后记录有效前台时长、活跃日期和功能次数。可在设置里查看或撤回。','后续轮次将重新展示参与条件，保留备份导出入口。']},{v:'1.1.102',d:'2026-12-23',t:'查手机内容修复',k:'按角色关系和实际对话显示消息。',brief:['不再固定补出妈妈、老陈、阿哲，预览跟随双方最近一句，修正双方头像，取消固定的小号对话和随机互动。','翻整台时切换角色或退出会停止后续请求，失败后可重试。'],items:['角色资料识别读取人设、日常及开场白，支持长文与本地明确关系，保留手动名单。','支持小手机副 API，修复生成异常时旧内容被覆盖、相册配图写错位置。']},{v:'1.1.101',d:'2026-12-23',t:'私信、配图与角色切换修复',k:'切换窗口后，回复和图片回到原来的位置。',brief:['修复 X 私信回复落到其他会话、生成私信覆盖新消息。','小红书切换到微博后，配图仍保存到原笔记，旧版卡住的图片可以重试。'],items:['按当前身份筛选社交、论坛和陪伴的候选角色。切换角色后，情侣空间忽略过期的生成结果。','修复社交副 API 识别，关闭编辑页后不再自动弹回草稿。','日程、入镜与外卖分享按身份筛选。亲属卡发送给选定角色，购物记录校验收卡人、当月累计额度与余额。','社交推荐分批生成，减少同时发起的请求。']},{v:'1.1.100',d:'2026-12-23',t:'安卓后台运行优化',k:'减少隐藏页面的绘制和图片处理。',brief:['退出五款单人小游戏后暂停画面刷新，重新打开继续。','关闭美化工作台后释放预览页面。'],items:['应用切到后台时暂缓相册缩略图队列，降低蛋仔闲逛的渲染分辨率。']},{v:'1.1.99',d:'2026-12-23',t:'备份恢复与美化修复',k:'导入备份时等待照片和聊天数据写入完成。',brief:['修复整页 CSS 分区识别与返回键丢失草稿。','修复取消小组件配色后仍保留预览色。'],items:['修复悬浮球回桌面后组队游戏仍运行，以及深渊回廊退出后仍加载的问题。','整页文件误传到分栏时提供提示。导入备份出错时停止自动刷新。']},{v:'1.1.98',d:'2026-12-23',t:'聊天与线下整页 CSS',k:'在美化工作台编辑、导入和导出整页样式。',brief:['聊天与线下分别导出为 CSS 文件，支持复制和实时示例。'],items:['保留分栏和专属样式，导入先预览，保存后应用。']},{v:'1.1.97',d:'2026-12-23',t:'桌面小组件文字配色',k:'修复部分小组件文字不跟随选色的问题。',brief:['内置与自制卡片支持嵌套文字、数字、弧形文字和动态更新内容改色。'],items:['资料卡心情栏文字可单独选色。','单卡可恢复跟随全局，取消修改时还原原有颜色。']}, {v:'1.1.96',d:'2026-12-23',t:'深渊回廊 · 双人同行',k:'组队后开启自由推演，可与队友一起进入新副本。',brief:['使用小手机接口时角色可婉拒邀请。队友有独立行动、对白、生命和理智值。','双人结算记录本局经历并同步到队友聊天。'],items:['新副本可以选择单人进入。存档保留实际队友和关键行动。','修复重复提交行动和重试上下文丢失。默认跟随游戏副 API 或当前对话接口。']},{v:'1.1.95',d:'2026-12-22',t:'组队游戏 · 角色行动',k:'在组队大厅查看最近一次角色行动的调用结果。',brief:['临时调用失败后，后续回合可恢复接口决策。'],items:['兼容数字字符串形式的行动编号。','保留组队模式，明确标注本地规则、接口选择和失败原因。']}, {v:'1.1.94',d:'2026-12-22',t:'游戏大厅入口和返回修复',k:'撤下磨砂桌面上的七个独立游戏入口。',brief:['七款游戏统一从游戏大厅打开。','修复奶油玩偶盒返回大厅和小游戏加载失败后无法重试。'],items:['统一小游戏返回方式，保留本次游戏进度。大富翁再来一局沿用当前模式。']},{v:'1.1.92',d:'2026-12-22',t:'磨砂玻璃桌面 · 全部应用',k:'第二页补齐应用入口。',brief:['补上日历、相册和设置，首页快捷应用也保留在全部应用中。'],items:['全部应用与快捷区候选列表统一去重，保留原有快捷排列和导入应用。']},{v:'1.1.91',d:'2026-12-22',t:'安卓稳定性优化与异常记录',k:'降低长时间使用时的内存占用。',brief:['安卓按需读取历史语音，减少相册和游戏缓存。','贴纸列表使用小图，添加时保留原图清晰度。'],items:['合并短时间内重复触发的桌面恢复。','Tobi 异常记录增加最近页面、打开时长和浏览器可提供的内存信息。系统直接结束浏览器时可能无法记录原因。']},{v:'1.1.90',d:'2026-12-22',t:'桌面恢复、聊天时间和好友互动',k:'修复桌面壁纸和卡片改色，更新组队状态判断。',brief:['修复壁纸预设与卡片配色被默认样式覆盖，回到前台重新应用桌面。','朋友圈角色互动检查关系网，全部已读原地刷新。'],items:['聊天持续标记早前消息，明早、明晚的约定不立即弹出线下邀请。','峡谷按队员身份、分路与对局阶段回复。新域名接收推送时兼容旧站链接。']},{v:'1.1.89',d:'2026-12-22',t:'拍照锁脸、贴纸和单条删除',k:'双人照片按选人顺序匹配参考图。',brief:['修复英文性别识别，区分左右人物，缺图和单图接口会提示。','101 张 PNG 贴纸随页面加载，拍照历史与礼物记录支持单条删除。'],items:['小焦糖只保留日程提醒，关闭主动闲聊、购物分享、听歌邀请和节日送礼。','删除记录不会删除另存入相册的照片。']},{v:'1.1.88',d:'2026-12-22',t:'随信照片 · 拆信时刻',k:'揭开火漆，取下夹在信上的照片。',brief:['照片和信纸依次抽出，点照片可单独查看。','支持保存到 Tobi 相册、重新生成和放回信纸。'],items:['照片尚未生成时可先读信，冲印完成后会自动夹入。','保留节日限定和双人照锁脸检查。']},{v:'1.1.87',d:'2026-12-22',t:'节日礼物与火漆信封',k:'仅节日当天送礼，平日不再送礼。',brief:['聊天右上角 → 设置和行为 → 节日礼物，可按角色开启送礼和自动附照，默认关闭。','许愿瓶右侧仅保留礼物记录。'],items:['拆信改为揭开火漆、翻开信封、抽出信纸。','须开启主动消息，同一身份每个节日当天最多收到一份。']},{v:'1.1.86',d:'2026-12-22',t:'来自常聊角色的礼物',k:'打开桌面，看看谁寄来一封信。',brief:['近两周互聊且开启主动消息的角色，每天合计最多送一份礼物。','在记忆的许愿瓶右侧查看礼物记录，可关闭惊喜或自动附照。'],items:['信件和礼物使用对话接口，照片使用生图接口，可能产生费用。双人照要求当前身份与角色均开启锁脸、有不同参考图且接口支持双图。','修复悬浮球回桌面后应用页仍遮挡的问题。']},{v:'1.1.85',d:'2026-12-22',t:'拍照 · 奶油风 PNG 贴纸',k:'换回手绘质感，保留透明白边。',brief:['新增整套 101 款透明 PNG 贴纸，打开贴纸面板时加载。','两顶圣诞帽保留完整帽檐和绒球。'],items:['气泡、爪印、铃铛、冬青、拐杖糖、水晶球、花环等可分别选择。','保留旋转防裁边和保存比例修复，移除圆嘴贴纸。']},{v:'1.1.84',d:'2026-12-22',t:'拍照 · 高清贴纸',k:'重绘两顶圣诞帽，拆开组合贴纸。',brief:['内置贴纸改为矢量绘制，支持独立移动、缩放和旋转。','修复圣诞帽裁边、保存时贴纸被拉伸的问题。'],items:['拆分气泡、爪印、耳朵、尾巴和圣诞装饰，移除圆嘴贴纸。','按相纸范围限制贴纸位置，保留旧照片中的原贴纸。']},{v:'1.1.83',d:'2026-12-22',t:'自制卡片 · 自由尺寸',k:'选择自定义，分别填写列数和行数。',brief:['新增 4×2 横卡和自定义尺寸，支持 1×5、1×6 等组合。','也可用 data-size 标记自动识别。'],items:['普通桌面最多四列，自由布局中的卡片按画布可用空间放置。']},
   {v:'1.1.82',d:'2026-12-22',t:'自制卡片尺寸与排版修复',k:'自制卡片默认自动识别尺寸，也可以手动指定。',brief:['支持 2×2、2×4、4×4，保存后再次添加会沿用模板尺寸。','修复部分卡片指令丢失模板编号和尺寸的问题。','调整保存按钮和提示条的间距。'],items:['根据尺寸标记、设计尺寸或外框比例识别卡片。无法确定时提示手选。','编辑已有模板可同步更新已放置的卡片。']},
   {v:'1.1.81',d:'2026-12-22',t:'壁纸配色对齐修复',k:'调整桌面美化中的图案配色。',brief:['图案色 A、底色 B 和「黑白」按钮等高对齐。'],items:['修复壁纸配色区的按钮偏高问题，保留主屏幕图标原样。']},
   {v:'1.1.80',d:'2026-12-22',t:'桌面美化功能页排版调整',k:'主屏幕和底栏图标恢复至 1.1.78 的显示方式。',brief:['桌面美化页的按钮和选项按列对齐。','保留长按新增卡片和折叠式卡片管理。'],items:['统一壁纸、图标、卡片和代码页的操作按钮高度和间距。','恢复主屏幕和底栏图标的原有尺寸及间距，保留自定义图片和布局。']},
@@ -21362,6 +21367,7 @@ window.AppAssetProgress=function(key, p){
     <button class="off-gen" id="offAi" type="button" aria-label="生成" title="点此让 AI 生成剧情">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
     </button>
+    <button class="off-photo" id="offPhoto" type="button" aria-label="生成见面插图" title="根据当前见面生成插图">图</button>
     <button class="off-send" id="offSend" type="button" aria-label="发送">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13L21 3"/></svg>
     </button>
@@ -22568,6 +22574,7 @@ var HEART_RULES_V5=[
     neg: 'lowres, extra people, duplicate, face fusion, fused faces, merged bodies, extra limbs, extra fingers, bad hands, deformed fingers, mutated hands, bad anatomy, limb crossover, clothing errors, blurry, watermark, text, signature, plastic skin, over-smoothed, airbrushed, flat color, cel shading, cartoon, 3d render, cgi, nsfw, nude, explicit'
   };
   var NAI_PRESET_MODE_KEY = 'sys.imgApi.nai.presetMode.v1';
+  var IMG_RATIO_KEY='sys.imgApi.ratio.v1';
   // 兼容旧引用：默认整体为空即「没有覆盖式自定义预设」
   var NAI_PRESET_DEFAULT='';
   var IMG_PRESET_DEFAULT=[
@@ -22580,6 +22587,8 @@ var HEART_RULES_V5=[
     '【必须包含的摄影特征（英文）】',
     '- 真实瑕疵：`realistic photography, slight imperfections, natural skin texture, unretouched`',
     '- 镜头感：`shot on iPhone, front camera selfie, mirror selfie, candid portrait, depth of field, slight motion blur`',
+    '- 氧气感：`airy fresh atmosphere, soft natural daylight, clean bright tones, gentle highlights, natural candid moment`（清爽通透，不要过曝或过度磨皮）',
+    '- 清晰度：`high detail, crisp focus on the subject, clear facial features, fine natural texture, balanced exposure`（清楚自然，不加锐化光晕，不做塑料皮肤）',
     '- 光影：`natural lighting, dim light, warm room light, harsh sunlight`',
     '',
     '【避免使用的词汇（Negative Prompt）】',
@@ -22590,7 +22599,7 @@ var HEART_RULES_V5=[
     '[发图: 自拍 | Selfie shot on iPhone, front camera, a handsome young man with dark hair and dark brown eyes, wearing a loose white shirt, standing in a messy bedroom, natural window light, realistic skin texture, slight film grain | 刚起床。]'
   ].join('\n');
   // 附加到绘图接口的英文摄影尾缀：与预设里的「必须包含的摄影特征」保持一致，短而稳，避免风格跑偏
-  var PHOTO_TAIL='realistic photography, natural skin texture, unretouched, shot on iPhone, natural lighting, slight imperfections, no text, no watermark';
+  var PHOTO_TAIL='realistic photography, natural skin texture, unretouched, shot on iPhone, soft natural daylight, airy fresh atmosphere, clean bright tones, crisp focus on the subject, high detail, fine natural texture, balanced exposure, slight imperfections, no text, no watermark';
   // 带参考图时固定加在最前面的那句：把「同一个人」说死，只说 same person 很多模型会自由发挥
   var LOCK_REF_PREFIX='The person must be exactly the same individual as the reference image: same face shape, same eyes, same nose and lips, same hairstyle and hair color, same age and skin tone. Only pose, expression, clothing and background may change. Do not redesign, beautify, slim or de-age the face. ';
   // 锁脸规则：内置固定文案，不可编辑、不在界面展示；只在「角色锁脸」开启时注入系统提示词
@@ -24572,7 +24581,7 @@ return saved108;}
     }
     // 只写当前「身份组合」的会话桶：大号/User 小号/Char 小号各自一条会话
     if(!settings.curRoleId) return;
-    save(bucketKey('msg', curConvId(settings.curRoleId)), messages);
+    return save(bucketKey('msg', curConvId(settings.curRoleId)), messages);
   }
   /* 本站代理开关：默认开。开着时前端只请求同源 /api/*，
      由 functions/api/[[path]].js 注入真实密钥并回源；关掉则回退到「自己填地址 + Key 直连」。 */
@@ -24660,7 +24669,7 @@ return saved108;}
   }
   function writeBucket(kind, rid, val){
     if(!rid) rid = settings.curRoleId || 'default';
-    save(bucketKey(kind, rid), val);
+    return save(bucketKey(kind, rid), val);
   }
   /* —— 聊天设置也按角色隔离 ——
      回复条数、真人感、流式、自动回复、主动消息、心声、动作、表情包、时间感知、温度、上下文轮数
@@ -25576,7 +25585,7 @@ return '【表达与相处规则】事实、隐私和本轮格式优先，表达
   function memNormShort(x){
     if(x && typeof x === 'object'){
       x.id = x.id || uid();
-      x.text = memCleanText(x.text, 40);
+      x.text = x.sourceMessageId ? String(x.text||'').trim() : memCleanText(x.text, 40);
       x.w = memWeight(x.w);
       x.pin = !!x.pin;
       x.tags = memTagList(x.tags);
@@ -26017,6 +26026,7 @@ L.push('条数、标点与分隔符只约束聊天台词。先写台词，再按
       + '· 只写这一刻：承接对方刚说的话，写被这句话戳到之后的第一个反应，有因果、有停顿；不补前因后果，不写心理独白，不做情绪总结。\n'
       + '· 克制：情绪藏在动作和细节里，不解释、不抒情；不堆形容词，不要每句都用「顿了顿」「深吸一口气」。\n'
       + '· 边界：只写 CHAR 自己的动作神态和眼前可感的细节，不铺开写场景（那是旁白的事），绝不代替用户（对方）做动作、说话或产生内心活动。\n'
+      + '· 只写动作与表情：动描必须回应当前对话，只写角色此刻实际做出的动作、可见表情和与动作直接相关的细节；不要写心理分析、情绪总结或无关环境铺陈。\n'
       + '示例（只示范质感，不要照抄）：\n'
       + '（原本要点发送的手指停在半空，屏幕的光在指节上晃了一下，又慢慢收回去）\n'
       + '（把杯子往桌角挪了挪，瓷底和桌面磕出一声轻响，视线始终没从那条消息上移开）\n'
@@ -28821,7 +28831,7 @@ function resizeSticker(p,w){p.x+=(p.w-w)/2;p.y+=(p.w-w)/2;p.w=w;}
     var basePrompt=String(prompt||'').trim() || (isWithMe?'在我旁边自然入镜，一起看镜头，光线和背景与照片一致':(people===2?'两个人靠在一起的合照，自然光，看着镜头':'随手拍的生活照，自然光，看着镜头'));
     var faceOn=true; try{ faceOn=faceLockOn(); }catch(e){}
     // 锁脸总开关关掉时，拍照同样不拼固定外貌、不传参考图（和角色资料/其他生图入口保持一致）
-    var opts={people:people,presetMode:people===2?'duo':'solo',forceFace:faceOn,cfg:cfg,lock:false};
+    var opts={people:people,presetMode:people===2?'duo':'solo',forceFace:faceOn,cfg:cfg,lock:false,keepSize:true};
 
     // 每位入镜者（CHAR 或「我」）各自的锁脸资料：
     // 固定外貌 face_features / 性别 / 参考图（立绘优先，没立绘且勾了「用头像」才用头像）/ 画风
@@ -31264,6 +31274,7 @@ var hs=heartSyncBlock();if(hs)hs+='\n'+heartLang122();out.push({id:'fmt',name:'�
     }
 var pre=presetBlock({input:opts&&opts.pro&&typeof PRO_HINT==="string"?PRO_HINT:"",spy:sp,shop:shs,photo:d3s,pay:pendPay||pendRp,pro:opts&&opts.pro,call:opts&&opts.call});
 if(pre)out.splice(preIndex106,0,{id:'preset',name:'预设条目',kind:'preset',text:pre});
+out.push({id:'quotereply',name:'引用回复',kind:'rule',text:'当用户的最新消息明显是在回应某句具体原话时，可以选择性引用那句原话；不要每次都引用。引用时必须逐字复制用户最新消息中的连续片段，格式为【引用用户消息】原文片段【/引用用户消息】，然后接着正常回复。不得改写成引用，也不得引用角色自己说过的话。'});
 if(!_jxOn&&!isGroupChat()){
 out.push({id:'tone119',name:'角色语气与对话边界',kind:'preset',text:'按当前角色资料和已触发的世界书落实称呼、语气、习惯及禁忌，具体设定优先于通用聊天示例。反问、毒舌、调侃、试探或直白关心都可以。按这个人的说话习惯、当下情绪、双方关系与明确边界选择。角色可以误会对方，区分主观猜测和已知事实。示例只说明可能性，不给所有人套同一种语气。'});
 }
@@ -31488,7 +31499,8 @@ if(hs)out.push({id:'heartsync',name:'本轮心声',kind:'preset',text:hs});
     // 语音条老数据只有 voice.text：一并算进上下文，别让旧语音凭空消失
     // 哔哩哔哩分享卡没有正文：也要让模型看见「对方转了一个视频过来」，否则 TA 会答非所问
     var all = (_callMsgs || messages).filter(function(m){
-      return (m.text || m.voice || m.img || (m.card && /^(bili|music|listen-invite|listen-summary|read-summary)$/.test(String(m.card.type||'')))) && !m.error && !m.pending;
+      // 位置卡片正文为空，地点名和描述保存在 loc，必须作为独立消息纳入上下文。
+      return (m.text || m.voice || m.img || m.loc || (m.card && /^(bili|music|listen-invite|listen-summary|read-summary)$/.test(String(m.card.type||'')))) && !m.error && !m.pending;
     });
     var hist = all.slice(-turns*2);
 
@@ -31501,7 +31513,7 @@ if(hs)out.push({id:'heartsync',name:'本轮心声',kind:'preset',text:hs});
     // 通话里不需要「主动拨出电话」和「聊天分条/组件/动作」的规则：
     // 人设、世界书、记忆、表达方式照旧，只把输出形态换成口语（见 callModeRule）。
     if(_callMode) blocks = blocks.filter(function(b){
-      return b && ['callinvite','cot','fmt','imageguide','act','heartsync'].indexOf(b.id)<0;
+      return b && ['callinvite','cot','fmt','imageguide','act','heartsync','quotereply'].indexOf(b.id)<0;
     });
 
     // 历史转 messages
@@ -31542,6 +31554,12 @@ if(hs)out.push({id:'heartsync',name:'本轮心声',kind:'preset',text:hs});
       if(txt && m.img && !m.sticker && m.imgMode!=='text' && m.imgMode!=='ai' && m.imgDesc && txt.indexOf('图片内容：')<0){
         txt += '\n（同一条消息还附了一张图片，图片内容：'+String(m.imgDesc).replace(/\s+/g,' ').slice(0,500)+'）';
       }
+      // 位置卡片：把地点名和描述放进对话上下文，角色可以据此回应用户分享的位置。
+      if(m.loc){
+        var _locName=String(m.loc.name||'一个位置').replace(/\s+/g,' ').slice(0,100);
+        var _locDesc=String(m.loc.desc||'').replace(/\s+/g,' ').slice(0,500);
+        txt='【用户分享的位置】'+_locName+(_locDesc?'；位置描述：'+_locDesc:'')+(txt?'\n'+txt:'');
+      }
       // 分享卡：把「标题 / UP 主 / 数据 / 简介」还原成一句模型能读懂的话，再附上随卡说的话
       if(m.card&&m.card.type==='usinvite')txt='【情侣空间邀请卡 · '+(m.card.status==='accepted'?'已接受':m.card.status==='declined'?'此前未接受':'已送达')+'】'+txt;
 if(m.card && m.card.type==='bili'){
@@ -31559,7 +31577,7 @@ if(m.card && m.card.type==='bili'){
       if(m.act) txt = '（'+txt+'）';
       // 语音条：告诉模型这是一段语音转写，语气按说话的口气来
       if(m.voice) txt = '（语音消息）'+txt;
-      if(m.q && m.q.text) txt = '（引用「'+String(m.q.name||'')+'」说过的话：'+String(m.q.text).replace(/\s+/g,' ').slice(0,120)+'）\n'+txt;
+      if(m.q && (m.q.text || m.q.name)) txt = '【用户引用的消息】'+(m.q.name?'来自「'+String(m.q.name)+'」：':'')+String(m.q.text||'[消息]').replace(/\s+/g,' ').slice(0,300)+'\n请结合这条被引用的原话理解用户当前回复。\n'+txt;
       // 深度推理上下文：只带最近 1 条，且只带摘要；更早的思维链一律不回传
       if(_hi === _cotLastIdx){
         var _cs = cotSummary(m.reasoning, 120);
@@ -33037,6 +33055,11 @@ if(document.documentElement.classList.contains('usageHold')&&document.documentEl
         var d;
         try{ d = JSON.parse(txt); }catch(e){ throw new Error('返回不是 JSON，地址可能指向网页。'); }
         var out = apiText(d, provider);
+        if(typeof opt.onLimit==='function' && d){
+          var stop=d.stop_reason || (d.choices && d.choices[0] || {}).finish_reason ||
+            (d.candidates && d.candidates[0] || {}).finishReason;
+          if(/^(length|max_tokens|max_output_tokens)$/i.test(stop)) opt.onLimit();
+        }
         var _rs = apiReason(d, provider);
         if(_rs){ _reasonAcc = _rs; try{ if(opt.onReason) opt.onReason(_rs, _rs); }catch(e){} }
         if(!out) throw new Error('接口没有返回正文。'+apiEmptyHint(d, provider));
@@ -34430,6 +34453,15 @@ try{cotLiveClear(tok);}catch(e){} if(!stripState106(reply))throw new Error('只�
         // 心声标记也在这里被提取：写进当前角色卡片，并从正文里删掉。
 var ctx106={tok:tok,mode:mode106===(settings.heartMode==='meter'?'meter':'heart')?mode106:'',synced:false};
 reply=regexApply(stripState106(reply,ctx106),'parse','reply',ctx106);
+        // 角色可选择引用用户最新一条原话。只接受原文连续子串，防止虚构引用。
+        var roleQuotePending=null;
+        var _quoteUserText='';
+        for(var _qui=messages.length-1;_qui>=0;_qui--){if(messages[_qui].role==='user'&&String(messages[_qui].text||'').trim()){_quoteUserText=String(messages[_qui].text).trim();break;}}
+        reply=String(reply||'').replace(/【引用用户消息】([\s\S]*?)【\/引用用户消息】/g,function(full,quoted){
+          var q=String(quoted||'').trim();
+          if(q&&q.length<=300&&_quoteUserText.indexOf(q)>=0){roleQuotePending={name:meDispName(),text:q};return '';}
+          return q;
+        });
 
 
 
@@ -34817,7 +34849,9 @@ if(_compCount>=1)return false;
             return false;
           }
           if(p.text){
-            arr.push({ id:uid(), role:'assistant', text:p.text, ts:ts });
+            var _replyMsg={ id:uid(), role:'assistant', text:p.text, ts:ts };
+            if(roleQuotePending){_replyMsg.q=roleQuotePending;roleQuotePending=null;}
+            arr.push(_replyMsg);
             added++; if(!firstText) firstText=p.text; return true;
           }
           return false;
@@ -36851,7 +36885,7 @@ if(stale&&settings.autoState!==false)generateHeart(false,{silent:true});
       toast('已引用，写点什么吧');
       try{ $('input').focus(); }catch(e){}
     }));
-    if(m.role==='user' && !m.card) bar.appendChild(btn('编辑', ico.edit, '', function(){ closeMsgAct(); editMessageInline(m); }));
+    if((m.role==='user' && !m.card)||canEditRoleText(m)) bar.appendChild(btn('编辑', ico.edit, '', function(){ closeMsgAct(); editMessageInline(m); }));
     bar.appendChild(btn('重输', ico.regen, '', function(){ closeMsgAct(); retypeMessage(m); }));
     var _photoMsg=!!((m.img && !m.sticker) || (m.photo && !m.sticker));
     // 照片的「收藏 / 重新生成 / 切换版本 / 加入相册 / 下载」都在点开照片后的查看器里，长按条里不再重复
@@ -36961,12 +36995,38 @@ if(stale&&settings.autoState!==false)generateHeart(false,{silent:true});
     });
   }
 
-  // 编辑一条自己发的消息（本地原文；已上传的消息下次请求才生效）
+  function canEditRoleText(m){
+    return !isGroupChat() && trEligible(m) && typeof m.text==='string' && !m.voice && !m.img && !m.photo && !m.sticker && !m.video;
+  }
+  function saveRoleEdit(m,v,tok,original){
+    if(!convAlive(tok)||!canEditRoleText(m)||messages.indexOf(m)<0||m.text!==original||tok.convId!==memBucketId()){
+      toast('会话或消息已变化，请重新打开'); return false;
+    }
+    if(busyForCurrent()||memBusy||memDigestBusy(memDigestKey())){toast('回复或记忆生成中，请稍后保存');return false;}
+    var before=MEM.short,prev=before.find(function(x){return x.sourceMessageId===m.id;});
+    var note=Object.assign({},prev||{id:uid(),pin:false},{
+      sourceMessageId:m.id,ts:Date.now(),from:m.ts,w:5,tags:['角色原话'],
+      text:'我当时说过（以此为准）：'+Array.from(v.replace(/\s+/g,' ')).slice(0,500).join('')
+    });
+    MEM.short=before.filter(function(x){return x.sourceMessageId!==m.id;});
+    MEM.short.push(note); memEvictShort();
+    if(MEM.short.indexOf(note)<0){MEM.short=before;toast('短期记忆已满，请先解除一条置顶');return false;}
+    var edited=m.edited,written=false;
+    m.text=v;m.edited=true;
+    try{
+      written=saveMessages();
+      if(written && saveMem()) return true;
+    }catch(e){}
+    MEM.short=before;m.text=original;m.edited=edited;
+    if(written){try{if(!saveMessages())throw Error();}catch(e){toast('记忆保存失败，请检查存储并重新核对消息');return false;}}
+    toast('保存失败，请检查存储空间');return false;
+  }
   function editMessageInline(m){
     if(!m) return;
-    openSheet('<h3>编辑这条</h3>'+
+    var roleEdit=canEditRoleText(m),tok=convToken(),original=m.text; if(!roleEdit&&m.role!=='user')return;
+    openSheet('<h3>'+(roleEdit?'编辑角色消息':'编辑这条')+'</h3>'+
       '<div class="field"><textarea id="emTx" rows="4">'+esc(m.text||'')+'</textarea></div>'+
-      '<p class="hint">只改本机保存的原文。已经发给模型的旧内容不会被改写，下一次生成会带上新内容。</p>'+
+      (roleEdit?'<p class="hint">保存全文，并同步前 500 字到当前角色的短期记忆。再次编辑会更新同一条记忆，已有摘要保持原样。</p>':'<p class="hint">只改本机保存的原文。已经发给模型的旧内容不会被改写，下一次生成会带上新内容。</p>')+
       '<div class="actions"><button class="btn ghost" id="emCancel" type="button">取消</button>'+
       '<button class="btn primary" id="emSave" type="button">保存</button></div>');
     var ta=$('emTx');
@@ -36975,6 +37035,10 @@ if(stale&&settings.autoState!==false)generateHeart(false,{silent:true});
     $('emSave').onclick=function(){
       var v=String(ta.value||'').trim();
       if(!v){ toast('内容不能为空'); return; }
+      if(roleEdit){
+        if(!saveRoleEdit(m,v,tok,original))return;
+        closeSheet();render();toast('已修改并同步短期记忆');return;
+      }
       m.text=v; m.edited=true;
       try{ rollbackMemoryFrom(Number(m.ts)||Date.now()); }catch(e){}
       try{ saveMessages(); }catch(e){}
@@ -36983,6 +37047,28 @@ if(stale&&settings.autoState!==false)generateHeart(false,{silent:true});
     };
   }
 
+  function pokePresetRead(rid){
+    var key='tobi.chat.poke.v1.'+String(rid||settings.curRoleId||'default');
+    var o=null; try{o=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
+    if(!o||typeof o!=='object')o={};
+    var a=Array.isArray(o.suffixes)?o.suffixes:[];
+    return {on:o.on!==false,suffixes:a.map(function(x){return String(x||'').trim();}).filter(Boolean).slice(0,40)};
+  }
+  function pokePresetSave(rid, suffixText, enabled){
+    var a=String(suffixText||'').split(/[\n,，]+/).map(function(x){return x.trim();}).filter(Boolean).slice(0,40);
+    var key='tobi.chat.poke.v1.'+String(rid||settings.curRoleId||'default');
+    try{localStorage.setItem(key,JSON.stringify({on:!!enabled,suffixes:a}));}catch(e){}
+  }
+  function doAvatarPoke(){
+    if(isGroupChat()||busyForCurrent())return;
+    var rid=String(settings.curRoleId||'default'), cfg=pokePresetRead(rid);
+    if(!cfg.on)return;
+    var suffixes=cfg.suffixes.length?cfg.suffixes:['的头','的肩膀','的后背'];
+    var suffix=suffixes[Math.floor(Math.random()*suffixes.length)];
+    var name=activeCharName()||settings.charName||'TA';
+    pushMessage({id:uid(),role:'assistant',text:name+'拍了拍你'+suffix,ts:Date.now(),poke:true});
+    render();scrollDown();
+  }
   function speakerOf(m){
     return (m && m.role==='user') ? (settings.userName||'我') : (settings.charName||'TA');
   }
@@ -37719,6 +37805,10 @@ if(stale&&settings.autoState!==false)generateHeart(false,{silent:true});
       grpAv=myAvatarUrl();
     }
     var av=document.createElement('div'); av.className='av';
+    if(m.role!=='user' && showAv!==false){
+      av.title='双击拍一拍';
+      av.addEventListener('dblclick',function(e){e.preventDefault();e.stopPropagation();doAvatarPoke();});
+    }
     if(showAv===false) av.style.visibility='hidden'; // 同组连续消息只保留一个头像
     // 头像取值：群聊用发送者/我的头像；单聊对方用当前角色头像，我方用我的头像；都没有才显示首字
     var avSrc=grpAv;
@@ -39165,7 +39255,7 @@ if(CT==='kin'||CT==='shop')card.classList.add(CT+'107');      if(CT==='bili'){
       longTags:MEM.longTags, longW:MEM.longW, longPin:MEM.longPin,
       offAfter119:MEM.offAfter119||0,book:MEM.book, lastTs:MEM.lastTs||0, ver:2 };
     // 只写当前身份组合的桶；不再写全局 chat.memory.v1
-    if(typeof writeBucket==='function') writeBucket('mem', memBucketId(), data);
+    if(typeof writeBucket==='function') return writeBucket('mem', memBucketId(), data);
   }
 
   /* 记忆条目的相对时间：存时间戳，显示时再算，不会像写死的「昨天」那样过期 */
@@ -50880,7 +50970,8 @@ MEM.lastTs=0;MEM.offAfter119=Date.now();
         '<button class="tab2" data-t="memory" type="button">他的记忆</button>'+
       '</div>'+
       '<div class="pane" data-p="chat">'+
-        '<div class="sec-cat" data-cat="reply"><span class="sec-cat-tx"><span class="sec-cat-t">回复节奏</span><small class="sec-cat-en">Replies</small></span><span class="sec-cat-ar"></span></div>'+
+        '<div class="sec-cat" data-cat="reply"><span class="sec-cat-tx"><span class="sec-cat-t">回复节奏</span><small class="sec-cat-en">Replies</small></span><span class="sec-cat-ar"></span></div>'+ 
+        '<div class="grp"><div class="grp-hd"><span class="cn">拍一拍后缀预设</span><span class="vdiv"></span><span class="en">Poke presets</span><span class="sw'+(pokePresetRead(settings.curRoleId).on?' on':'')+'" id="f_poke_on"><i></i></span></div><div class="grp-hr"></div><div class="grp-note">双击聊天里的角色头像触发。每行填写一个后缀，角色会随机选一条使用。仅对当前角色生效，留空时使用内置后缀。</div><textarea id="f_poke_suffixes" rows="3" class="sel" style="width:100%;margin-top:8px;resize:vertical" placeholder="的头&#10;的肩膀&#10;的后背">'+esc(pokePresetRead(settings.curRoleId).suffixes.join('\n'))+'</textarea></div>'+ 
         '<div class="grp"><div class="grp-hd"><span class="cn">回复条数</span><span class="vdiv"></span><span class="en">Messages</span><span class="r-inline"><input id="f_replymin" class="sel" type="number" min="1" max="20" step="1" value="'+esc(String(replyMin()))+'" style="width:48px;text-align:center" aria-label="最少条数"><span>~</span><input id="f_replycount" class="sel" type="number" min="1" max="20" step="1" value="'+esc(String(replyCount()))+'" style="width:48px;text-align:center" aria-label="最多条数"></span></div>'+
           '<div class="grp-hr"></div>'+
           '<div class="grp-sb"><span class="l">最少 ~ 最多条消息</span><span class="r">1 ~ 20 条</span></div>'+
@@ -51089,6 +51180,10 @@ MEM.lastTs=0;MEM.offAfter119=Date.now();
     $('sheetWrap').classList.add('inset-sheet');
     $('mTranslate').onclick=openTrSettings;
     $('m_api').onclick=openSettings;
+    var pokeSw=$('f_poke_on'), pokeTa=$('f_poke_suffixes');
+    function savePokeUi(){pokePresetSave(settings.curRoleId,pokeTa?pokeTa.value:'',!!(pokeSw&&pokeSw.classList.contains('on')));}
+    if(pokeSw)pokeSw.onclick=function(e){e.stopPropagation();pokeSw.classList.toggle('on');savePokeUi();};
+    if(pokeTa)pokeTa.onchange=savePokeUi;
     // 档案卡：头像上传、好感/心情手动编辑（日期下的「查看更多」已去掉）
     var pfPhoto=$('pfPhoto'); if(pfPhoto) pfPhoto.onclick=function(){ wxEditAvatar(); };
     var moodBox=$('pfMoodBox'); if(moodBox) moodBox.onclick=function(){ editHeartField('rel'); };
@@ -57297,6 +57392,50 @@ if(!st[bi].originalTs119)st[bi].originalTs119=st[bi].ts;st[bi].text=baseText+(ba
         var st=offStoryLoad(); st.push(_failMsg); offStorySave(st); offRender(); offScroll();
       });
   }
+  var offCgBusy=false;
+  function offCgPrompt(){
+    var r=curRole(),o=offLoad(),isScript=offMode()==='script',story=offStoryLoad();
+    var recent=story.slice(-12).map(function(m){return (m.role==='me'?'User':m.role==='narr'?'动作/场景':String((r&&r.name)||'角色'))+'：'+String(m.text||'').slice(0,260);}).join('\n');
+    var meeting=isScript?'剧情剧场':(o.meeting&&o.meeting.note||o.scene||'当前见面');
+    return '请根据以下当前线下见面剧情绘制一张 CG 场景插图。保留角色既有发型、发色、五官、年龄感与服装设定，画面只呈现剧情里已经确定的人物和动作，不替用户新增动作或表情。沿用 Tobi 温和、自然、克制的叙事气质，画面构图清晰，人物比例自然。不要添加文字、对话框、水印或界面。\n见面场景：'+meeting+'\n当前对话与动作：\n'+(recent||'刚刚开始见面，请按角色资料与当前场景呈现自然的相处瞬间。');
+  }
+  function offCgOpen(versions,index){
+    var r=curRole(),rid=r&&r.id||settings.curRoleId,roleName=(r&&r.name)||settings.charName||'TA';
+    var cur=versions[index];
+    openSheet('<h3>线下见面 · CG 插图</h3><div class="bt-note">按当前场景和最近对话生成，重生成会保留版本供切换。保存时加入 Tobi 相册。</div>'+ 
+      '<img src="'+esc(cur)+'" alt="当前插图版本" style="display:block;width:100%;max-height:48vh;object-fit:contain;border-radius:12px;background:#f3f3f3;margin:10px 0">'+
+      '<div class="bt-tools" style="justify-content:center"><button type="button" id="offCgPrev" '+(index<=0?'disabled':'')+'>上一版</button><span class="bt-note">版本 '+(index+1)+' / '+versions.length+'</span><button type="button" id="offCgNext" '+(index>=versions.length-1?'disabled':'')+'>下一版</button></div>'+ 
+      '<div class="bt-tools"><button type="button" id="offCgAgain" '+(offCgBusy?'disabled':'')+'>'+(offCgBusy?'正在生成…':'重新生成')+'</button><button type="button" id="offCgSave">保存到相册</button><button type="button" id="offCgClose">关闭</button></div>');
+    var prev=$('offCgPrev'),next=$('offCgNext'),again=$('offCgAgain'),saveBtn=$('offCgSave');
+    if(prev)prev.onclick=function(){offCgOpen(versions,index-1);};
+    if(next)next.onclick=function(){offCgOpen(versions,index+1);};
+    if($('offCgClose'))$('offCgClose').onclick=closeSheet;
+    if(saveBtn)saveBtn.onclick=function(){
+      if(settings.curRoleId!==rid){toast('角色已切换，请回到原角色再保存');return;}
+      var res=albumAdd(cur,{from:'线下见面 CG',role:roleName,ts:Date.now()});
+      if(res&&res.ok){toast(res.dup?'这张插图已在相册':'已保存到 Tobi 相册');closeSheet();}else toast('相册保存失败，请检查存储空间');
+    };
+    if(again)again.onclick=function(){
+      if(offCgBusy)return;
+      var btn=$('offCgAgain');offCgBusy=true;if(btn){btn.disabled=true;btn.textContent='正在生成…';}
+      var prompt=offCgPrompt(),opts=roleImgOpts(rid);opts.forceFace=true;opts.forceRef=true;opts.illustration=true;opts.refPrefix='Use this reference image to preserve the exact face, hairstyle, hair colour and identity of the character. Keep the illustration style requested in the scene prompt.';
+      if(!opts.ref){offCgBusy=false;toast('请先在角色资料中设置锁脸参考图');offCgOpen(versions,index);return;}
+      aiGenImage(prompt,'1024x1024',opts).then(function(src){
+        offCgBusy=false;
+        if(settings.curRoleId!==rid){toast('生成完成，但角色已切换，图片未自动保存');return;}
+        versions.push(src);offCgOpen(versions,versions.length-1);
+      }).catch(function(err){offCgBusy=false;toast('插图生成失败：'+String(err&&err.message||err).slice(0,90));offCgOpen(versions,index);});
+    };
+  }
+  function offCgStart(){
+    if(offCgBusy){toast('插图正在生成');return;}
+    var r=curRole(),rid=r&&r.id||settings.curRoleId,opts=roleImgOpts(rid);opts.forceFace=true;opts.forceRef=true;opts.illustration=true;opts.refPrefix='Use this reference image to preserve the exact face, hairstyle, hair colour and identity of the character. Keep the illustration style requested in the scene prompt.';
+    if(!imgApiCfg().base){toast('请先在设置 → 图像生成 API 中配置生图接口');return;}
+    if(!opts.ref){toast('请先在角色资料中设置锁脸参考图');return;}
+    offCgBusy=true;toast('正在按当前见面生成 CG 插图…');
+    aiGenImage(offCgPrompt(),'1024x1024',opts).then(function(src){offCgBusy=false;if(settings.curRoleId!==rid){toast('生成完成，但角色已切换');return;}offCgOpen([src],0);})
+      .catch(function(err){offCgBusy=false;toast('插图生成失败：'+String(err&&err.message||err).slice(0,90));});
+  }
   // 第一步：飞机只把这句话记进剧情，不调用 API
   function offSend(){
     if(offBusy) return;
@@ -58407,6 +58546,7 @@ $('ocStyleBtn').onclick=function(){openOfflineStyle()};
     });
   }
   if(offSb) offSb.onclick=function(){ offSend(); };
+  var offPhotoBtn=$('offPhoto');if(offPhotoBtn)offPhotoBtn.onclick=function(){offCgStart();};
   var offAiBtn=$('offAi'); if(offAiBtn) offAiBtn.onclick=function(){ offGenerate(); };
   /* ============ 语音条输入面板（微信 / QQ 式「按住说话」） ============
      点麦克风 → 在输入框上方内联展开（与表情面板同一位置），
@@ -67979,7 +68119,7 @@ var start=old.indexOf('/* TOBI-FRAME:'+id+' */'),stop=old.indexOf(end,start);
 if(start>=0&&stop<0)throw Error('已有组件缺少结束标记，请先检查草稿');
 return start<0?(old.trim()?old.trimEnd()+'\n\n':'')+s:old.slice(0,start)+s+old.slice(stop+end.length);
 }
-function pickFrame107(k,layer){
+function pickFrame107(k,layer,selected){
 var mask=document.createElement('div');mask.className='bt-block-mask';mask.style.zIndex='2147483646';
 mask.innerHTML='<div class="bt-block-dlg" role="dialog" aria-label="导出 CSS 框架" style="display:flex;flex-direction:column;gap:10px;max-height:82vh"><h3>导出 CSS 框架</h3><div class="bt-note">无需已有美化。每次选择一项，导出带中文注释的空白框架。改好后用「上传本栏」导回。</div><input type="search" placeholder="搜索心声、红包、邀请…" style="font-size:16px;padding:9px;border:1px solid #8885;border-radius:10px;color:inherit;background:transparent"><select style="width:100%;padding:9px;font-size:15px;color:inherit;background:transparent;border:1px solid #8885;border-radius:10px"></select><label class="bt-check"><input type="checkbox">附带原生 CSS 参考（仅注释）</label><textarea readonly spellcheck="false" style="box-sizing:border-box;width:100%;height:27vh;min-height:70px;background:#f5f5f5;color:#333;padding:12px;border:0;border-radius:10px;font:12px/1.6 monospace"></textarea><div class="bt-tools"><button>关闭</button><button>复制</button><button>导出 CSS</button></div></div>';
 var list=mask.querySelector('select'),ta=mask.querySelector('textarea'),q=mask.querySelector('input'),refs=mask.querySelector('[type=checkbox]'),btn=mask.querySelectorAll('button'),chunks;
@@ -67999,6 +68139,7 @@ ta.value=css;ta.scrollTop=0;
 }
 function fill(){
 var prev=list.value;list.innerHTML='';
+if(selected){q.style.display=list.style.display='none';mask.querySelector('.bt-note').textContent=selected.n;list.add(new Option(selected.n,selected.id));paint();return;}
 var a=frames107.filter(function(f){return (f.n+BT_NAMES[f.k]+JSON.stringify(f.parts)).toLowerCase().includes(q.value.trim().toLowerCase());});
 a.sort(function(x,y){return (y.k===k?1:0)-(x.k===k?1:0)});
 a.forEach(function(f){list.add(new Option(f.n+' · '+f.parts.length+' 个部件',f.id));});
@@ -68014,25 +68155,71 @@ mask.onclick=function(e){if(e.target===mask)mask.remove()};document.body.appendC
     if(k==='desk'&&beautyIsZq())k='zq';
     var dragMode=false,movePart=null,dragTarget=null;
     var drafts={},history={},initial={},timer,frameKey='',stage='',writing=0;
-    var tabs=BEAUTY_SCOPES.map(function(sc){return '<button class="bty-tab" data-area="'+sc.k+'">'+sc.label+'</button>';}).join('');
+    if(/^(contacts|moments)$/.test(k))k='bubble';
+    var tabs=BEAUTY_SCOPES.filter(function(sc){return /^(msg|cards|offline|desk)$/.test(sc.k)}).map(function(sc){return '<button class="bty-tab" data-area="'+sc.k+'">'+ (sc.k==='cards'?'消息卡片':sc.label) +'</button>';}).join('');
     var roles=ROLES.filter(function(r){return r&&roleInCurrentWorld(r);});
     var options='<option value="">全部通用</option><option value="'+esc(ctx[0])+'">当前身份 · '+esc(identityName(settings.curIdentityId)||'我')+'</option>';
     roles.forEach(function(r){var id='r:'+encodeURIComponent(ctx[0].slice(2))+':'+encodeURIComponent(r.id);options+='<option value="'+esc(id)+'">角色 · '+esc(r.name||'未命名')+'</option>';});
     var subs=['bar','bubble','input','list','heart','desk','zq'].map(function(n){return '<button class="bty-subtab" data-part="'+n+'">'+BT_NAMES[n]+'</button>';}).join('');
-    openSheet('<div class="bt-studio" id="btStudio"><h3>美化工作台</h3><div class="bty-tabs">'+tabs+'</div><div class="bty-subtabs">'+subs+'</div>'+
-      '<label>应用给<select id="btLayer">'+options+'</select></label><div class="bt-tools" id="pageTools98"><button type="button" id="pageOpen98">整页 CSS · 编辑 / 导入 / 导出</button></div><div id="btLooks"></div><div class="bt-note" id="btTip"></div>'+
+    openSheet('<div class="bt-studio" id="btStudio"><h3>美化工作台</h3>'+
+      '<label>应用给<select id="btLayer">'+options+'</select></label><div class="bty-tabs">'+tabs+'</div>'+
+      '<div class="bt-tools" id="pageTools98"><button id="framePage137">整页框架</button><button id="inPage137">导入整页</button><button id="outPage137">导出整页</button></div><div id="btLooks"></div><div class="bty-subtabs">'+subs+'</div>'+
+      '<label id="componentRow137">组件<select id="component137"></select></label>'+
+      '<div class="bt-tools"><button id="frames107">导出框架</button><button id="btUpload">导入美化</button><button id="btOut">导出美化</button></div>'+
+      '<textarea id="btyCode" class="bty-code" spellcheck="false" placeholder="当前分区 CSS"></textarea><textarea hidden id="unit137" class="bty-code" spellcheck="false" placeholder="当前组件 CSS"></textarea>'+
+      '<div class="bt-tools"><button id="copy137">复制代码</button><button id="btClear">清除美化</button></div>'+
+      '<div class="bt-note" id="btState"></div>'+ 
       '<details open id="btPreview"><summary>实时示例 · 点击部件选中</summary><div class="bt-tools"><button type="button" id="btDrag">开启拖动</button></div><iframe title="外观示例" sandbox="allow-same-origin"></iframe><div class="bt-note">示例使用虚拟内容，部分控件只在对应状态显示。保存后请到实际页面确认。</div></details>'+
+      '<details><summary>高级工具</summary><div class="bt-note" id="btTip"></div><div class="bt-tools"><button id="pageOpen98">编辑整页</button><button id="btTpl">追加示例</button><button id="btOutBlocks">按组件批量导出</button></div>'+
       '<label>调节部件<select id="btPick"></select></label>'+
       '<details id="btLayout"><summary>颜色、大小与位置</summary><div id="btKnobs"></div><div class="bt-tools"><button id="btResetPart">移除该部件调节</button><button id="btInsert">插入选择器</button></div></details>'+
-      '<div class="bt-note" id="btState"></div><textarea id="btyCode" class="bty-code" spellcheck="false" placeholder="在这里写 CSS，或展开上方调节面板"></textarea>'+
-      '<div class="bt-tools"><button id="frames107" type="button">导出 CSS 框架</button><button id="btTpl">追加示例</button><button id="btUpload">上传本栏</button><button id="btOut">导出本栏</button><button id="btOutBlocks">导出已有样式…</button><button id="btClear">清空本栏</button></div>'+
-      '<input type="file" id="btyFile" hidden accept=".css,.txt,text/css,text/plain,application/octet-stream">'+
-      '<details><summary>提取原生样式</summary><div class="bt-note">按部件或关键词提取完整规则。检查后再追加，避免覆盖原有样式。</div>'+
+      '<input type="file" id="btyFile" hidden accept=".css,.txt,text/css,text/plain,application/octet-stream">'+ 
+      '<details><summary>提取原生样式</summary><div class="bt-note">按部件或关键词提取完整规则。检查后再追加，避免覆盖原有样式。</div>'+ 
       '<div class="bt-tools"><button id="btExact">提取选中部件</button><button id="btView">查看已保存代码</button></div><label><input type="text" id="btQuery" placeholder="例如 红包、评论、.op-now" list="btTerms"><datalist id="btTerms">'+Object.keys(BEAUTY_CSS_PRESETS).map(function(n){return '<option value="'+esc(n)+'">';}).join('')+'</datalist><button class="btn ghost" id="btFetch">搜索</button></label>'+
       '<div id="btCount" class="bt-note"></div><textarea readonly class="bty-code" id="btResult"></textarea><div class="bt-tools"><button id="btAppend">追加到本栏</button><button id="btCopy">复制</button><button id="btFileOut">下载提取结果</button></div></details>'+
-      '<div class="bt-tools"><button id="btShare">导出通用分区样式</button><button id="btGoPack">整套导入与备份</button></div>'+
-      '<div class="bt-cta"><button class="btn ghost" id="btUndo">撤销</button><button class="btn ghost" id="btRevert">还原本栏</button><button class="btn primary" id="btySave">保存本栏</button></div></div>');
+      '<div class="bt-tools"><button id="btShare">导出通用分区样式</button><button id="btGoPack">整套导入与备份</button></div></details>'+ 
+      '<div class="bt-tools"><button id="btResetScope" type="button">重置当前分区</button></div><div class="bt-cta"><button class="btn ghost" id="btUndo">撤销</button><button class="btn ghost" id="btRevert">撤销草稿</button><button class="btn primary" id="btySave">保存分区</button></div></div>');
     var host=$('btStudio'),box=$('btyCode'),frame=host.querySelector('iframe'),pick=$('btPick'),level=$('btLayer'),base=beautyLoad();
+    var selector=$('component137'), unit=$('unit137'), options137=[],current137='',selected137={};
+    function active137(){ return options137.find(function(f){return f.id===selector.value}); }
+    function block137(f,css){
+      var start='/* TOBI-FRAME:'+f.id+' */',end='/* TOBI-END:'+f.id+' */';
+      var i=css.indexOf(start),j=css.indexOf(end);
+      if(i<0&&j<0)return {body:'',wrap:function(v){return v.trim()?css+(css?'\n\n':'')+start+'\n'+v+'\n'+end:css}};
+      if(i<0||j<i||css.lastIndexOf(start)!==i||css.lastIndexOf(end)!==j)throw Error('请在完整分区检查重复或缺失的组件标记');
+      return {body:css.slice(i+start.length,j).replace(/^\n|\n$/g,''),wrap:function(v){
+        return css.slice(0,i)+(v.trim()?start+'\n'+v+'\n'+end:'')+css.slice(j+end.length);
+      }};
+    }
+    function refresh137(){
+      if(current137!==key()){
+        current137=key();options137=frames107.filter(function(f){return f.k===k});
+        selector.innerHTML='<option value="">完整分区</option>';
+        if(options137.length>1)options137.forEach(function(f){selector.add(new Option(f.n,f.id))});
+        selector.value=selected137[current137]||'';
+        $('componentRow137').style.display=options137.length>1?'':'none';
+      }
+      var f=active137();
+      if(f)try{
+        var v=block137(f,box.value).body;
+        if(unit.value!==v)unit.value=v;
+        unit.placeholder=f.n+' · 暂无单独代码，共用样式见完整分区';
+      }catch(e){selector.value='';f=null;toast(e.message)}
+      unit.hidden=!f;unit.style.display=f?'block':'none';box.style.display=f?'none':'block';
+      $('btClear').style.display=f?'':'none';
+      $('btResetScope').style.display=f?'none':'';
+      $('btOut').disabled=!(f?unit:box).value.trim();
+      $('pageOpen98').style.display=/^(desk|zq)$/.test(k)?'none':'';
+      $('btState').textContent=(f?f.n:BT_NAMES[k])+' · '+(initial[key()]===box.value?'已同步':'分区草稿未保存')+' · '+(f?unit:box).value.length+' 字';
+    }
+    selector.onchange=function(){writing=0;selected137[key()]=selector.value;update()};
+    function edit137(v,merge){
+      if(/\/\*\s*TOBI-(?:FRAME|END|PAGE|SECTION|PART):/i.test(v)){toast('带标记的文件请用导入美化');refresh137();return}
+      touch(block137(active137(),box.value).wrap(v),merge);
+    }
+    unit.oninput=function(){edit137(unit.value,true)};
+    $('copy137').onclick=function(){var t=active137()?unit:box;t.focus();t.select();try{if(document.execCommand('copy'))return toast('已复制')}catch(e){}toast('请长按复制')};
+
     function key(){return layer+'|'+k;}
     function changed(){return Object.keys(drafts).some(function(id){return drafts[id]!==initial[id];});}
     function touch(v,merge){
@@ -68043,7 +68230,7 @@ mask.onclick=function(e){if(e.target===mask)mask.remove()};document.body.appendC
     function append(v){touch((box.value.trim()?box.value.replace(/\s+$/,'')+'\n\n':'')+v);}
     function update(){
       $('btState').textContent=BT_NAMES[k]+' · '+(initial[key()]===box.value?'已同步':'草稿未保存')+' · '+box.value.length+' 字';
-      $('btUndo').disabled=!history[key()].length;
+      refresh137();$('btUndo').disabled=!history[key()].length;
       clearTimeout(timer);timer=setTimeout(preview,110);
     }
     function target(){return btPartList(k)[Number(pick.value)||0][1];}
@@ -68205,13 +68392,32 @@ mask.onclick=function(e){if(e.target===mask)mask.remove()};document.body.appendC
     pick.onchange=choose;$('btPreview').ontoggle=preview;
     $('btUndo').onclick=function(){var h=history[key()];if(h.length){drafts[key()]=box.value=h.pop();writing=0;update();choose();}};
     $('btRevert').onclick=function(){touch(initial[key()]);choose();};
-    $('btClear').onclick=function(){touch('');choose();};
+    $('btResetScope').onclick=function(){
+      var label=BT_NAMES[k]||k;
+      if(!confirm('清除「'+label+'」的自定义 CSS 并恢复 Tobi 默认样式？其他分区和内容不变。'))return;
+      touch('');choose();
+      var b=beautyLoad();btSet(b,layer,k,'');
+      if(!beautySave(b)){toast('未能保存重置结果');return;}
+      base=b;initial[key()]='';drafts[key()]='';history[key()]=[];box.value='';update();choose();toast('已重置「'+label+'」');
+    };
+    $('btClear').onclick=function(){if(active137()&&confirm('清除当前组件的草稿样式？保存分区后生效。'))edit137('',false);};
     $('btInsert').onclick=function(){append(target()+'{\n  \n}');box.focus();box.selectionStart=box.selectionEnd=box.value.length-2;};
     $('btTpl').onclick=function(){
       var t=btMain(k)==='msg'?splitMsgCss(BEAUTY_TPL.msg)[k]:k==='offline'?[BEAUTY_TPL.offline,BEAUTY_TPL.offline2].filter(function(v){return box.value.indexOf(v)<0}).join('\n'):BEAUTY_TPL[k];
       if(t&&box.value.indexOf(t)<0)append(t);else toast('此示例已在编辑框中');
     };
-$("frames107").onclick=function(){pickFrame107(k,layer)};    $('btOut').onclick=function(){btDownload('美化-'+BT_NAMES[k]+'.css','/* TOBI-PART:'+k+' */\n'+box.value);};
+    $('frames107').onclick=function(){
+      var f=active137()||options137[0];
+      if(!active137()&&options137.length>1){
+        btDownload(BT_NAMES[k]+'-框架.css','/* TOBI-PART:'+k+' */\n'+templates137(k));return;
+      }
+      pickFrame107(k,layer,f)
+    };
+    function templates137(n){return frames107.filter(function(f){return f.k===n}).map(function(f){return frameCss107(f).split('\n').slice(1).join('\n')}).join('\n')}
+    $('btOut').onclick=function(){
+      var f=active137(),css=f?block137(f,'').wrap(unit.value):box.value;
+      btDownload('美化-'+(f?f.n:BT_NAMES[k])+'.css','/* TOBI-PART:'+k+' */\n'+css);
+    };
     $('btOutBlocks').onclick=function(){
       function cardsValue(){var id=layer+'|cards';return String(id in drafts?drafts[id]:btRead(base,layer,'cards')||'');}
       function partOf(idk){
@@ -68316,6 +68522,19 @@ $("frames107").onclick=function(){pickFrame107(k,layer)};    $('btOut').onclick=
           if(tb&&!tb.classList.contains('on'))tb.click();
           open98(raw);return;
         }
+        if(active137()){
+          try{
+            var f=active137(),payload=btFileCode(k,raw).replace(/\/\*\s*TOBI-REFERENCE\b[\s\S]*?\*\//g,'').trim();
+            if(/TOBI-(FRAME|END):/.test(payload)){
+              var single=block137(f,payload);
+              if(!payload.startsWith('/* TOBI-FRAME:'+f.id+' */')||!payload.endsWith('/* TOBI-END:'+f.id+' */')||/TOBI-(FRAME|END):/.test(single.body))throw Error('请选择对应组件或切回完整分区');
+              payload=single.body;
+            }
+            if(!payload)throw Error('文件为空');
+            edit137(payload,false);toast('已载入组件草稿');
+          }catch(e){toast(e.message)}
+          return;
+        }
         // 聊天页的普通 CSS（没写位置注释）：交给整页解析按选择器自动分到
         // 顶栏/气泡/输入框/列表，避免整份文件都被塞进当前这一栏而失效。
         if(!/^\/\*\s*TOBI-PART/i.test(t)&&/^(bar|bubble|input|list|heart)$/.test(k)){
@@ -68325,7 +68544,7 @@ $("frames107").onclick=function(){pickFrame107(k,layer)};    $('btOut').onclick=
         }
         var mk=/^\/\*\s*TOBI-PART:\s*(\w+)\s*\*\//i.exec(t);
         if(mk&&mk[1]!==k){
-          if(!Object.prototype.hasOwnProperty.call(BT_NAMES,mk[1])){toast('无法识别的分栏：'+mk[1]);return;}
+          if(!/^(bar|bubble|input|list|heart|cards|offline|desk|zq)$/.test(mk[1])){toast('当前工作台未开放该分区');return;}
 if(!btAllowed(mk[1],layer)){toast("请先将应用范围切换到全部通用");return;}openPart(mk[1]);
         }
         try{
@@ -68581,6 +68800,14 @@ else data[pmk[1]]=mergeFrame107(pmk[1],data[pmk[1]],rr.slice(pmk[0].length).trim
       paint();page98.scrollIntoView({block:'start'});
     }
     $('pageOpen98').onclick=function(){open98();};
+    $('inPage137').onclick=function(){open98();$('pageIn98').click()};
+    function download137(blank){
+      scope98=k==='offline'?'offline':'chat';fields98=schemeParts(scope98,layer);
+      var data={};fields98.forEach(function(n){data[n]=blank?templates137(n):whole98(n)});
+      btDownload('Tobi-'+(scope98==='chat'?'聊天':'线下')+(blank?'整页框架':'整页美化')+'.css',pack98(data));
+    }
+    $('framePage137').onclick=function(){download137(true)};
+    $('outPage137').onclick=function(){download137(false)};
 
     display();
   }
@@ -69914,24 +70141,51 @@ if(typeof PTS_DEF!=="undefined")tune109(p);}
   })();
 
   var BT_BACK='tobi.beauty.undo.v3';
-  function btDeskKeys(){return ['sys.beauty.points.v1','sys.beauty.skin.v1','tobi.desk.skin.v1','sys.beauty.plugins.v1','sys.beauty.livetheme.v1',
+  function btStorageGet(k){try{if(window.__KVStorage)return window.__KVStorage.getItem(k);}catch(e){}try{return localStorage.getItem(k);}catch(e){return null;}}
+  function btStorageSet(k,v){try{if(window.__KVStorage){window.__KVStorage.setItem(k,String(v));return true;}localStorage.setItem(k,String(v));return true;}catch(e){return false;}}
+  function btStorageRemove(k){try{if(window.__KVStorage)window.__KVStorage.removeItem(k);else localStorage.removeItem(k);}catch(e){}try{localStorage.removeItem(k);}catch(e){}}
+  function btReloadAfterWrite(){var kv=window.__KVStorage;if(kv&&kv.settled)kv.settled().then(function(){location.reload();}).catch(function(e){toast('已提交重置，但写入尚未确认 · '+e.message);});else setTimeout(function(){location.reload();},200);}
+  function btDeskKeys(){return ['sys.beauty.points.v1','sys.beauty.skin.v1','tobi.desk.skin.v1','sys.beauty.plugins.v1','sys.beauty.livetheme.v1','sys.fontscale109',
     'desk.tune109',    'desk.icon.v1','desk.icon.custom.v1','desk.wall.v1','desk.wallpat.v1','desk.palette.v1','desk.cardpal.v1','dock.palette.v1',
     'desk.dock.v1','desk.docklabels.v1','desk.free.layout.v2','desk.layout.v3','desk.pages.v1','desk.pageof.v1','desk.page.v1','desk.order.v1','desk.removed.v1',
     'desk.cards.v1','desk.usercards.v1','desk.cardphotos.v1','desk.sketch.photo.v1','desk.sketch.seeded.v1','desk.fixed.hide.v1','desk.pagecap.v1','desk.pin2.v1'];}
   function btAllKeys(){return btDeskKeys().concat([K_BEAUTY,K_GB,FONT_META_KEY]);}
-  function btSnapshot(){
+  async function btSnapshot(){
     var d=dbDesk();if(d&&d.flushLayout)d.flushLayout(false);
-    var data={};btAllKeys().forEach(function(k){data[k]=localStorage.getItem(k);});
-    var raw=JSON.stringify({at:Date.now(),data:data});localStorage.setItem(BT_BACK,raw);
-    if(localStorage.getItem(BT_BACK)!==raw)throw Error('无法保存还原点，未继续操作');
+    var data={};btAllKeys().forEach(function(k){data[k]=btStorageGet(k);});
+    var raw=JSON.stringify({at:Date.now(),data:data});if(!btStorageSet(BT_BACK,raw))throw Error('无法保存还原点，未继续操作');
+    if(window.__KVStorage&&window.__KVStorage.settled)await window.__KVStorage.settled();
+    if(btStorageGet(BT_BACK)!==raw)throw Error('无法保存还原点，未继续操作');
     return data;
   }
   function btRestore(data){
     if(!data||typeof data!=='object')throw Error('没有可用的还原点');
     var d=dbDesk();if(d&&d.flushLayout)d.flushLayout(true);
     btAllKeys().forEach(function(k){if(!Object.prototype.hasOwnProperty.call(data,k))return;
-      if(data[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,data[k]);});
-    setTimeout(function(){location.reload();},650);
+      if(data[k]==null)btStorageRemove(k);else if(!btStorageSet(k,data[k]))throw Error('写入失败：'+k);});
+    btReloadAfterWrite();
+  }
+  function btResetAll(){
+    if(!confirm('将恢复所有美化默认值，并清除桌面自定义图标、壁纸、卡片模板、颜色和布局，以及聊天/线下/联系人/朋友圈样式与全局 CSS。聊天记录和角色资料不受影响。继续吗？'))return false;
+    var fm=null;try{fm=JSON.parse(btStorageGet(FONT_META_KEY)||'null');}catch(e){}
+    try{
+      var d=dbDesk();if(d&&d.flushLayout)d.flushLayout(true);
+      btAllKeys().forEach(btStorageRemove);
+      // 自定义字体文件留在 IndexedDB 供以后重选，仅取消当前字体，避免重置误删大文件。
+      if(fm&&typeof fm==='object'){fm.activeId='';if(!btStorageSet(FONT_META_KEY,JSON.stringify(fm)))throw Error('字体设置写入失败');}
+      btStorageRemove(BT_BACK);
+      btReloadAfterWrite();
+      return true;
+    }catch(e){toast('重置失败 · '+(e&&e.message||String(e)));return false;}
+  }
+  function btStorageStatus(el){
+    if(!el)return;
+    var used=0;btAllKeys().forEach(function(k){var v=btStorageGet(k);if(v!=null)used+=(k.length+v.length)*2;});
+    el.textContent='美化设置约 '+(used<1024?used+' B':(used/1024).toFixed(1)+' KB')+'；图片和字体可能另外占用浏览器存储。';
+    if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(q){
+      var u=Number(q.usage)||0,l=Number(q.quota)||0;
+      if(el.isConnected&&l)el.textContent+=' 本机总存储约 '+(u/1048576).toFixed(1)+' / '+(l/1048576).toFixed(0)+' MB。';
+    }).catch(function(){});
   }
   function btPublicCss(b,g){
     var cc={};if(g)cc.global=(g.code&&g.code!==GB_SAMPLE)?g.code:'';
@@ -70062,7 +70316,7 @@ if(typeof PTS_DEF!=="undefined")tune109(p);}
       }
       rows=btImportRows(pack,images);
       if(!rows.length){toast('未找到可导入的美化项目');return;}
-      var before=!!localStorage.getItem(BT_BACK);
+      var before=!!btStorageGet(BT_BACK);
       openSheet('<div class="bt-import"><h3>选择要导入的外观</h3><p class="bt-note">只修改勾选项。空白样式默认保留本机内容。导入前自动保存一个还原点'+(before?'，替换上次还原点':'')+'。</p>'+
         (original.zipCss?'<div class="bt-tools"><button id="btJsonMode" '+(!useCss?'disabled':'')+'>以 JSON 为准</button><button id="btCssMode" '+(useCss?'disabled':'')+'>使用 theme.css 改动</button></div>':'')+
         '<div class="bt-tools"><button id="btNone">全部取消</button><button id="btDefaults">默认选择</button></div>'+
@@ -70086,7 +70340,7 @@ if(typeof PTS_DEF!=="undefined")tune109(p);}
         if(selected.deskCards&&!confirm('将替换桌面上已摆放的卡片，未勾选的样式不变。确认继续吗？'))return;
         this.disabled=true;
         try{
-          backup=btSnapshot();
+          backup=await btSnapshot();
           await btImportFonts(selected.fonts);
           if((selected.deskLayout||selected.cards||selected.deskCards)&&!dbDesk())throw Error('桌面还没有加载完成，请返回桌面后重试');
           beautyApplyPack(selected,selected.extra||[],{panel:'code'});
@@ -71224,7 +71478,7 @@ controls109(body);
         '<button type="button" class="btn ghost db-uc-btn" data-ucedit="'+esc(u.id)+'">编辑</button>'+
         '<button type="button" class="btn ghost db-uc-btn" data-ucdel="'+esc(u.id)+'">删除</button></div>';
     }).join(''):'<div class="bty-hint">还没有用代码生成过卡片模板。</div>';
-    var cardCodePart=(
+    var cardCodePart='<details style="margin-top:14px"><summary>自制卡片模板</summary>'+(
       secTitle('卡片模板','Card from code')+
       '<div class="bty-hint">适用于新拟态桌面。选示例或填写 HTML，编辑模板会同步更新已添加的卡片。</div>'+
       '<div class="db-uctpls">'+tplBtns+'</div>'+
@@ -71235,7 +71489,7 @@ controls109(body);
       '<textarea class="bty-code db-uc-code" id="ucCode" spellcheck="false" placeholder="在这里写卡片的 HTML 代码…">'+esc(CARD_CODE_TPLS[0].code)+'</textarea>'+
       '<div class="bty-actions"><button class="btn primary" id="ucMake" type="button">保存并添加到桌面</button><button class="btn ghost" id="ucOnly" type="button">仅保存模板</button></div>'+
       '<div class="bty-hint" id="ucHint" style="margin:14px 0 20px;line-height:1.65;padding:10px 12px">'+(ucs.length?('已保存 '+ucs.length+' 套模板，点「编辑」可修改尺寸和代码。'):'')+'</div>'+
-      (ucs.length?(secTitle('我的卡片模板','My cards',10)+'<div class="db-card-list">'+ucRows+'</div>'):''));
+      (ucs.length?(secTitle('我的卡片模板','My cards',10)+'<div class="db-card-list">'+ucRows+'</div>'):'') )+'</details>';
     var deskCssHint=zqCode?'常用选择器 .site-shell、.identity-card、.app-entry、.zq-widget':'常用选择器 .desk、.dk-ic、.dpc-card，支持 [DESKCARDS] 卡片指令。';
     var deskCssPh=zqCode
       ? '在这里写磨砂桌面 CSS，例如：\n.identity-card{border-radius:22px}'
@@ -71243,13 +71497,11 @@ controls109(body);
     body.innerHTML=
       secTitle('美化文件','Beauty files')+
       '<div class="bty-hint">导入时可选分区。导出使用已保存的设置，方案可能含图片、文字和脚本，请谨慎分享。</div>'+
-      '<div class="bty-actions"><button class="btn ghost" id="dbBeautyImport" type="button">导入美化文件</button>'+
-      '<button class="btn primary" id="dbBeautyExportJson" type="button">导出 JSON 方案</button>'+
-      '<button class="btn ghost" id="dbBeautyExport" type="button">导出 CSS</button>'+
-        '<button class="btn ghost" id="dbBeautyExportZip" type="button">导出完整包</button>'+
-        '<button class="btn ghost" id="dbDefaultBeauty" type="button">导出默认模板</button></div>'+
+      '<div class="bty-hint" id="dbStorageInfo"></div>'+ 
+      '<div class="bty-actions"><button class="btn ghost" id="dbBeautyImport" type="button">导入美化</button><button class="btn primary" id="dbBeautyExportJson" type="button">导出 JSON</button><button class="btn ghost" id="dbBeautyExport" type="button">导出 CSS</button><button class="btn ghost" id="dbBeautyExportZip" type="button">导出完整包</button></div>'+ 
+      '<details style="margin:8px 0"><summary>其他导出方式</summary><div class="bty-actions"><button class="btn ghost" id="dbDefaultBeauty" type="button">导出默认模板</button><button class="btn ghost" id="btShareDesk" type="button">分享通用 CSS</button></div></details>'+ 
       '<input type="file" id="dbBeautyFile" accept=".json,.css,.txt,.zip,application/json,application/zip,text/css,text/plain" style="display:none">'+
-        '<div class="bt-tools"><button id="btStudioGo">分区美化工作台</button><button id="btShareDesk">分享通用 CSS</button></div>'+
+        '<div class="bt-tools"><button id="btStudioGo">分区美化工作台</button></div>'+ 
         '<details style="margin:12px 0"><summary>自定义字体</summary><div data-font109></div><div class="bt-tools"><button id="fontUpload">上传字体</button><button id="fontOff">使用系统字体</button></div><input hidden type="file" id="fontFile" accept=".woff,.woff2,.ttf,.otf"><div id="fontPreviewBox">Tobi · 角色与你的故事</div><div id="fontList"></div></details>'+
       secTitle(zqCode?'磨砂桌面 CSS':'桌面 CSS','Desk CSS',10)+
       '<div class="bty-hint">'+deskCssHint+'</div>'+
@@ -71263,9 +71515,10 @@ controls109(body);
       secTitle('撤销与重置','Reset',10)+
       '<div class="bty-actions"><button class="btn ghost" id="dbBeautyUndo" type="button">恢复上次导入或重置前的外观</button></div>'+
 
-      '<div class="bty-hint">重置两套桌面、布局、点位与卡片，保留其他分区的美化和聊天数据。</div>'+
-      '<div class="bty-actions"><button class="btn ghost" id="dbCodeReset" type="button" style="color:#b4485a">仅重置桌面</button></div>';
-    var box=$('dbCode');
+       '<div class="bty-hint">可单独恢复桌面，或一键清除所有美化。角色资料和聊天记录都会保留。</div>'+ 
+       '<div class="bty-actions"><button class="btn ghost" id="dbCodeReset" type="button">仅重置桌面</button><button class="btn ghost" id="dbResetAllBeauty" type="button" style="color:#b4485a">一键重置全部美化</button></div>';
+     btStorageStatus($('dbStorageInfo'));
+     var box=$('dbCode');
       $('btStudioGo').onclick=function(){
         if(box.value!==btRead(beautyLoad(),'',zqCode?'zq':'desk')&&!confirm('桌面还有未保存的草稿，继续进入工作台可能覆盖草稿。继续吗？'))return;
         openBeauty();
@@ -71274,7 +71527,7 @@ controls109(body);
       $('dbDefaultBeauty').onclick=exportDefaultTemplate;
       $('dbBeautyUndo').onclick=function(){
         try{
-          var prev=JSON.parse(localStorage.getItem(BT_BACK)||'null');
+          var prev=JSON.parse(btStorageGet(BT_BACK)||'null');
           if(!prev){toast('尚无还原点');return;}
           if(confirm('将外观恢复到 '+new Date(prev.at).toLocaleString()+'。此后更改的外观将被覆盖，页面会刷新。'))btRestore(prev.data);
         }catch(e){toast('恢复失败 · '+e.message);}
@@ -71369,20 +71622,22 @@ controls109(body);
       if(hint) hint.textContent=res.skip?'已保存桌面样式。可写 [DESKCARDS] 指令一次增删多张卡片。':('已应用 '+res.done+' 条卡片指令 + 桌面样式。');
       toast(res.skip?'桌面样式已应用':('已应用 '+res.done+' 条卡片指令'));
     };
-    var cr=$('dbCodeReset'); if(cr) cr.onclick=function(){
+    var cr=$('dbCodeReset'); if(cr) cr.onclick=async function(){
         if(!confirm('重置桌面和卡片？其他分区与全局手写样式保留，重置前将保存一个还原点。'))return;
         var backup;
         try{
-          backup=btSnapshot();
+          backup=await btSnapshot();
           var keep=beautyLoad();keep.desk='';keep.zq='';
           if(!save(K_BEAUTY,keep))throw Error('美化写入失败');
           if(d&&d.flushLayout)d.flushLayout(true);
-          var keepPoints=ptsLoad();btDeskKeys().forEach(function(k){localStorage.removeItem(k);});
-          localStorage.setItem(K_PTS,JSON.stringify({on:keepPoints.on,color:keepPoints.color,sb:keepPoints.sb,island:keepPoints.island}));
+          var keepPoints=ptsLoad();btDeskKeys().forEach(btStorageRemove);
+          btStorageSet(K_PTS,JSON.stringify({on:keepPoints.on,color:keepPoints.color,sb:keepPoints.sb,island:keepPoints.island}));
+          if(window.__KVStorage)await window.__KVStorage.settled();
           toast('已重置桌面，其他分区已保留');
-          setTimeout(function(){location.reload();},650);
+          btReloadAfterWrite();
         }catch(e){toast('重置失败 · '+e.message);if(backup)btRestore(backup);}
     };
+    var allReset=$('dbResetAllBeauty');if(allReset)allReset.onclick=btResetAll;
     // —— 美化文件：导出 / 导入整套外观（含桌面 CSS），与「外观」面板同一套包格式 ——
     var bf=$('dbBeautyFile');
     var bim=$('dbBeautyImport'); if(bim) bim.onclick=function(){ if(bf) bf.click(); };
@@ -76511,6 +76766,14 @@ if(window.usage103View)window.usage103View();
     var b = String(cfg.base || '').toLowerCase();
     return /novelai\.net|\/ai\/generate-image/.test(b);
   }
+  function imgRatioGet(){try{var v=localStorage.getItem(IMG_RATIO_KEY);return /^(1:1|3:4|4:3)$/.test(v)?v:'1:1';}catch(e){return '1:1';}}
+  function imgRatioSize(cfg){
+    var r=imgRatioGet(),nai=isNaiImgCfg(cfg),dalle=/dall-?e-?3/i.test(String(cfg&&cfg.model||''));
+    if(nai)return r==='3:4'?'768x1024':r==='4:3'?'1024x768':'1024x1024';
+    if(r==='3:4')return dalle?'1024x1792':'1024x1536';
+    if(r==='4:3')return dalle?'1792x1024':'1536x1024';
+    return '1024x1024';
+  }
   var NAI_MODELS = ['nai-diffusion-4-5-full','nai-diffusion-4-5-curated','nai-diffusion-4-full','nai-diffusion-4-curated','nai-diffusion-3','nai-diffusion-3-furry'];
   var NAI_NEG_DEFAULT = 'lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry';
   // ---- NovelAI 预设：单人 / 双人两套内置 + 可选自定义 ----
@@ -77031,9 +77294,11 @@ if(window.usage103View)window.usage103View();
     // 自定义 refPrefix（带我入镜）：底图就是我上传的照片，不能再说「不要沿用背景/光线」
     var customRef=(opts.refPrefix!=null);
     var pRef=withRef?(refPrefix+(customRef?'':(pStyle+STYLE_ISO))+pFace):pFace;
-    var bodySize=size||'1024x1024';
+    var renderedPrompt=opts.illustration?pRef:withPhotoPreset(pRef);
+    var bodySize=opts.keepSize?(size||'1024x1024'):imgRatioSize(cfg);
     // NovelAI 接口（/ai/generate-image）：请求体、返回 zip 都和 OpenAI 不一样，单独走一条路
     if(isNaiImgCfg(cfg)){
+      if(opts.illustration)return naiGenImage(cfg,renderedPrompt,{size:bodySize,seed:opts.seed,ref:withRef?lockRef:''});
       // NovelAI 走内置/自定义预设（单人 / 双人模板）：模板自带质量词、摄影质感与负面，不再追加 OpenAI 的 PHOTO_TAIL
       var naiP=naiComposePrompt(cfg, p0, { face: face, gender: opts.gender||'', people: opts.people, face2: face2, gender2: opts.gender2||'', presetMode: opts.presetMode });
       if(naiP && naiP.prompt){
@@ -77089,7 +77354,7 @@ if(window.usage103View)window.usage103View();
           if(!blobs.length||blobs.length!==allRefs.length)throw new Error('参考图读取不完整，请检查照片');
           var fd=new FormData();
           fd.append('model', cfg.model||'gpt-image-1');
-          fd.append('prompt', withPhotoPreset(pRef));
+          fd.append('prompt', renderedPrompt);
           fd.append('n','1');
           fd.append('size', bodySize);
           if(blobs.length===1){
@@ -77104,7 +77369,7 @@ if(window.usage103View)window.usage103View();
         }).then(readOk);
       }
       var b={}; for(var k in baseBody) b[k]=baseBody[k];
-      b.prompt=withPhotoPreset(pRef);
+      b.prompt=renderedPrompt;
       if(style==='image'){
         b.image=lockRef;
         var _w=Number(cfg.i2iWeight==null?0.85:cfg.i2iWeight);
@@ -77245,7 +77510,7 @@ if(window.usage103View)window.usage103View();
         return;
       }
       var ncfg={base:base,key:key,model:model,imgKind:'nai',naiPositive:($('igNaiPos')?$('igNaiPos').value:''),naiNegative:($('igNaiNeg')?$('igNaiNeg').value:'')};
-      naiGenImage(ncfg,testPrompt,{size:'1024x1024'}).then(function(src){
+      naiGenImage(ncfg,testPrompt,{size:imgRatioSize(ncfg)}).then(function(src){
         show('<div class="img-test-ok">'+uiIcon('check',12)+' 测试生图成功</div><img src="'+esc(src)+'" alt="测试生图" style="width:100%;border-radius:10px;margin-top:8px">');
         toast('测试生图成功');
       }).catch(function(e){
@@ -77256,7 +77521,7 @@ if(window.usage103View)window.usage103View();
     }
     var headers={'Content-Type':'application/json'};
     if(key) headers.Authorization='Bearer '+key;
-    fetch(imgEndpoint(base),{method:'POST',headers:headers,body:JSON.stringify({model:model,prompt:testPrompt,n:1,size:'1024x1024'})})
+    fetch(imgEndpoint(base),{method:'POST',headers:headers,body:JSON.stringify({model:model,prompt:testPrompt,n:1,size:imgRatioSize({imgKind:'openai',model:model})})})
       .then(function(r){ return r.text().then(function(t){ if(!r.ok) throw new Error('HTTP '+r.status+' '+String(t||'').slice(0,160)); return t; }); })
       .then(function(t){
         var d=null; try{d=JSON.parse(t);}catch(e){}
@@ -77432,6 +77697,8 @@ if(window.usage103View)window.usage103View();
       (ps.length>1?'<div class="set-actions"><button class="btn ghost" id="apDel" type="button" style="color:#b4485a">删除当前预设</button></div>':'')+
       '</div>';
     body.innerHTML=html;
+
+    var ratioSel=$('igRatio');if(ratioSel){ratioSel.value=imgRatioGet();ratioSel.onchange=function(){try{localStorage.setItem(IMG_RATIO_KEY,/^(1:1|3:4|4:3)$/.test(this.value)?this.value:'1:1');toast('默认比例已保存');}catch(e){toast('比例保存失败');}};}
     var sel=$('apSel');
     sel.onchange=function(){
       var id=sel.value, p=null; ps.forEach(function(x){ if(x.id===id)p=x; });
@@ -77573,7 +77840,8 @@ if(window.usage103View)window.usage103View();
           '<button type="button" class="ig-eng'+(eng==='openai'?' on':'')+'" id="igEngOpenai">OpenAI 生图</button>'+
           '<button type="button" class="ig-eng'+(eng==='nai'?' on':'')+'" id="igEngNai">NovelAI 生图</button>'+
         '</div>'+
-        '<div class="set-note" style="margin:8px 0 0">角色发图、约会、朋友圈配图、X 配图都会使用当前选中的引擎。</div>'+
+        '<div class="ig-ratio-row"><label for="igRatio">默认图片比例</label><select class="ss" id="igRatio"><option value="1:1">1:1 方形</option><option value="3:4">3:4 竖图</option><option value="4:3">4:3 横图</option></select></div>'+ 
+        '<div class="set-note" style="margin:8px 0 0">角色发图、约会、朋友圈配图、X 配图使用当前引擎和此比例；相册拍照页优先使用拍照页自己的比例。</div>'+ 
       '</div>'+
       '<div class="ig-tabs" style="margin-top:12px">'+
         '<button type="button" class="ig-tab on" id="igTabOpenai">OpenAI 生图</button>'+
@@ -109343,8 +109611,8 @@ try{ window.__splashStep&&window.__splashStep(0.62,'正在启动引擎'); }catch
     }
     return {
       subject: subject.slice(0,24),
-      body: body.slice(0,4000),
-      ps: (o.ps ? tpTrim(tpStripMd(String(o.ps))).replace(/\s+/g,' ') : '').slice(0,200),
+      body: body,
+      ps: o.ps ? tpTrim(tpStripMd(String(o.ps))).replace(/\s+/g,' ') : '',
       salu: parts.salu,
       sign: parts.sign,
       date: parts.date
@@ -109374,8 +109642,14 @@ try{ window.__splashStep&&window.__splashStep(0.62,'正在启动引擎'); }catch
     var b=br();
     if(!b || !b.callAPI) return Promise.reject(new Error('no api'));
     function once(list, depth){
-      return b.callAPI(list,{ temperature:(temp||0.92), maxTokens:1600, timeout:120000, logKind:'timepost', app:'timepost' })
+      var limited=false;
+      return b.callAPI(list,{ temperature:(temp||0.92), maxTokens:4096, timeout:120000, logKind:'timepost', app:'timepost',onLimit:function(){limited=true;} })
+        .catch(function(err){if(!limited) throw err; return '';})
         .then(function(txt){
+          if(limited || (/^\s*(?:```(?:json)?\s*)?\{/i.test(txt) && !/\}\s*(?:```)?\s*$/.test(txt))){
+            if(depth) throw new Error('来信未写完，请稍后重试');
+            return once([{role:'system',content:list[0].content+'\n上一封信输出中断，请缩短篇幅，重新写一封完整的信，保留落款和日期，完整输出 JSON。'}].concat(list.slice(1)),1);
+          }
           var p=parseLetter(txt);
           var issue=tpFormatIssue(p.body);
           if(issue && depth<1){
@@ -111032,6 +111306,12 @@ function reset(){
  if(dirty)persist();seq++;acc='';u=null;queue=[];last=touch=0;prev='';error='';declined=blocked=changing=busySync=false;hide();
 }
 function hide(){const d=by('usageGate');if(d)d.remove();root.classList.remove('usageHold')}
+function usageExempt(info){return !!(info&&(info.usageExempt===true||info.timeLimitExempt===true||info.whitelisted===true))}
+function usageSuspended(info){
+ if(!info)return false;
+ const lim=info.timeLimit||info.usageLimit||{};
+ return info.usageSuspended===true||info.timeLimitSuspended===true||lim.suspended===true||lim.met===false&&lim.enabled===true;
+}
 function current(){
  const s=read();return s&&s.account===acc?s:null
 }
@@ -111043,22 +111323,25 @@ function apply(user,info){
  try{const saved=JSON.parse(ls(keyOf()));if(saved&&saved.round===info.round){declined=!!saved.declined;if(Array.isArray(saved.queue))queue=saved.queue}}catch(e){}
  }
  u=info;check=Date.now();
- if(u.choice!=='yes'||declined){queue=[];last=touch=0;prev=''}
+ if(usageExempt(u))declined=false;
+ if(usageExempt(u)||u.choice!=='yes'||declined){queue=[];last=touch=0;prev=''}
  if(u.choice==='no')declined=false;
  persist();
- blocked=!!(u.required&&(u.choice!=='yes'||declined));
- if(blocked||u.choice==='pending'&&different)gate();else if(u.choice!=='pending')hide();
+ const exempt=usageExempt(u),suspended=usageSuspended(u);
+ blocked=!!(!exempt&&(suspended||u.required&&(u.choice!=='yes'||declined)));
+ if(blocked||u.choice==='pending'&&different&&!exempt)gate();else if(u.choice!=='pending'||exempt)hide();
  if(blocked){active='';root.classList.add('need-login')}
  if(declined&&!changing)setTimeout(()=>{if(declined&&current()&&!changing)choose('no')},500);
  return !blocked
 }
 function gate(){
+ if(usageExempt(u)){hide();return}
  hide();const d=document.createElement('section');d.id='usageGate';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- const paused=u.required&&(u.choice==='no'||declined);
- d.innerHTML='<div><small>TOBI　/　内测 · 第 '+u.round+' 轮</small><h2>'+(paused?'内测服务已暂停':'是否参与使用统计？')+'</h2><p>'+note+'</p><p><b>'+(u.required?'本轮需同意统计才能使用。选择不参与将暂停服务，仍可导出本地备份或重新加入。':'本轮自愿参与，拒绝不影响使用。之后可在设置里更改。')+'</b></p><p id="ugMsg" role="status"></p><button id="ugYes">'+(paused?'同意并重新加入':'同意并进入')+'</button>'+(paused?'':'<button id="ugNo">'+(u.required?'不参与并暂停服务':'不参与，继续使用')+'</button>')+(u.required?'<button id="ugBackup">导出本地备份</button><button id="ugExit">退出账号</button>':'')+'</div>';
+ const limited=usageSuspended(u),paused=u.required&&(u.choice==='no'||declined);
+ d.innerHTML='<div><small>TOBI　/　内测 · 第 '+u.round+' 轮</small><h2>'+(limited?'使用服务暂时受限':paused?'内测服务已暂停':'是否参与使用统计？')+'</h2><p>'+(limited?'本轮使用时长未达到要求，账号服务已暂时停止使用。请与管理员联系申请解除限制。':note)+'</p><p><b>'+(limited?'白名单账号不受此时长限制。':u.required?'本轮需同意统计才能使用。选择不参与将暂停服务，仍可导出本地备份或重新加入。':'本轮自愿参与，拒绝不影响使用。之后可在设置里更改。')+'</b></p><p id="ugMsg" role="status"></p>'+(limited?'':'<button id="ugYes">'+(paused?'同意并重新加入':'同意并进入')+'</button>')+(paused||limited?'':'<button id="ugNo">'+(u.required?'不参与并暂停服务':'不参与，继续使用')+'</button>')+(u.required||limited?'<button id="ugBackup">导出本地备份</button><button id="ugExit">退出账号</button>':'')+'</div>';
  document.body.appendChild(d);root.classList.add('usageHold');by('ugYes').onclick=()=>choose('yes');if(by('ugNo'))by('ugNo').onclick=()=>choose('no');
  if(by('ugBackup'))by('ugBackup').onclick=()=>{by('ugMsg').textContent='请确认导出并等待下载完成。';window.backup103()};
- if(by('ugExit'))by('ugExit').onclick=()=>release();by('ugYes').focus();showError()
+ if(by('ugExit'))by('ugExit').onclick=()=>release();if(by('ugYes'))by('ugYes').focus();showError()
 }
 function showError(){for(const id of ['ugMsg','usMsg'])if(by(id))by(id).textContent=error}
 async function choose(choice){
@@ -111086,7 +111369,7 @@ function section(){
  if(by('desk')&&by('desk').classList.contains('on'))return 'Desk';
  return document.querySelector('.home.away')?'Chat':'Home'
 }
-function enabled(){return u&&active===acc&&!blocked&&!declined&&u.choice==='yes'&&!document.hidden&&!by('usageGate')&&!root.classList.contains('need-login')}
+function enabled(){return u&&!usageExempt(u)&&active===acc&&!blocked&&!declined&&u.choice==='yes'&&!document.hidden&&!by('usageGate')&&!root.classList.contains('need-login')}
 function interact(e){
  if(!e.isTrusted||!enabled())return;const t=Date.now();if(!touch||t-touch>90000)last=t;touch=t;
 }
@@ -111126,7 +111409,7 @@ function weekSeconds105(trend,date){
 }
 function view(){
  const box=by('usStats');if(!box)return;
- if(!u){box.hidden=true;return}box.hidden=false;
+ if(!u||usageExempt(u)){box.hidden=true;return}box.hidden=false;
  const nowDay=day(Date.now()),extra=new Set(),trend={...u.trend};let total=u.total||0;
  for(const row of queue){if(!u.trend[row.day])extra.add(row.day);for(const pair of Object.values(row.apps)){total+=pair[0];trend[row.day]=(trend[row.day]||0)+pair[0]}}
  const days=u.days+extra.size,yes=u.choice==='yes'&&!declined,week=weekSeconds105(trend,nowDay),mins=Math.floor(week/60),ratio=Math.min(1,week/3600);
@@ -111187,7 +111470,7 @@ setInterval(()=>{if(!u||document.hidden)return;const now=Date.now();stamp(now);i
 refresh();
  if(now-syncAt>30000&&(declined||queue.length&&now-check>=120000||now-check>=300000))sync()
 },5000);
-return {apply,reset,view}
+return {apply,reset,view,showSuspended:function(message){u=u||{round:1,required:true};u.timeLimitSuspended=true;error=String(message||'本轮使用时长未达到要求，服务已暂时停止。请与管理员联系申请解除限制。');blocked=true;active='';gate();root.classList.add('need-login')}}
 })();
 window.usage103View=Usage103.view;
   function forgetTab(){try{sessionStorage.removeItem(oldKeyTab)}catch(e){}}
@@ -111327,6 +111610,7 @@ if(renew&&active===saved.account&&Date.now()-lastCheck<VERIFY_TTL){
       if(id!==epoch)return;
       if(!sameSession(saved)){lock(false);return}
       if(!r.ok){
+        if(r.reason==='usage_limit'){lock(false);Usage103.showSuspended(r.error);statusUI(r.error||'使用服务暂时受限，请与管理员联系');return}
         if(r.authDenied){lock(true,r.error||'请重新登录');return}
         temporary(r.error,renew||queuedRenew);return;
       }
