@@ -3945,6 +3945,8 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .wx-sec{margin:14px 20px 8px;font-size:12px;color:var(--ink-soft)}
   .app-page{position:fixed;inset:0;z-index:32;display:none;flex-direction:column;background:#fff}
   .app-page.on{display:flex}
+  /* v1.1.211 · 打开短信/电话全屏 iframe 时暂停底层桌面（尤其第二套桌面 iframe/动态壁纸）的绘制，避免双层合成掉帧 */
+  html.iframe-app body>#desk,html.iframe-app body>#deskWall147,html.iframe-app body>#deskZq,html.iframe-app body>#deskZqLoading,html.iframe-app body>#deskPlugin{display:none!important}
   /* ===== 陪伴：一起听歌 / 一起看视频 / 读书 / 番茄钟 ===== */
   .cp-app{background:var(--bg)}
   .cp-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 16px calc(30px + var(--safe-b))}
@@ -18492,6 +18494,144 @@ img.ph-prof-av{display:block}
 }
 
 </style>
+<style id="tobiChatSkinCSS">
+/* ===== 聊天外观主题 v1.1.216：只换外观，不改功能 ===== */
+/* ---------- 微信主题：经典绿白 ---------- */
+html[data-chat-skin="wechat"] .home{background:#ededed}
+html[data-chat-skin="wechat"] .wx-top{background:#ededed;border-bottom:1px solid rgba(0,0,0,.09);border-radius:0;box-shadow:none}
+html[data-chat-skin="wechat"] .wx-title{color:#111;font-size:16.5px;font-weight:650}
+html[data-chat-skin="wechat"] .wx-add{color:#111}
+html[data-chat-skin="wechat"] .wx-body{background:#ededed}
+html[data-chat-skin="wechat"] .wx-search{background:#fff;border:1px solid #e3e3e3;border-radius:6px}
+html[data-chat-skin="wechat"] .wx-cell{background:#fff;border-bottom:1px solid #f0f0f0;padding:13px 14px}
+html[data-chat-skin="wechat"] .wx-cell:active{background:#e4e4e4}
+html[data-chat-skin="wechat"] .wx-cell .av{border-radius:6px}
+html[data-chat-skin="wechat"] .wx-cell .wx-n{font-size:15.5px;font-weight:500}
+html[data-chat-skin="wechat"] .wx-tabbar{background:#f7f7f7;border-top:1px solid rgba(0,0,0,.09);border-radius:0;box-shadow:none}
+html[data-chat-skin="wechat"] .wxt{color:#767676}
+html[data-chat-skin="wechat"] .wxt.on{color:#07c160}
+html[data-chat-skin="wechat"] .wx-pop{background:#4c4c4c;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+html[data-chat-skin="wechat"] .wx-pop-item{color:#fff}
+html[data-chat-skin="wechat"] .wx-pop-item:active{background:#3a3a3a}
+/* 联系人 / 我的 */
+html[data-chat-skin="wechat"] .wx-cat{color:#575757}
+html[data-chat-skin="wechat"] .wx-person{background:#fff;border-bottom:1px solid #f0f0f0}
+html[data-chat-skin="wechat"] .wx-person .p-av{border-radius:6px}
+html[data-chat-skin="wechat"] .wx-notice-card{background:#fff;border:0;border-radius:0;margin:8px 0;border-bottom:1px solid #f0f0f0}
+html[data-chat-skin="wechat"] .wx-notice-card.me-card{background:#fff;border:0;border-radius:0;margin:0;border-bottom:1px solid #f0f0f0;padding:14px 16px}
+html[data-chat-skin="wechat"] .wx-me-group.me-card-group{background:#ededed}
+/* 聊天窗口 */
+html[data-chat-skin="wechat"] #chatHdr{background:#ededed;border-bottom:1px solid rgba(0,0,0,.09)}
+html[data-chat-skin="wechat"] #chatHdr .hdr-mid b{color:#111}
+html[data-chat-skin="wechat"] #timeline{background:#ededed}
+html[data-chat-skin="wechat"] #timeline .row .av{border-radius:6px}
+html[data-chat-skin="wechat"] #timeline .row.them .bubble{background:#fff;color:#141414;border:0;border-bottom-left-radius:4px}
+html[data-chat-skin="wechat"] #timeline .row.me .bubble{background:#95ec69;color:#0d1407;border:0;border-bottom-right-radius:4px}
+html[data-chat-skin="wechat"] #chatFoot{background:#f7f7f7;border-top:1px solid rgba(0,0,0,.09);border-radius:0;margin:0;padding:8px 10px calc(8px + var(--safe-b));box-shadow:none;gap:4px}
+html[data-chat-skin="wechat"] #chatFoot textarea{background:#fff;border-radius:6px;border-color:#e3e3e3}
+html[data-chat-skin="wechat"] #chatFoot .send{background:#07c160;color:#fff;width:36px;height:36px;border-radius:50%}
+
+/* ---------- QQ 主题：白灰 ---------- */
+html[data-chat-skin="qq"] .home{background:#f4f5f7}
+html[data-chat-skin="qq"] .wx-top{background:#fff;border-bottom:1px solid rgba(20,22,28,.06);border-radius:0;box-shadow:none}
+html[data-chat-skin="qq"] .wx-title{color:#141416;font-size:17.5px;font-weight:750}
+html[data-chat-skin="qq"] .wx-body{background:#f4f5f7}
+html[data-chat-skin="qq"] .wx-search{background:#eef0f3;border-radius:12px;border:0}
+html[data-chat-skin="qq"] .wx-cell{background:#fff;border-bottom:1px solid rgba(20,22,28,.05)}
+html[data-chat-skin="qq"] .wx-cell:active{background:#f1f2f4}
+html[data-chat-skin="qq"] .wx-cell .av{border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #e3e5ea}
+html[data-chat-skin="qq"] .wx-tabbar{background:#fff;border-top:1px solid rgba(20,22,28,.06);border-radius:0;box-shadow:none}
+html[data-chat-skin="qq"] .wxt{color:#9aa0a9}
+html[data-chat-skin="qq"] .wxt.on{color:#1b1d22}
+/* 联系人 / 我的 */
+html[data-chat-skin="qq"] .wx-cat{color:#1b1d22}
+html[data-chat-skin="qq"] .wx-person{background:#fff;border-bottom:1px solid rgba(20,22,28,.05)}
+html[data-chat-skin="qq"] .wx-person .p-av{border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #e3e5ea}
+html[data-chat-skin="qq"] .wx-notice-card{background:#fff;border:0;border-radius:16px;margin:10px 12px;box-shadow:0 4px 16px -10px rgba(20,22,28,.16)}
+html[data-chat-skin="qq"] .wx-notice-card.me-card{background:#fff;border:0;border-radius:16px;margin:10px 12px;padding:13px 14px}
+html[data-chat-skin="qq"] .wx-me-group.me-card-group{background:transparent}
+/* 聊天窗口 */
+html[data-chat-skin="qq"] #chatHdr{background:#fff;border-bottom:1px solid rgba(20,22,28,.06)}
+html[data-chat-skin="qq"] #timeline{background:#f4f5f7}
+html[data-chat-skin="qq"] #timeline .row .av{border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #e3e5ea}
+html[data-chat-skin="qq"] #timeline .row.them .bubble{background:#fff;color:#1b1d22;border:1px solid rgba(20,22,28,.06);border-bottom-left-radius:6px}
+html[data-chat-skin="qq"] #timeline .row.me .bubble{background:linear-gradient(160deg,#33373e 0%,#1b1d22 100%);color:#fff;border:0;border-bottom-right-radius:6px}
+html[data-chat-skin="qq"] #chatFoot{background:#fff;border-top:1px solid rgba(20,22,28,.06);border-radius:0;margin:0;padding:8px 10px calc(8px + var(--safe-b));box-shadow:none;gap:4px}
+html[data-chat-skin="qq"] #chatFoot textarea{background:#f3f4f6;border-color:transparent;border-radius:14px}
+html[data-chat-skin="qq"] #chatFoot .send{background:#1b1d22;color:#fff;width:36px;height:36px;border-radius:50%}
+
+/* ---------- 选择主题（内嵌全屏页，带预览窗，不跳独立页） ---------- */
+.tsk{position:fixed;inset:0;z-index:140;background:#e9ebee;display:none;justify-content:center}
+.tsk.on{display:flex}
+.tsk-page{width:100%;max-width:480px;min-height:0;flex:1;display:flex;flex-direction:column;background:#f5f6f8;box-shadow:0 0 0 1px rgba(20,22,28,.04)}
+.tsk-top{flex:none;display:flex;align-items:center;gap:6px;padding:14px 12px 8px;background:#f5f6f8}
+.tsk-back{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;color:#15161a;cursor:pointer;padding:0}
+.tsk-back:active{background:rgba(20,22,28,.06)}
+.tsk-back svg{width:22px;height:22px;display:block}
+.tsk-top h1{flex:1;margin:0;font-size:19px;font-weight:750;letter-spacing:.2px;line-height:1.2;color:#15161a}
+.tsk-chip{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,22,28,.06);font-size:11px;font-weight:650;color:#4c515a;white-space:nowrap}
+.tsk-chip i{width:6px;height:6px;border-radius:50%;background:#07c160}
+.tsk-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 14px calc(30px + env(safe-area-inset-bottom))}
+.tsk-lead{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#7d828c;line-height:1.55;margin:2px 4px 12px}
+.tsk-lead i{flex:none;width:8px;height:8px;margin-top:5px;border-radius:50%;background:#07c160;box-shadow:0 0 0 3px rgba(7,193,96,.15)}
+.tsk-sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 4px 10px}
+.tsk-sec b{font-size:13px;font-weight:750;color:#15161a;letter-spacing:.1px}
+.tsk-sec span{font-size:10.5px;color:#9aa0a9}
+.tsk-card{display:block;width:100%;text-align:left;border:0;background:#ffffff;border-radius:24px;padding:0;margin:0 0 14px;cursor:pointer;font-family:inherit;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.045),0 18px 34px -30px rgba(20,22,28,.45);transition:transform .18s ease}
+.tsk-card:active{transform:scale(.985)}
+.tsk-card[data-skin="wechat"].on{box-shadow:inset 0 0 0 2px #07c160,0 18px 34px -28px rgba(20,22,28,.35)}
+.tsk-card[data-skin="tobi"].on,.tsk-card[data-skin="qq"].on{box-shadow:inset 0 0 0 2px #24272d,0 18px 34px -28px rgba(20,22,28,.35)}
+.tsk-head{display:flex;align-items:flex-start;gap:10px;padding:15px 15px 12px}
+.tsk-txt{flex:1;min-width:0;display:block}
+.tsk-name-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tsk-name{font-size:17px;font-weight:750;color:#111;line-height:1.25;letter-spacing:.1px}
+.tsk-tag{font-style:normal;font-size:9.5px;font-weight:700;color:#6c717b;background:#f2f3f5;border-radius:6px;padding:3px 6px;line-height:1;letter-spacing:.2px}
+.tsk-desc{display:block;font-size:12.5px;line-height:1.6;color:#6b707a;margin:6px 0 0}
+.tsk-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px}
+.tsk-sws{display:inline-flex;gap:4px}
+.tsk-sws i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(20,22,28,.08);display:block}
+.tsk-cur{display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;background:#eff6f1;color:#3d7a58;font-size:10.5px;font-weight:650;line-height:1}
+.tsk-check{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #e0e3e8;display:grid;place-items:center;color:transparent;margin-top:2px}
+.tsk-check svg{width:13px;height:13px;display:block}
+.tsk-card[data-skin="wechat"].on .tsk-check{background:#07c160;border-color:#07c160;color:#fff}
+.tsk-card[data-skin="tobi"].on .tsk-check,.tsk-card[data-skin="qq"].on .tsk-check{background:#24272d;border-color:#24272d;color:#fff}
+.tsk-foot{font-size:11.5px;color:#9ea2a9;line-height:1.6;margin:6px 6px 0}
+/* 主题预览窗（三套共用骨架，用 --p-* 变量换色） */
+.tsk-pv{display:flex;gap:9px;align-items:stretch;padding:0 13px 14px}
+.tsk-main{flex:1.32;min-width:0;height:182px;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--p-bg);box-shadow:0 12px 22px -18px rgba(20,22,28,.55),0 0 0 1px rgba(20,22,28,.05)}
+.tsk-ph{flex:none;display:flex;align-items:center;gap:5px;padding:8px 9px 6px;background:var(--p-bg)}
+.tsk-ph i{flex:none;width:13px;height:13px;border-radius:50%;background:var(--p-soft);display:grid;place-items:center;font-style:normal;font-size:9px;color:var(--p-sub);line-height:1}
+.tsk-ph b{flex:1;text-align:center;font-size:9.5px;font-weight:750;color:var(--p-ink);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsk-chat{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:7px 8px;background:linear-gradient(180deg,var(--p-bg) 0%,var(--p-bg2) 70%,var(--p-bg3) 100%)}
+.tsk-row{display:flex;align-items:flex-start;gap:4px}
+.tsk-row.me{justify-content:flex-end}
+.tsk-av{flex:none;width:11px;height:11px;border-radius:50%;background:var(--p-soft3);margin-top:1px}
+.tsk-bb{max-width:82%;padding:4.5px 7px;border-radius:9px;font-size:7.5px;line-height:1.4;color:var(--p-ink);background:var(--p-them);box-shadow:0 3px 6px -4px rgba(20,22,28,.3);word-break:break-word}
+.tsk-row.them .tsk-bb{border-top-left-radius:3px}
+.tsk-row.me .tsk-bb{border-top-right-radius:3px;background:var(--p-me-bg);color:var(--p-me-ink)}
+.tsk-pin{flex:none;display:flex;align-items:center;gap:5px;padding:5px 7px 7px;background:var(--p-bg)}
+.tsk-pin i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--p-soft)}
+.tsk-pf{flex:1;height:16px;border-radius:8px;background:var(--p-field)}
+.tsk-side{flex:.86;min-width:0;height:182px;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;padding:10px 8px 9px;background:var(--p-side);box-shadow:0 12px 22px -18px rgba(20,22,28,.55),0 0 0 1px rgba(20,22,28,.05)}
+.tsk-prof{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.tsk-prof-av{flex:none;width:25px;height:25px;border-radius:50%;background:conic-gradient(from 200deg,var(--p-soft3),var(--p-soft),var(--p-soft2),var(--p-soft3));display:grid;place-items:center}
+.tsk-prof-av i{width:19px;height:19px;border-radius:50%;background:linear-gradient(140deg,var(--p-soft3),var(--p-soft2));display:block}
+.tsk-pt{min-width:0}
+.tsk-pt b{display:block;font-size:9px;font-weight:750;color:var(--p-ink);line-height:1.2;white-space:nowrap}
+.tsk-pt span{display:block;font-size:6.5px;color:var(--p-sub);margin-top:1px;line-height:1.3;white-space:nowrap}
+.tsk-mini{display:flex;align-items:center;gap:5px;background:var(--p-bgc);border-radius:8px;padding:5px 6px;margin-bottom:5px;box-shadow:0 4px 8px -7px rgba(20,22,28,.4)}
+.tsk-mini i{flex:none;width:14px;height:14px;border-radius:5px;background:var(--p-soft);display:grid;place-items:center}
+.tsk-mini i::before{content:'';width:5px;height:5px;border-radius:2px;background:var(--p-deep);opacity:.6}
+.tsk-mini b{flex:1;font-size:7px;font-weight:650;color:var(--p-ink);line-height:1.1;white-space:nowrap}
+.tsk-mini em{font-style:normal;flex:none;width:5px;height:5px;border-radius:50%;background:var(--p-soft3)}
+.tsk-pill{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:4px;height:17px;padding:0 8px;border-radius:999px;background:var(--p-deep);color:#fff;font-size:7px;font-weight:700;letter-spacing:.2px}
+.tsk-pill i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.72)}
+.sk-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);z-index:150;background:rgba(20,20,24,.86);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.sk-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<script id="tobiChatSkinInit">
+(function(){try{var v=localStorage.getItem('tobi.chat.skin.v1')||sessionStorage.getItem('tobi.chat.skin.v1');if(v==='wechat'||v==='qq')document.documentElement.setAttribute('data-chat-skin',v);}catch(e){}})();
+</script>
 </head>
 <body class="preboot">
 <!-- 开屏：最先展示，播完自动淡出到登录页/桌面 -->
@@ -18539,7 +18679,7 @@ img.ph-prof-av{display:block}
 </div>
 <script>
 /* 版本与更新内容：更新弹窗、关于与更新、公众号「小手机情报局」共用这一份 */
-window.XJT_APP_VER='1.1.208';
+window.XJT_APP_VER='1.1.217';
 window.__tobiSaveFile=function(blob,name,options){
   options=options||{};
   var a=document.createElement('a');
@@ -18573,7 +18713,7 @@ window.__tobiSaveFile=function(blob,name,options){
   dialog.append(label,a,cancel);document.body.appendChild(dialog);
   try{dialog.showModal();}catch(e){dialog.remove();release();throw e;}
 };
-window.XJT_RELEASES=[{"v":"1.1.208","d":"2026-12-27","t":"信息与通话记录支持删除","k":"滑动删除 · 长按多选","brief":["信息列表和最近通话支持滑动露出删除按钮，左滑或右滑都可以。","长按任意一条进入多选，可全选或逐条勾选后批量删除。","信息删除后进入「最近删除」可恢复；在「最近删除」里删除会二次确认后彻底移除。"],"items":["信息列表与通话记录都可以向左或向右滑动，露出红色「删除」按钮，松手自动吸附。","长按任意条目进入多选模式：条目左侧出现勾选圈，底部操作栏可「全选 / 取消全选」并显示已选数量。","多选模式下点按条目即可勾选或取消，底部「删除 (n)」批量处理，取消后恢复普通列表。","信息列表删除会把对话移到「最近删除」，在「最近删除」里删除会二次确认后彻底移除。","通话记录删除后立即从列表移除并保存；多选删除同样生效。","多选时底部标签栏与搜索栏自动隐藏，返回键可先退出多选或收起滑出的删除按钮。"]},{"v":"1.1.207","d":"2026-12-27","t":"电话与发信息界面统一","k":"通话 · 选角色 · 来电卡片","brief":["通话页和来电卡片改为与整体一致的玻璃圆角风格，通话时收起外层页头。","选角色发短信面板改为头像列表加搜索框，与信息列表统一。","电话应用底部图标统一为细线，陌生号码通话输入行改为胶囊输入框。"],"items":["通话页重做：顶部模拟通话标识、大圆角头像、玻璃对话气泡、胶囊文字输入、带文字说明的挂断按钮。","通话期间自动收起外层「电话」页头，界面全屏显示；结束通话后恢复。","模拟来电弹窗重做：玻璃卡片、头像首字、拒接与接通圆形按钮。","选择角色发短信面板：搜索框、圆形头像、角色名与副标题、细分隔线，与信息列表一致。","电话应用底部 tab 图标改为细线样式，与短信界面和整体统一。","陌生号码通话输入行改为磨砂胶囊输入框，去掉网页默认控件外观。"]},{"v":"1.1.206","d":"2026-12-27","t":"短信更像真人","k":"陌生短信 · 语气与来信","brief":["重写陌生短信生成方式：先定发信人的处境再落笔，加入真人短信示例和要避开的套话。","每批来信真人短信不少于 3 条，广告和服务号合计不超过 2 条；收到时间按分钟错开。","生成时带上当前日期时间，让深夜、通勤、饭点各聊各的处境。"],"items":["陌生短信按「此刻在干嘛 → 为什么发 → 怎么打字 → 口吻」的顺序生成，新增发件人处境 who 字段。","错号、搭讪、广告、服务号分别给出具体写法和示例，避开「你在忙吗」这类用滥的句式。","每批 5 条来信里，真人发的短信不少于 3 条，虚构广告和服务号推广合计不超过 2 条。","刷新来信按分钟错开收到时间，不再 5 条同一时刻到达。","短信生成和续聊提示加入当前日期与时间，语气更贴合一天的时段。"]},{"v":"1.1.205","d":"2026-12-27","t":"短信与电话更新","k":"短信 · 电话 · 功能修复","brief":["优化 AI 短信的题材和随机性，刷新前需确认。续聊支持发图，健身照不露脸。","Char 短信更贴合人设。小号试探会逐步露出线索，拆穿后写入角色记忆。","优化角色通讯录、来电频率与短信记忆归档。","短信和电话默认使用副 API，留空时使用主 API。","许愿瓶记忆可以编辑，模型名支持搜索。","修复小焦糖指路和查手机锁屏，限制酒馆卡导入。"],"items":["优化 AI 短信的题材和随机性，刷新前需确认。续聊支持发图，健身照不露脸。","Char 短信更贴合人设。小号试探会逐步露出线索，拆穿后写入角色记忆。","可主动给 Char 发短信、打电话。保存角色号码后会自动加入电话联系人，拨号时核对号码和角色。普通短信默认每 30 条归档到「他的记忆 → 归纳成册」，可单独调整。","降低角色主动来电频率，语音、视频邀请和电话 App 来电合计每个角色每天最多 2 次。补齐角色请客和代付外卖的送达通知。","短信回复走 API，失败可重试。短信和电话默认使用副 API，留空时自动使用主 API。举报虚构诈骗短信后会显示模拟案件反馈。","许愿瓶三类记忆和星星纸条支持修改、删除。","小焦糖的音乐入口修正为「陪伴 → 一起听歌」。","修复「查手机」锁屏上滑解锁。","模型名输入框支持关键词筛选和手填。","限制可识别的酒馆角色卡导入，保留其他原本支持的 JSON 格式。"]},{v:'1.1.204',d:'2026-12-27',t:'短信来信分配与健身照裁切',k:'减少错发 · 不露脸',brief:['减少每批错发与陌生搭讪来信，健身照不再露脸。'],items:[]},{v:'1.1.203',d:'2026-12-27',t:'短信续聊照片和小号线索',k:'对话中的细节',brief:['续聊时对方可以再发照片，角色小号可能在对话中留下线索。'],items:[]},{v:'1.1.202',d:'2026-12-27',t:'短信角色口吻与健身照',k:'减少搭讪 · 丰富错发',brief:['每批至多一条陌生搭讪或暧昧来信，调整角色上下文与训练照光线。'],items:[]},{v:'1.1.201',d:'2026-12-27',t:'短信题材与发件人口吻',k:'随机来信',brief:['广告题材与发件人脾气分别抽取，加入暧昧错号和题材冷却。'],items:[]},{v:'1.1.200',d:'2026-12-27',t:'诈骗短信举报反馈',k:'模拟案件进展',brief:['举报虚构诈骗短信后，可以看到线索如何帮助警方破案。'],items:[]},{v:'1.1.199',d:'2026-12-27',t:'训练照质感与错号去重',k:'陌生来信',brief:['训练照参考当前身份，优化取景和光线，减少错号重复。'],items:[]},{v:'1.1.198',d:'2026-12-27',t:'陌生短信去重与质疑回应',k:'线上交流',brief:['过滤虚构目击、重复称呼和催促操作的回复。'],items:[]},{v:'1.1.197',d:'2026-12-27',t:'短信发件人和回复语气',k:'搭讪 · 错发 · 小号',brief:['按发件人的处境和打字习惯写开场，续聊跟随对方真正说过的话。'],items:[]},{v:'1.1.196',d:'2026-12-27',t:'短信题材去重',k:'随机来信',brief:['移除固定剧情分配，同批生成备选短信替换相似来信。'],items:[]},{v:'1.1.195',d:'2026-12-27',t:'搭讪去重与角色短信语气',k:'来信动机 · 角色口吻',brief:['同批搭讪分别抽取动机和打字习惯，角色短信参考本人近期用语。'],items:[]},{v:'1.1.194',d:'2026-12-27',t:'骚扰短信回应修正',k:'虚构广告',brief:['减少误导性中奖通知，纠正被拆穿后反过来指责收信人的问题。'],items:[]},{v:'1.1.193',d:'2026-12-27',t:'短信题材和照片修正',k:'虚构广告 · 训练照',brief:['恢复重金求子与虚构娱乐城题材，修正训练照气泡偶尔缺失。'],items:[]},{v:'1.1.192',d:'2026-12-27',t:'信息和电话默认使用副 API',k:'接口设置',brief:['信息和电话默认勾选副 API，留空自动使用主 API。'],items:[]},{v:'1.1.191',d:'2026-12-27',t:'调整短信来信比例',k:'更多搭讪和照片邀约',brief:['降低错号和匿名暗恋的频率，增加陌生搭讪与暧昧照片来信。'],items:[]},{v:'1.1.190',d:'2026-12-27',t:'短信半截发送与补发',k:'口误 · 线上回应',brief:['虚构骚扰短信偶尔会误发半句，对方追问后才补发或回嘴。'],items:[]},{v:'1.1.189',d:'2026-12-27',t:'短信口吻调整',k:'群发感 · 警惕性模拟',brief:['减少短信的段子感和客套，允许偶尔用谐音、错字和荒诞细节。'],items:[]},{v:'1.1.188',d:'2026-12-27',t:'短信现场生成和刷新确认',k:'线上短信 · 真实钱包通知',brief:['随机来信由短信 API 生成，刷新前先确认。'],items:[]},{v:'1.1.187',d:'2026-12-27',t:'限制酒馆角色卡导入',k:'保留其他 JSON 格式',brief:['导入角色和重新导入会拦截可识别的酒馆角色卡。'],items:[]},{v:'1.1.186',d:'2026-12-26',t:'低频来电与短信记忆',k:'角色拨号 · 自动归档',brief:['角色主动来电限频，普通短信减少，角色短信可自动归档到记忆。'],items:[]},{v:'1.1.185',d:'2026-12-26',t:'模型输入与搜索合并',k:'API 设置',brief:['拉取后直接在模型名输入框筛选，也可手动填写。'],items:[]},{v:'1.1.184',d:'2026-12-26',t:'模型列表关键词搜索',k:'API 设置',brief:['拉取模型后可按关键词筛选，也可以继续手填模型名。'],items:[]},{v:'1.1.183',d:'2026-12-26',t:'查手机锁屏手势修复',k:'上滑解锁',brief:['修复锁屏上滑手势可能被浏览器中断的问题。'],items:[]},{v:'1.1.182',d:'2026-12-26',t:'短信回复使用 API',k:'失败可重试',brief:['移除短信后续回复的本地台词，接口失败时可重试。'],items:[]},{v:'1.1.181',d:'2026-12-26',t:'角色小号试探',k:'跟随人设与近期心声',brief:['角色可以用玩笑广告、暧昧邀约和训练照试探，掉马后写入记忆。'],items:[]},{v:'1.1.180',d:'2026-12-26',t:'暧昧短信训练照',k:'匿名邀约 · 照片消息',brief:['暧昧短信加入随机的成年男女腹肌训练照和对应邀约。'],items:[]},{v:'1.1.179',d:'2026-12-26',t:'陌生号码的骚扰短信',k:'刷新随机来信',brief:['新增重金求子、虚构娱乐城和中奖候补等骚扰短信。'],items:[]},{v:'1.1.178',d:'2026-12-26',t:'小焦糖指路修正',k:'音乐入口 · 应用跳转',brief:['询问音乐入口时，小焦糖会直接指向陪伴里的听歌页面。'],items:[]},{v:'1.1.177',d:'2026-12-26',t:'许愿瓶记忆可修改和删除',k:'三类记忆 · 星星纸条',brief:['许愿瓶底部三类记忆和星星纸条都可修改、删除，与聊天记忆同步。'],items:[]},{v:'1.1.176',d:'2026-12-26',t:'短信剧情与照片消息',k:'生活里的误会 · 独立照片气泡',brief:['扩充错发与匿名邀约的故事，允许其他虚构人物参与。','短信照片从文字附件改为独立图片消息。'],items:[]},{v:'1.1.175',d:'2026-12-26',t:'角色设置间距调整',k:'信息与电话',brief:['收紧添加角色区域中头像与说明之间的留白。'],items:[]},{v:'1.1.174',d:'2026-12-26',t:'来信、来电角色与接口设置',k:'添加角色 · 专用接口和副 API',brief:['匿名示爱和身份资料参考默认开启。','信息和电话可按日程方式添加多个角色，并支持专用接口或副 API。'],items:[]},{v:'1.1.173',d:'2026-12-26',t:'信息与电话顶栏对齐',k:'日程式标题栏 · 短信来由与后续',brief:['信息标题和更多入口并入日程式顶栏，电话各栏统一采用同一布局，设置移至右上角。','改善错发、角色试探和陌生来信的生成规则。'],items:[]},{v:'1.1.172',d:'2026-12-26',t:'信息与电话界面调整',k:'还原原稿布局 · 更自然的来信',brief:['还原信息原稿的标题、列表、气泡和底部操作。电话保留原拨号与四栏位置，统一返回与设置按钮。','扩充错发、服务通知和匿名来信，错发短信随各自的来由和人物资料继续聊。'],items:[]},{v:'1.1.171',d:'2026-12-26',t:'电话 App · 来电和语音留言',k:'角色号码 · 通话记录',brief:['可在角色资料填写或随机生成模拟号码，电话 App 拨号可进入角色语音通话。','电话设置支持单独配置接口，选择可来电角色、陌生来电及送达来电。','未接角色电话留下短信和语音留言，接通后的通话对话可回看并写入角色记忆。'],items:[]},{v:'1.1.170',d:'2026-12-26',t:'文件导出与桌面恢复',k:'备份保存 · 桌面分页',brief:['备份准备好后可直接点保存，保留当前页面。','修复桌面分页资料缺失时图标挤在同一页。'],items:[]},{v:'1.1.169',d:'2026-12-26',t:'匿名来信随机发件人',k:'信息 · 随机邂逅',brief:['移除匿名追求者的性别筛选，发件人随机出现。用户与 Char 继续按各自身份资料生成。'],items:[]},{v:'1.1.168',d:'2026-12-26',t:'信息 App · 陌生来信',k:'短信收件箱 · 下拉五条 · Char 小号',brief:['新增信息 App，下拉一次接收五条模拟短信。','陌生人可连续对话，Char 可按人设用小号试探，身份揭晓后可收进记忆。','支持搜索、垃圾信息、最近删除与本机拉黑。'],items:[]},{v:'1.1.167',d:'2026-12-26',t:'桌面插件换图与卡片按钮修复',k:'双相纸 · 固定相框 · 首卡对齐',brief:['双相纸可分别更换后面和前面的照片，卡片设置也能选择照片位。','插件照片按原有框裁切，上传后保持卡片和相框尺寸。','缩小制作卡片按钮，资料卡的收起和修改标识左右对齐。'],items:[]},{v:'1.1.166',d:'2026-12-26',t:'记忆称呼与情侣空间修复',k:'归纳成册 · 邀请 · 全局字体',brief:['归纳成册沿用当前身份姓名或角色的专属称呼。','修复情侣空间的邀请识别和进入流程。','上传字体启用后，番外和其他内置页面也跟随全局字体。'],items:[]},{v:'1.1.165',d:'2026-12-26',t:'通话实时听写',k:'免按键发语音 · 通话记录滚动',brief:['通话可开启实时听写，停顿后自动把识别到的文字发给角色。通话字幕与历史记录支持上下滑动。'],items:[]},{v:'1.1.164',d:'2026-12-26',t:'首页加载优化',k:'拍照贴纸按需加载',brief:['内置拍照贴纸在打开贴纸面板时加载，保留原图、缩略图和分类。'],items:[]},{v:'1.1.163',d:'2026-12-26',t:'设置显示使用时长',k:'达标进度 · 白名单状态',brief:['设置首页始终保留每周使用时长入口，白名单显示免时长限制。'],items:[]},{v:'1.1.162',d:'2026-12-26',t:'角色思维链预设',k:'线上与线下 · 可自定义',brief:['线上聊天和线下见面各有一套以角色人设为基础的思维链预设，支持按角色自定义。'],items:[]},{v:'1.1.161',d:'2026-12-26',t:'手机音源诊断',k:'听歌 · 查看取源结果',brief:['在线歌曲播放失败后，可以直接在手机上复制诊断结果。'],items:[]},{v:'1.1.160',d:'2026-12-26',t:'听歌播放与重试',k:'音源提示 · 本地导入',brief:['修复音源失败后无法重试的问题，区分取源失败与设备播放失败。'],items:[]},{v:'1.1.159',d:'2026-12-26',t:'番外原创题材',k:'随机灵感 · 避开近期题材',brief:['番外可以从近期对话发展出新题材，保留原有题材倾向和互动续写。'],items:[]},{"v":"1.1.152","d":"2026-12-26","t":"桌面与聊天更新","k":"全屏 · 壁纸 · 翻译","brief":["安卓从桌面图标打开时，优先使用全屏模式。","壁纸保留原图并延伸到底栏，保存失败时保留旧图。","自动翻译跟随聊天 API 时，译文随气泡显示，无需另发翻译请求。"],"items":[]},{v:'1.1.135',d:'2026-12-26',t:'编辑角色消息',k:'长按编辑 · 同步短期记忆',brief:['长按单聊中的角色文字消息即可编辑。'],items:['保存后同步到当前身份的短期记忆，再次修改更新同一条记录。']},{v:'1.1.134',d:'2026-12-26',t:'内测时长限制与白名单豁免',k:'未达标暂停 · 后台解除限制',brief:['完整统计周未达到 60 分钟的账号会暂时受限，并提示联系管理员。','管理员可在使用统计账号详情解除限制，放行名单自动免除时长限制。'],items:['使用时长限制在账号 Worker 服务端判断，白名单和解除状态由管理口令保护。']},{v:'1.1.133',d:'2026-12-26',t:'使用时长限制状态支持',k:'服务端停用提示 · 白名单豁免',brief:['客户端支持按账号服务返回的时长限制状态暂停访问并提示联系管理员。','支持账号服务返回白名单豁免状态，不显示统计同意门槛，也不计入使用时长。'],items:['管理员解除限制和白名单增删必须由账号服务端鉴权并保存，不能靠本地开关伪造。']},{v:'1.1.132',d:'2026-12-26',t:'内置生图画质与比例',k:'清爽通透 · 清晰自然',brief:['优化内置照片预设，增加自然透气感、主体清晰和细节表现，同时避免磨皮与过度锐化。','图像生成 API 设置新增默认比例，可选 1:1、3:4、4:3。'],items:['通用 AI 生图按 API 设置使用比例，相册拍照页继续优先自己的 DIY 比例。','按钮采用紧凑尺寸，保持现有 Tobi 风格。']},{v:'1.1.131',d:'2026-12-26',t:'分区美化重置与线下 CG',k:'当前分区重置 · 见面插图',brief:['美化页可单独重置当前分区样式，保留其他页面和桌面布局。','线下见面可按当前对话生成锁脸 CG，支持切换生成版本并保存到相册。'],items:['完善线下动作描写边界，要求承接当前场景，只写角色动作、表情与直接细节。','检查美化和线下操作按钮的尺寸与窄屏适配。']},{v:'1.1.130',d:'2026-12-26',t:'聊天互动与桌面布局修复',k:'位置 · 引用 · 拍一拍 · 一键重置',brief:['位置卡片和引用消息进入模型上下文，角色可按需引用用户原话。','双击角色头像拍一拍，按角色随机使用自定义后缀。'],items:['2×2 桌面卡片跨两行占位，另一侧可排 2×2 图标。','美化工具收起低频操作，增加一键重置与存储用量提示，修复预览被截断。']},{v:'1.1.129',d:'2026-12-25',t:'桌面卡片扩展',k:'仿 Ins 聊天与动态组件',brief:['新增聊天对话、单条气泡、点赞评论、状态栏和输入框等卡片，可单独组合使用。'],items:['即影相机、数码拍立得、ins动态和 MP3 卡片本体缩短，保留原桌面占位尺寸。','卡片照片和文字继续支持独立编辑。']},{v:'1.1.122',d:'2026-12-24',t:'角色相簿与聊天背景',k:'头像 · 背景 · 心声翻译',brief:['相簿顶部左右滑动选择角色，上传头像后可按人设自动更换。'],items:['聊天设置可分别更换聊天背景和顶栏图片。','普通心声和状态面板跟随翻译目标语言。外语内容在查看时自动调用翻译接口，可能产生费用。']},{v:'1.1.121',d:'2026-12-24',t:'设置与世界书显示调整',k:'字号 · 书架',brief:['缩小恢复字号按钮，书架英文标题随可用宽度缩放。'],items:['优化窄屏和大字号下的排版。']},{v:'1.1.120',d:'2026-12-24',t:'角色表达调整',k:'人设 · 世界书',brief:['线上、心声和线下按人设与关系决定语气和情绪强度。'],items:['保留符合角色的反问、调侃与内外反差，自定义心声规则继续生效。']},{v:'1.1.119',d:'2026-12-24',t:'聊天与线下互动调整',k:'世界书 · 心声 · 邀请',brief:['调整日常语气和心声，减少无依据的揣测与反问。'],items:['连同记忆清空后，本会话不再自动引用清空前的线下记录，线下存档保留。','优化世界书触发、情侣空间邀请识别和回复格式兼容，增加线下回复篇幅余量。']},{v:'1.1.118',d:'2026-12-24',t:'登录提示修复',k:'小屏适配',brief:['登录长提示自动换行，左右保留空隙。'],items:['修复旧账号升级提示超出屏幕的问题。']},{v:'1.1.117',d:'2026-12-24',t:'约会同行与店铺修复',k:'同行钱包 · 记忆 · 行程',brief:['角色请客和离店记忆跟随实际同行角色，切换店铺时忽略迟到的回复。'],items:['约会对话、点单与行程总结支持生活独立接口。','修复行程总结返回后写错角色的问题。']},{v:'1.1.116',d:'2026-12-24',t:'桌面美化预设修复',k:'导入后另存 · 卡片恢复',brief:['从磨砂切换到新拟态后，预设栏随桌面同步更新。'],items:['勾选保存布局时一并保存已摆放的卡片模板和照片。','预设写入完成后再提示保存成功。']},{v:'1.1.115',d:'2026-12-24',t:'旧版桌面美化包兼容修复',k:'桌面类型 · 布局 · 底栏',brief:['旧版自由布局美化包可在导入时切换到新拟态桌面。'],items:['导入自由布局后显示第一页，恢复方案中指定的图标。','兼容旧方案底栏中的 3Ds 图标。']},{v:'1.1.114',d:'2026-12-24',t:'圣诞灰白信纸',k:'平安夜 · 圣诞节',brief:['平安夜和圣诞节的来信换成灰白信纸。'],items:['拆信和重读使用同款信纸，保留灰色信封与红色火漆。']},{v:'1.1.113',d:'2026-12-24',t:'线下心声入口修复',k:'立即见面 · 剧情剧场',brief:['进入线下故事后，点击顶部或对话旁的角色头像都可以查看心声。'],items:['点击对话正文仍可打开消息操作，封面头像仍用于切换角色。','线下心声卡片重新生成时读取当前剧情。']},{v:'1.1.112',d:'2026-12-24',t:'心声触发与保存修复',k:'自动补算 · 手动刷新',brief:['修复普通心声重新推算后没有更新的问题。','连续聊天时按当前会话的轮数触发心声。'],items:['修复上一轮仍在推算时漏掉新一轮心声的问题。','线下心声支持消息独立接口，关闭自动推算后仍可手动刷新。']},{v:'1.1.111',d:'2026-12-24',t:'我们之间 · 手账与种花',k:'手账装饰 · 自动浇水',brief:['TA 来写会显示进度，贴上便签和装饰，页面放满后自动开新页。','已加入空间的角色每天首次进入种花页时自动浇一次水。'],items:['在纸张空白处左右滑动可翻页，手账最多保留 100 页。','已开花或 TA 当天已浇过水时跳过自动浇水。']},{v:'1.1.110',d:'2026-12-24',t:'显示设置与资料保护',k:'显示与控制 · 备份检查',brief:['全局字号、全屏显示、显示状态栏和悬浮控制台集中到显示与控制。','保留聊天、线下剧场和桌面美化，移除功能页 CSS 编辑器。'],items:['整包导入前检查设置、角色和身份资料。','本机数据库暂时无法读取时暂停启动，避免写入默认资料。']},{v:'1.1.109',d:'2026-12-24',t:'桌面图标与显示设置',k:'透明图标 · 独立底栏 · 全局字号',brief:['第一套桌面可调图标大小、圆角、底色、透明度与阴影。','设置内可调整字号，支持的浏览器可进入全屏。'],items:['修复内置风格颜色被覆盖、批量换图后底栏未刷新。','底栏可直接上传图片、调节透明度或分离显示。']},{v:'1.1.108',d:'2026-12-24',t:'功能页美化与文风调整',k:'分页面美化 · 番外续写 · 剧情连贯',brief:['导入备份时可选择只合并身份资料。','新增功能页 CSS 编辑器，区分番外、剧情剧场、立即见面与深渊回廊。'],items:['保留暂时读不到的头像和锁脸图片引用，设置存储失败时提醒。','线下按当前协议排版，剧本隔离日常聊天，番外续写沿用原笔法，深渊实时推演强调线索与后果。']},{v:'1.1.107',d:'2026-12-24',t:'按组件导出 CSS 框架',k:'心声、聊天卡片与其他美化分栏',brief:['美化工作台可搜索并单独导出 44 份框架，未写过 CSS 也能使用。'],items:['可选附带原生参考。修改后使用上传本栏导回，保留文件标记可按组件合并。','区分群红包和个人红包、亲属卡和支付记录、阅读和听歌记录。补齐位置与游戏卡片作用范围。']},{v:'1.1.106',d:'2026-12-24',t:'分场景预设与心声修复',k:'80 条默认预设 · 按场景选用',brief:['新增 57 条预设，支持搜索、展开正文和独立开关。','修复关闭心声或未到更新轮次仍要求输出标记的问题。'],items:['普通聊天、主动消息和线下相处分开选择规则，原有独立方案不自动追加。','修复心声混进气泡、面板重复请求及多行心声干扰条数检查的问题。','查手机后不再强制角色心虚。']},{v:'1.1.105',d:'2026-12-23',t:'本周使用时长',k:'黑白灰表盘 · 每周 60 分钟',brief:['北京时间每周一零点重新累计，满 60 分钟即达标。'],items:['超过目标继续记录，未达标不会自动停用。']},{v:'1.1.104',d:'2026-12-23',t:'设置首页 · 使用时长',k:'在账户下方看今日时长',brief:['蓝灰色半圆表盘显示今日使用时长，底部保留累计时长和活跃天数。'],items:['在卡片右上角管理统计参与状态，取消单独的时长详情页。']},{v:'1.1.103',d:'2026-12-23',t:'内测使用时长',k:'设置 → 数据与维护 → 使用时长',brief:['本轮自愿选择，拒绝不影响正常使用。无需额外邀请码。'],items:['同意后记录有效前台时长、活跃日期和功能次数。可在设置里查看或撤回。','后续轮次将重新展示参与条件，保留备份导出入口。']},{v:'1.1.102',d:'2026-12-23',t:'查手机内容修复',k:'按角色关系和实际对话显示消息。',brief:['不再固定补出妈妈、老陈、阿哲，预览跟随双方最近一句，修正双方头像，取消固定的小号对话和随机互动。','翻整台时切换角色或退出会停止后续请求，失败后可重试。'],items:['角色资料识别读取人设、日常及开场白，支持长文与本地明确关系，保留手动名单。','支持小手机副 API，修复生成异常时旧内容被覆盖、相册配图写错位置。']},{v:'1.1.101',d:'2026-12-23',t:'私信、配图与角色切换修复',k:'切换窗口后，回复和图片回到原来的位置。',brief:['修复 X 私信回复落到其他会话、生成私信覆盖新消息。','小红书切换到微博后，配图仍保存到原笔记，旧版卡住的图片可以重试。'],items:['按当前身份筛选社交、论坛和陪伴的候选角色。切换角色后，情侣空间忽略过期的生成结果。','修复社交副 API 识别，关闭编辑页后不再自动弹回草稿。','日程、入镜与外卖分享按身份筛选。亲属卡发送给选定角色，购物记录校验收卡人、当月累计额度与余额。','社交推荐分批生成，减少同时发起的请求。']},{v:'1.1.100',d:'2026-12-23',t:'安卓后台运行优化',k:'减少隐藏页面的绘制和图片处理。',brief:['退出五款单人小游戏后暂停画面刷新，重新打开继续。','关闭美化工作台后释放预览页面。'],items:['应用切到后台时暂缓相册缩略图队列，降低蛋仔闲逛的渲染分辨率。']},{v:'1.1.99',d:'2026-12-23',t:'备份恢复与美化修复',k:'导入备份时等待照片和聊天数据写入完成。',brief:['修复整页 CSS 分区识别与返回键丢失草稿。','修复取消小组件配色后仍保留预览色。'],items:['修复悬浮球回桌面后组队游戏仍运行，以及深渊回廊退出后仍加载的问题。','整页文件误传到分栏时提供提示。导入备份出错时停止自动刷新。']},{v:'1.1.98',d:'2026-12-23',t:'聊天与线下整页 CSS',k:'在美化工作台编辑、导入和导出整页样式。',brief:['聊天与线下分别导出为 CSS 文件，支持复制和实时示例。'],items:['保留分栏和专属样式，导入先预览，保存后应用。']},{v:'1.1.97',d:'2026-12-23',t:'桌面小组件文字配色',k:'修复部分小组件文字不跟随选色的问题。',brief:['内置与自制卡片支持嵌套文字、数字、弧形文字和动态更新内容改色。'],items:['资料卡心情栏文字可单独选色。','单卡可恢复跟随全局，取消修改时还原原有颜色。']}, {v:'1.1.96',d:'2026-12-23',t:'深渊回廊 · 双人同行',k:'组队后开启自由推演，可与队友一起进入新副本。',brief:['使用小手机接口时角色可婉拒邀请。队友有独立行动、对白、生命和理智值。','双人结算记录本局经历并同步到队友聊天。'],items:['新副本可以选择单人进入。存档保留实际队友和关键行动。','修复重复提交行动和重试上下文丢失。默认跟随游戏副 API 或当前对话接口。']},{v:'1.1.95',d:'2026-12-22',t:'组队游戏 · 角色行动',k:'在组队大厅查看最近一次角色行动的调用结果。',brief:['临时调用失败后，后续回合可恢复接口决策。'],items:['兼容数字字符串形式的行动编号。','保留组队模式，明确标注本地规则、接口选择和失败原因。']}, {v:'1.1.94',d:'2026-12-22',t:'游戏大厅入口和返回修复',k:'撤下磨砂桌面上的七个独立游戏入口。',brief:['七款游戏统一从游戏大厅打开。','修复奶油玩偶盒返回大厅和小游戏加载失败后无法重试。'],items:['统一小游戏返回方式，保留本次游戏进度。大富翁再来一局沿用当前模式。']},{v:'1.1.92',d:'2026-12-22',t:'磨砂玻璃桌面 · 全部应用',k:'第二页补齐应用入口。',brief:['补上日历、相册和设置，首页快捷应用也保留在全部应用中。'],items:['全部应用与快捷区候选列表统一去重，保留原有快捷排列和导入应用。']},{v:'1.1.91',d:'2026-12-22',t:'安卓稳定性优化与异常记录',k:'降低长时间使用时的内存占用。',brief:['安卓按需读取历史语音，减少相册和游戏缓存。','贴纸列表使用小图，添加时保留原图清晰度。'],items:['合并短时间内重复触发的桌面恢复。','Tobi 异常记录增加最近页面、打开时长和浏览器可提供的内存信息。系统直接结束浏览器时可能无法记录原因。']},{v:'1.1.90',d:'2026-12-22',t:'桌面恢复、聊天时间和好友互动',k:'修复桌面壁纸和卡片改色，更新组队状态判断。',brief:['修复壁纸预设与卡片配色被默认样式覆盖，回到前台重新应用桌面。','朋友圈角色互动检查关系网，全部已读原地刷新。'],items:['聊天持续标记早前消息，明早、明晚的约定不立即弹出线下邀请。','峡谷按队员身份、分路与对局阶段回复。新域名接收推送时兼容旧站链接。']},{v:'1.1.89',d:'2026-12-22',t:'拍照锁脸、贴纸和单条删除',k:'双人照片按选人顺序匹配参考图。',brief:['修复英文性别识别，区分左右人物，缺图和单图接口会提示。','101 张 PNG 贴纸随页面加载，拍照历史与礼物记录支持单条删除。'],items:['小焦糖只保留日程提醒，关闭主动闲聊、购物分享、听歌邀请和节日送礼。','删除记录不会删除另存入相册的照片。']},{v:'1.1.88',d:'2026-12-22',t:'随信照片 · 拆信时刻',k:'揭开火漆，取下夹在信上的照片。',brief:['照片和信纸依次抽出，点照片可单独查看。','支持保存到 Tobi 相册、重新生成和放回信纸。'],items:['照片尚未生成时可先读信，冲印完成后会自动夹入。','保留节日限定和双人照锁脸检查。']},{v:'1.1.87',d:'2026-12-22',t:'节日礼物与火漆信封',k:'仅节日当天送礼，平日不再送礼。',brief:['聊天右上角 → 设置和行为 → 节日礼物，可按角色开启送礼和自动附照，默认关闭。','许愿瓶右侧仅保留礼物记录。'],items:['拆信改为揭开火漆、翻开信封、抽出信纸。','须开启主动消息，同一身份每个节日当天最多收到一份。']},{v:'1.1.86',d:'2026-12-22',t:'来自常聊角色的礼物',k:'打开桌面，看看谁寄来一封信。',brief:['近两周互聊且开启主动消息的角色，每天合计最多送一份礼物。','在记忆的许愿瓶右侧查看礼物记录，可关闭惊喜或自动附照。'],items:['信件和礼物使用对话接口，照片使用生图接口，可能产生费用。双人照要求当前身份与角色均开启锁脸、有不同参考图且接口支持双图。','修复悬浮球回桌面后应用页仍遮挡的问题。']},{v:'1.1.85',d:'2026-12-22',t:'拍照 · 奶油风 PNG 贴纸',k:'换回手绘质感，保留透明白边。',brief:['新增整套 101 款透明 PNG 贴纸，打开贴纸面板时加载。','两顶圣诞帽保留完整帽檐和绒球。'],items:['气泡、爪印、铃铛、冬青、拐杖糖、水晶球、花环等可分别选择。','保留旋转防裁边和保存比例修复，移除圆嘴贴纸。']},{v:'1.1.84',d:'2026-12-22',t:'拍照 · 高清贴纸',k:'重绘两顶圣诞帽，拆开组合贴纸。',brief:['内置贴纸改为矢量绘制，支持独立移动、缩放和旋转。','修复圣诞帽裁边、保存时贴纸被拉伸的问题。'],items:['拆分气泡、爪印、耳朵、尾巴和圣诞装饰，移除圆嘴贴纸。','按相纸范围限制贴纸位置，保留旧照片中的原贴纸。']},{v:'1.1.83',d:'2026-12-22',t:'自制卡片 · 自由尺寸',k:'选择自定义，分别填写列数和行数。',brief:['新增 4×2 横卡和自定义尺寸，支持 1×5、1×6 等组合。','也可用 data-size 标记自动识别。'],items:['普通桌面最多四列，自由布局中的卡片按画布可用空间放置。']},
+window.XJT_RELEASES=[{"v":"1.1.217","d":"2026-12-27","t":"选择主题恢复预览窗 · 选中即换肤","k":"带预览窗的选择页 · 仍为聊天换肤","brief":["「选择主题」恢复成带预览窗的样式：顶部标题+当前主题胶囊、简介行、三张主题卡（每张带聊天/我的模拟预览窗、色板、说明）。","预览只是展示，点选主题仍然按 v1.1.216 的方式直接给 Tobi 聊天换外观，不跳独立原型页，换完停留当前页面。"],"items":["选择主题改为内嵌全屏页：顶部返回按钮、标题、当前主题胶囊；内容区为简介行 + 主题风格三张预览卡 + 底部说明。","三张卡沿用旧版预览窗：左侧模拟聊天窗口（顶栏/气泡/输入栏），右侧模拟我的页（头像/菜单/胶囊），按主题换色。","点卡片直接应用对应外观皮肤（Tobi / 微信 / QQ），不刷新、不跳转，关闭后停留原页面并提示已切换。","聊天右上角菜单、我的页卡片、我的 → 设置弹层三个入口打开的都是这同一个带预览窗的选择页。","版本号更新至 v1.1.217。"],"extra":[]},{"v":"1.1.216","d":"2026-12-27","t":"聊天外观主题接入 · 不换页面只换皮","k":"微信 / QQ 外观 · 真聊天真接口","brief":["微信、QQ 两套主题现在是 Tobi 聊天里的外观：聊天列表、聊天窗口、联系人列表、我的页一起换皮，功能照旧（真能聊天、走现有对话接口）。","不再跳微信 / QQ 独立原型页，去掉顶上「独立页面」那套外壳；选择主题改成内嵌的三选一弹层，点一下就换。"],"items":["新增 html[data-chat-skin=wechat / qq] 两套外观样式：消息列表、聊天窗口（气泡 / 头像 / 输入栏 / 发送键）、联系人列表、我的页卡片、底栏均随主题变化；Tobi 原样为默认。","聊天、联系人、我的全部沿用 Tobi 现有功能与接口：聊天窗口可正常点进去聊、发消息；联系人可点开资料；我的页卡片照常可用。","「选择主题」入口（聊天→我的页卡片、我的→设置弹层、聊天页右上菜单）改为打开内嵌弹层，三选一：Tobi 主题 / 微信主题 / QQ 主题，当前项标「使用中」，点选立即换皮并提示。","主题选择保存到本机（tobi.chat.skin.v1），下次打开自动恢复。","版本号更新至 v1.1.216。"],"extra":[]},{"v":"1.1.215","d":"2026-12-27","t":"主题只留三选一 · 直接切样式","k":"去掉预览 · 三套互切闭环","brief":["「选择主题」去掉顶部简介、主题描述、色板和聊天/个人页预览图，只留 Tobi / 微信 / QQ 三个选项，点一下就把这套样式应用到聊天。","点完直接落到对应主题的「我的」页：Tobi 我的页卡片、微信「我」页选择主题、QQ 个人中心选择主题，三套互切闭环。"],"items":["Tobi-选择主题.html：重写为极简三选一列表（主题名 + 标识 + 当前勾选），无简介与预览；原「更多美化」继续折叠保留。","Tobi 主题：聊天 → 我的 →「选择主题」进入极简列表，点选即切到对应主题的「我的」页。","微信主题：「我」页新增直接「选择主题」入口，「我 → 设置 → 选择主题」仍可用；选择页改为三选一，选中后直接落回「我」页。","QQ 主题：个人中心「选择主题」改为三选一（原 QQ 5 套配色收成紧凑色板，「更多美化」继续折叠）；点 Tobi / 微信直接切到对方「我的」页。","三套主题通过 ?from=theme&view=me 落地到对应主题的「我的」页，并提示已切换。","版本号更新至 v1.1.215。"],"extra":[]},{"v":"1.1.214","d":"2026-12-27","t":"主题入口放回聊天我的","k":"入口位置修正","brief":["「选择主题」入口只留在聊天里的「我的」：我的页的「选择主题」卡片，以及「我的 → 设置」弹层里的同项。","撤掉桌面「设置」App 里上一版新增的「外观 → 选择主题」分组，桌面设置恢复原样。"],"items":["聊天 → 我的：卡片组保留「选择主题」（钱包 / 收藏 / 表情 / 选择主题 / 设置），副标题 Tobi / 微信 / QQ，点按进入主题中心。","聊天 → 我的 → 设置：弹层里的「选择主题」继续可用，与我的页卡片指向同一个主题中心。","桌面 → 设置：移除「外观 → 选择主题」分组与对应图标、标题、跳转分支，设置首页回到「接口与 API」开头。","版本号更新至 v1.1.214。"],"extra":[]},{"v":"1.1.213","d":"2026-12-27","t":"主题入口前置 · 美化分工","k":"外观入口 · 去掉重复桌面","brief":["主题入口更好找：底栏「设置」第一屏新增「外观 → 选择主题」；「我的」页新增「选择主题」卡片（Tobi / 微信 / QQ）。","聊天里的「美化设置」去掉重复的「桌面」分区，只保留消息、消息卡片、线下；桌面样式统一在「桌面美化」里改。"],"items":["正式包设置页（底栏设置）：新增「外观」分组，第一项「选择主题」，副标题「Tobi / 微信 / QQ 三套主题互切」，点击进入主题中心。","微信风「我的」页：卡片组新增「选择主题」卡片（钱包 / 收藏 / 表情 / 选择主题 / 设置），点击直接进入主题中心；原「我的 → 设置」弹层里的「选择主题」保留。","美化工作台：从聊天「美化设置」进入时只显示 消息 / 消息卡片 / 线下 三个分区，不再出现「桌面」分区与桌面相关部件；如果上次停在桌面分区，会回到聊天顶栏。","桌面美化 → 代码 →「分区美化工作台」：只显示「桌面」分区与 新拟态桌面 / 磨砂桌面 两个部件，桌面 CSS 与聊天美化互不串区。","版本号更新至 v1.1.213。"],"extra":[]},{"v":"1.1.212","d":"2026-12-27","t":"短信电话全面渐变","k":"视觉统一 · 更流畅","brief":["短信与电话页全部去掉毛玻璃，所有半透明模糊控件改为渐变色：顶部栏、底栏、输入栏、菜单、弹层、对话框、拨号键、留言卡片、操作按钮与 Toast。","移除嵌入正式包时的关闭模糊特判，独立预览与正式包外观完全一致，也避免了实时模糊带来的掉帧。"],"items":["xjt-sms.html：手机外框、更多按钮、底部搜索栏、对话顶部栏、输入栏、底部弹层、右上菜单、对话框遮罩（改为径向渐变）、对话框、Toast、多选栏全部改为 linear-gradient / radial-gradient，删除所有 backdrop-filter 与 html.embed 特判脚本。","xjt-phone.html：手机外框、底部标签栏、拨号盘 12 键、语音留言卡片、通话信息条、圆形操作按钮、底部弹层、Toast、多选栏全部改为渐变色，拨号键按压态也改为渐变；删除所有 backdrop-filter 与 html.embed 特判。","页面底色改为极淡的纵向渐变（#fbfbfd → #f2f2f5），整体保持原来的白灰轻简风格。","验证：短信与电话页内所有元素计算样式 backdropFilter 均为 none，无模糊层、无报错。","版本号更新至 v1.1.212。"],"extra":[]},{"v":"1.1.211","d":"2026-12-27","t":"短信电话更流畅","k":"性能优化 · 入口修复","brief":["修复短信、电话点进去明显卡顿：嵌入正式包时关闭页面内所有毛玻璃模糊层，拨号盘与底栏改用实色。","打开短信 / 电话全屏页时，暂停底层桌面（含第二套磨砂玻璃桌面）的绘制，返回桌面自动恢复。","排查桌面、底栏、App Store 加入桌面、桌面美化与设置页的入口：均可正常打开并返回。"],"items":["短信页 xjt-sms.html：嵌入 iframe 时关闭顶部栏、底部搜索栏、输入栏、菜单、弹窗与 Toast 的 backdrop-filter，并改用实色背景，外观基本不变。","电话页 xjt-phone.html：嵌入 iframe 时关闭拨号盘 12 个按键、底部标签栏、语音留言卡片、弹层与 Toast 的 backdrop-filter，拨号键改为实色渐变。","正式包 index.html：打开短信 / 电话时给根节点加 iframe-app，临时隐藏桌面与第二套磨砂玻璃桌面 iframe；关闭、切到聊天或打开其他应用时移除标记并恢复，避免双层全屏 iframe 叠加掉帧。","保留独立预览版的毛玻璃：只有从正式包 iframe 进入时才关闭模糊。","入口检查：桌面默认 8 个图标、底栏消息 / 世界书 / 设置、长按底栏可更换的电话 / 信息等 29 个应用、App Store「加入桌面」、桌面美化与设置页均可正常打开与返回。","设置页修复：进入「关于与更新」「用户协议与隐私说明」等子页面时从顶部开始显示，不再继承设置首页的滚动位置（此前会直接停在旧版本记录，看不到最新内容）。","版本号更新至 v1.1.211。"],"extra":[]},{"v":"1.1.210","d":"2026-12-27","t":"三主题互通","k":"选择主题 · Tobi ↔ 微信 ↔ QQ","brief":["「我的 → 设置」新增「选择主题」：可选 Tobi 主题、微信主题、QQ 主题三套。","三套主题各有自己的「选择主题」页：上面是简介，下面是聊天和个人中心预览图，点卡片直接切换。","QQ 主题里保留 5 套配色可换，原「更多美化」继续折叠收在主题页底部。"],"items":["Tobi 主题：聊天原生白灰界面（钱包 / 收藏 / 表情 / 设置），就是部署包 index.html 的默认样子。","微信主题：经典绿白（95EC69 气泡、灰底列表、微信「我」页与设置），在 Tobi-微信聊天界面原型.html。","QQ 主题：新版白灰 QQ（消息 / 联系人 / 动态 / 我的四个 tab、在线状态胶囊、整页个人中心），在 Tobi-QQ聊天界面原型.html。","从任一主题选择另一套会跳到对应页面并提示「已切换」，在微信 / QQ 的「选择主题」里也能切回 Tobi 主题。","部署包新增 Tobi-选择主题.html 作为统一主题选择页，Tobi 的设置里「选择主题」直接打开它。"],"extra":[]},{"v":"1.1.209","d":"2026-12-27","t":"腹肌照更好看","k":"暧昧短信 · 训练照","brief":["重写暧昧短信里腹肌照的画面描述：腹肌清晰、裸露无遮挡，不再被衣服盖住。","参考小红书健身博主的清爽质感，加入对镜自拍、健身房/落地窗场景、下颌线与肩颈线条。","保留不露全脸，手机挡住上半张脸；补充六块腹肌、V 线和自然手部等细节。"],"items":["暧昧短信里的腹肌训练照改为「小红书健身博主」风格：清爽好看、体脂低、六块腹肌线条清晰、腹斜肌与 V 线明显。","姿势改为对镜自拍、微侧身、搭毛巾、撩衣摆等 4 种，男生女生各一套；场景在采光健身房、极简工作室、落地窗居家、氛围感铁馆间随机。","明确要求腹肌完全裸露、位于画面中心且对焦清晰，不再出现衣摆遮住腹肌的情况。","保留不露全脸：只到下颌线、下巴、颈部和喉结，眼睛鼻子嘴巴不入镜，镜子与反光里也不出现脸。","补充自然人体结构、真实手指、六块腹肌、无多余肢体等约束，减少手部和腹肌画崩。","同步更新 4 条更新日志、包内公告与资源版本参数。"]},{"v":"1.1.208","d":"2026-12-27","t":"信息与通话记录支持删除","k":"滑动删除 · 长按多选","brief":["信息列表和最近通话支持滑动露出删除按钮，左滑或右滑都可以。","长按任意一条进入多选，可全选或逐条勾选后批量删除。","信息删除后进入「最近删除」可恢复；在「最近删除」里删除会二次确认后彻底移除。"],"items":["信息列表与通话记录都可以向左或向右滑动，露出红色「删除」按钮，松手自动吸附。","长按任意条目进入多选模式：条目左侧出现勾选圈，底部操作栏可「全选 / 取消全选」并显示已选数量。","多选模式下点按条目即可勾选或取消，底部「删除 (n)」批量处理，取消后恢复普通列表。","信息列表删除会把对话移到「最近删除」，在「最近删除」里删除会二次确认后彻底移除。","通话记录删除后立即从列表移除并保存；多选删除同样生效。","多选时底部标签栏与搜索栏自动隐藏，返回键可先退出多选或收起滑出的删除按钮。"]},{"v":"1.1.207","d":"2026-12-27","t":"电话与发信息界面统一","k":"通话 · 选角色 · 来电卡片","brief":["通话页和来电卡片改为与整体一致的玻璃圆角风格，通话时收起外层页头。","选角色发短信面板改为头像列表加搜索框，与信息列表统一。","电话应用底部图标统一为细线，陌生号码通话输入行改为胶囊输入框。"],"items":["通话页重做：顶部模拟通话标识、大圆角头像、玻璃对话气泡、胶囊文字输入、带文字说明的挂断按钮。","通话期间自动收起外层「电话」页头，界面全屏显示；结束通话后恢复。","模拟来电弹窗重做：玻璃卡片、头像首字、拒接与接通圆形按钮。","选择角色发短信面板：搜索框、圆形头像、角色名与副标题、细分隔线，与信息列表一致。","电话应用底部 tab 图标改为细线样式，与短信界面和整体统一。","陌生号码通话输入行改为磨砂胶囊输入框，去掉网页默认控件外观。"]},{"v":"1.1.206","d":"2026-12-27","t":"短信更像真人","k":"陌生短信 · 语气与来信","brief":["重写陌生短信生成方式：先定发信人的处境再落笔，加入真人短信示例和要避开的套话。","每批来信真人短信不少于 3 条，广告和服务号合计不超过 2 条；收到时间按分钟错开。","生成时带上当前日期时间，让深夜、通勤、饭点各聊各的处境。"],"items":["陌生短信按「此刻在干嘛 → 为什么发 → 怎么打字 → 口吻」的顺序生成，新增发件人处境 who 字段。","错号、搭讪、广告、服务号分别给出具体写法和示例，避开「你在忙吗」这类用滥的句式。","每批 5 条来信里，真人发的短信不少于 3 条，虚构广告和服务号推广合计不超过 2 条。","刷新来信按分钟错开收到时间，不再 5 条同一时刻到达。","短信生成和续聊提示加入当前日期与时间，语气更贴合一天的时段。"]},{"v":"1.1.205","d":"2026-12-27","t":"短信与电话更新","k":"短信 · 电话 · 功能修复","brief":["优化 AI 短信的题材和随机性，刷新前需确认。续聊支持发图，健身照不露脸。","Char 短信更贴合人设。小号试探会逐步露出线索，拆穿后写入角色记忆。","优化角色通讯录、来电频率与短信记忆归档。","短信和电话默认使用副 API，留空时使用主 API。","许愿瓶记忆可以编辑，模型名支持搜索。","修复小焦糖指路和查手机锁屏，限制酒馆卡导入。"],"items":["优化 AI 短信的题材和随机性，刷新前需确认。续聊支持发图，健身照不露脸。","Char 短信更贴合人设。小号试探会逐步露出线索，拆穿后写入角色记忆。","可主动给 Char 发短信、打电话。保存角色号码后会自动加入电话联系人，拨号时核对号码和角色。普通短信默认每 30 条归档到「他的记忆 → 归纳成册」，可单独调整。","降低角色主动来电频率，语音、视频邀请和电话 App 来电合计每个角色每天最多 2 次。补齐角色请客和代付外卖的送达通知。","短信回复走 API，失败可重试。短信和电话默认使用副 API，留空时自动使用主 API。举报虚构诈骗短信后会显示模拟案件反馈。","许愿瓶三类记忆和星星纸条支持修改、删除。","小焦糖的音乐入口修正为「陪伴 → 一起听歌」。","修复「查手机」锁屏上滑解锁。","模型名输入框支持关键词筛选和手填。","限制可识别的酒馆角色卡导入，保留其他原本支持的 JSON 格式。"]},{v:'1.1.204',d:'2026-12-27',t:'短信来信分配与健身照裁切',k:'减少错发 · 不露脸',brief:['减少每批错发与陌生搭讪来信，健身照不再露脸。'],items:[]},{v:'1.1.203',d:'2026-12-27',t:'短信续聊照片和小号线索',k:'对话中的细节',brief:['续聊时对方可以再发照片，角色小号可能在对话中留下线索。'],items:[]},{v:'1.1.202',d:'2026-12-27',t:'短信角色口吻与健身照',k:'减少搭讪 · 丰富错发',brief:['每批至多一条陌生搭讪或暧昧来信，调整角色上下文与训练照光线。'],items:[]},{v:'1.1.201',d:'2026-12-27',t:'短信题材与发件人口吻',k:'随机来信',brief:['广告题材与发件人脾气分别抽取，加入暧昧错号和题材冷却。'],items:[]},{v:'1.1.200',d:'2026-12-27',t:'诈骗短信举报反馈',k:'模拟案件进展',brief:['举报虚构诈骗短信后，可以看到线索如何帮助警方破案。'],items:[]},{v:'1.1.199',d:'2026-12-27',t:'训练照质感与错号去重',k:'陌生来信',brief:['训练照参考当前身份，优化取景和光线，减少错号重复。'],items:[]},{v:'1.1.198',d:'2026-12-27',t:'陌生短信去重与质疑回应',k:'线上交流',brief:['过滤虚构目击、重复称呼和催促操作的回复。'],items:[]},{v:'1.1.197',d:'2026-12-27',t:'短信发件人和回复语气',k:'搭讪 · 错发 · 小号',brief:['按发件人的处境和打字习惯写开场，续聊跟随对方真正说过的话。'],items:[]},{v:'1.1.196',d:'2026-12-27',t:'短信题材去重',k:'随机来信',brief:['移除固定剧情分配，同批生成备选短信替换相似来信。'],items:[]},{v:'1.1.195',d:'2026-12-27',t:'搭讪去重与角色短信语气',k:'来信动机 · 角色口吻',brief:['同批搭讪分别抽取动机和打字习惯，角色短信参考本人近期用语。'],items:[]},{v:'1.1.194',d:'2026-12-27',t:'骚扰短信回应修正',k:'虚构广告',brief:['减少误导性中奖通知，纠正被拆穿后反过来指责收信人的问题。'],items:[]},{v:'1.1.193',d:'2026-12-27',t:'短信题材和照片修正',k:'虚构广告 · 训练照',brief:['恢复重金求子与虚构娱乐城题材，修正训练照气泡偶尔缺失。'],items:[]},{v:'1.1.192',d:'2026-12-27',t:'信息和电话默认使用副 API',k:'接口设置',brief:['信息和电话默认勾选副 API，留空自动使用主 API。'],items:[]},{v:'1.1.191',d:'2026-12-27',t:'调整短信来信比例',k:'更多搭讪和照片邀约',brief:['降低错号和匿名暗恋的频率，增加陌生搭讪与暧昧照片来信。'],items:[]},{v:'1.1.190',d:'2026-12-27',t:'短信半截发送与补发',k:'口误 · 线上回应',brief:['虚构骚扰短信偶尔会误发半句，对方追问后才补发或回嘴。'],items:[]},{v:'1.1.189',d:'2026-12-27',t:'短信口吻调整',k:'群发感 · 警惕性模拟',brief:['减少短信的段子感和客套，允许偶尔用谐音、错字和荒诞细节。'],items:[]},{v:'1.1.188',d:'2026-12-27',t:'短信现场生成和刷新确认',k:'线上短信 · 真实钱包通知',brief:['随机来信由短信 API 生成，刷新前先确认。'],items:[]},{v:'1.1.187',d:'2026-12-27',t:'限制酒馆角色卡导入',k:'保留其他 JSON 格式',brief:['导入角色和重新导入会拦截可识别的酒馆角色卡。'],items:[]},{v:'1.1.186',d:'2026-12-26',t:'低频来电与短信记忆',k:'角色拨号 · 自动归档',brief:['角色主动来电限频，普通短信减少，角色短信可自动归档到记忆。'],items:[]},{v:'1.1.185',d:'2026-12-26',t:'模型输入与搜索合并',k:'API 设置',brief:['拉取后直接在模型名输入框筛选，也可手动填写。'],items:[]},{v:'1.1.184',d:'2026-12-26',t:'模型列表关键词搜索',k:'API 设置',brief:['拉取模型后可按关键词筛选，也可以继续手填模型名。'],items:[]},{v:'1.1.183',d:'2026-12-26',t:'查手机锁屏手势修复',k:'上滑解锁',brief:['修复锁屏上滑手势可能被浏览器中断的问题。'],items:[]},{v:'1.1.182',d:'2026-12-26',t:'短信回复使用 API',k:'失败可重试',brief:['移除短信后续回复的本地台词，接口失败时可重试。'],items:[]},{v:'1.1.181',d:'2026-12-26',t:'角色小号试探',k:'跟随人设与近期心声',brief:['角色可以用玩笑广告、暧昧邀约和训练照试探，掉马后写入记忆。'],items:[]},{v:'1.1.180',d:'2026-12-26',t:'暧昧短信训练照',k:'匿名邀约 · 照片消息',brief:['暧昧短信加入随机的成年男女腹肌训练照和对应邀约。'],items:[]},{v:'1.1.179',d:'2026-12-26',t:'陌生号码的骚扰短信',k:'刷新随机来信',brief:['新增重金求子、虚构娱乐城和中奖候补等骚扰短信。'],items:[]},{v:'1.1.178',d:'2026-12-26',t:'小焦糖指路修正',k:'音乐入口 · 应用跳转',brief:['询问音乐入口时，小焦糖会直接指向陪伴里的听歌页面。'],items:[]},{v:'1.1.177',d:'2026-12-26',t:'许愿瓶记忆可修改和删除',k:'三类记忆 · 星星纸条',brief:['许愿瓶底部三类记忆和星星纸条都可修改、删除，与聊天记忆同步。'],items:[]},{v:'1.1.176',d:'2026-12-26',t:'短信剧情与照片消息',k:'生活里的误会 · 独立照片气泡',brief:['扩充错发与匿名邀约的故事，允许其他虚构人物参与。','短信照片从文字附件改为独立图片消息。'],items:[]},{v:'1.1.175',d:'2026-12-26',t:'角色设置间距调整',k:'信息与电话',brief:['收紧添加角色区域中头像与说明之间的留白。'],items:[]},{v:'1.1.174',d:'2026-12-26',t:'来信、来电角色与接口设置',k:'添加角色 · 专用接口和副 API',brief:['匿名示爱和身份资料参考默认开启。','信息和电话可按日程方式添加多个角色，并支持专用接口或副 API。'],items:[]},{v:'1.1.173',d:'2026-12-26',t:'信息与电话顶栏对齐',k:'日程式标题栏 · 短信来由与后续',brief:['信息标题和更多入口并入日程式顶栏，电话各栏统一采用同一布局，设置移至右上角。','改善错发、角色试探和陌生来信的生成规则。'],items:[]},{v:'1.1.172',d:'2026-12-26',t:'信息与电话界面调整',k:'还原原稿布局 · 更自然的来信',brief:['还原信息原稿的标题、列表、气泡和底部操作。电话保留原拨号与四栏位置，统一返回与设置按钮。','扩充错发、服务通知和匿名来信，错发短信随各自的来由和人物资料继续聊。'],items:[]},{v:'1.1.171',d:'2026-12-26',t:'电话 App · 来电和语音留言',k:'角色号码 · 通话记录',brief:['可在角色资料填写或随机生成模拟号码，电话 App 拨号可进入角色语音通话。','电话设置支持单独配置接口，选择可来电角色、陌生来电及送达来电。','未接角色电话留下短信和语音留言，接通后的通话对话可回看并写入角色记忆。'],items:[]},{v:'1.1.170',d:'2026-12-26',t:'文件导出与桌面恢复',k:'备份保存 · 桌面分页',brief:['备份准备好后可直接点保存，保留当前页面。','修复桌面分页资料缺失时图标挤在同一页。'],items:[]},{v:'1.1.169',d:'2026-12-26',t:'匿名来信随机发件人',k:'信息 · 随机邂逅',brief:['移除匿名追求者的性别筛选，发件人随机出现。用户与 Char 继续按各自身份资料生成。'],items:[]},{v:'1.1.168',d:'2026-12-26',t:'信息 App · 陌生来信',k:'短信收件箱 · 下拉五条 · Char 小号',brief:['新增信息 App，下拉一次接收五条模拟短信。','陌生人可连续对话，Char 可按人设用小号试探，身份揭晓后可收进记忆。','支持搜索、垃圾信息、最近删除与本机拉黑。'],items:[]},{v:'1.1.167',d:'2026-12-26',t:'桌面插件换图与卡片按钮修复',k:'双相纸 · 固定相框 · 首卡对齐',brief:['双相纸可分别更换后面和前面的照片，卡片设置也能选择照片位。','插件照片按原有框裁切，上传后保持卡片和相框尺寸。','缩小制作卡片按钮，资料卡的收起和修改标识左右对齐。'],items:[]},{v:'1.1.166',d:'2026-12-26',t:'记忆称呼与情侣空间修复',k:'归纳成册 · 邀请 · 全局字体',brief:['归纳成册沿用当前身份姓名或角色的专属称呼。','修复情侣空间的邀请识别和进入流程。','上传字体启用后，番外和其他内置页面也跟随全局字体。'],items:[]},{v:'1.1.165',d:'2026-12-26',t:'通话实时听写',k:'免按键发语音 · 通话记录滚动',brief:['通话可开启实时听写，停顿后自动把识别到的文字发给角色。通话字幕与历史记录支持上下滑动。'],items:[]},{v:'1.1.164',d:'2026-12-26',t:'首页加载优化',k:'拍照贴纸按需加载',brief:['内置拍照贴纸在打开贴纸面板时加载，保留原图、缩略图和分类。'],items:[]},{v:'1.1.163',d:'2026-12-26',t:'设置显示使用时长',k:'达标进度 · 白名单状态',brief:['设置首页始终保留每周使用时长入口，白名单显示免时长限制。'],items:[]},{v:'1.1.162',d:'2026-12-26',t:'角色思维链预设',k:'线上与线下 · 可自定义',brief:['线上聊天和线下见面各有一套以角色人设为基础的思维链预设，支持按角色自定义。'],items:[]},{v:'1.1.161',d:'2026-12-26',t:'手机音源诊断',k:'听歌 · 查看取源结果',brief:['在线歌曲播放失败后，可以直接在手机上复制诊断结果。'],items:[]},{v:'1.1.160',d:'2026-12-26',t:'听歌播放与重试',k:'音源提示 · 本地导入',brief:['修复音源失败后无法重试的问题，区分取源失败与设备播放失败。'],items:[]},{v:'1.1.159',d:'2026-12-26',t:'番外原创题材',k:'随机灵感 · 避开近期题材',brief:['番外可以从近期对话发展出新题材，保留原有题材倾向和互动续写。'],items:[]},{"v":"1.1.152","d":"2026-12-26","t":"桌面与聊天更新","k":"全屏 · 壁纸 · 翻译","brief":["安卓从桌面图标打开时，优先使用全屏模式。","壁纸保留原图并延伸到底栏，保存失败时保留旧图。","自动翻译跟随聊天 API 时，译文随气泡显示，无需另发翻译请求。"],"items":[]},{v:'1.1.135',d:'2026-12-26',t:'编辑角色消息',k:'长按编辑 · 同步短期记忆',brief:['长按单聊中的角色文字消息即可编辑。'],items:['保存后同步到当前身份的短期记忆，再次修改更新同一条记录。']},{v:'1.1.134',d:'2026-12-26',t:'内测时长限制与白名单豁免',k:'未达标暂停 · 后台解除限制',brief:['完整统计周未达到 60 分钟的账号会暂时受限，并提示联系管理员。','管理员可在使用统计账号详情解除限制，放行名单自动免除时长限制。'],items:['使用时长限制在账号 Worker 服务端判断，白名单和解除状态由管理口令保护。']},{v:'1.1.133',d:'2026-12-26',t:'使用时长限制状态支持',k:'服务端停用提示 · 白名单豁免',brief:['客户端支持按账号服务返回的时长限制状态暂停访问并提示联系管理员。','支持账号服务返回白名单豁免状态，不显示统计同意门槛，也不计入使用时长。'],items:['管理员解除限制和白名单增删必须由账号服务端鉴权并保存，不能靠本地开关伪造。']},{v:'1.1.132',d:'2026-12-26',t:'内置生图画质与比例',k:'清爽通透 · 清晰自然',brief:['优化内置照片预设，增加自然透气感、主体清晰和细节表现，同时避免磨皮与过度锐化。','图像生成 API 设置新增默认比例，可选 1:1、3:4、4:3。'],items:['通用 AI 生图按 API 设置使用比例，相册拍照页继续优先自己的 DIY 比例。','按钮采用紧凑尺寸，保持现有 Tobi 风格。']},{v:'1.1.131',d:'2026-12-26',t:'分区美化重置与线下 CG',k:'当前分区重置 · 见面插图',brief:['美化页可单独重置当前分区样式，保留其他页面和桌面布局。','线下见面可按当前对话生成锁脸 CG，支持切换生成版本并保存到相册。'],items:['完善线下动作描写边界，要求承接当前场景，只写角色动作、表情与直接细节。','检查美化和线下操作按钮的尺寸与窄屏适配。']},{v:'1.1.130',d:'2026-12-26',t:'聊天互动与桌面布局修复',k:'位置 · 引用 · 拍一拍 · 一键重置',brief:['位置卡片和引用消息进入模型上下文，角色可按需引用用户原话。','双击角色头像拍一拍，按角色随机使用自定义后缀。'],items:['2×2 桌面卡片跨两行占位，另一侧可排 2×2 图标。','美化工具收起低频操作，增加一键重置与存储用量提示，修复预览被截断。']},{v:'1.1.129',d:'2026-12-25',t:'桌面卡片扩展',k:'仿 Ins 聊天与动态组件',brief:['新增聊天对话、单条气泡、点赞评论、状态栏和输入框等卡片，可单独组合使用。'],items:['即影相机、数码拍立得、ins动态和 MP3 卡片本体缩短，保留原桌面占位尺寸。','卡片照片和文字继续支持独立编辑。']},{v:'1.1.122',d:'2026-12-24',t:'角色相簿与聊天背景',k:'头像 · 背景 · 心声翻译',brief:['相簿顶部左右滑动选择角色，上传头像后可按人设自动更换。'],items:['聊天设置可分别更换聊天背景和顶栏图片。','普通心声和状态面板跟随翻译目标语言。外语内容在查看时自动调用翻译接口，可能产生费用。']},{v:'1.1.121',d:'2026-12-24',t:'设置与世界书显示调整',k:'字号 · 书架',brief:['缩小恢复字号按钮，书架英文标题随可用宽度缩放。'],items:['优化窄屏和大字号下的排版。']},{v:'1.1.120',d:'2026-12-24',t:'角色表达调整',k:'人设 · 世界书',brief:['线上、心声和线下按人设与关系决定语气和情绪强度。'],items:['保留符合角色的反问、调侃与内外反差，自定义心声规则继续生效。']},{v:'1.1.119',d:'2026-12-24',t:'聊天与线下互动调整',k:'世界书 · 心声 · 邀请',brief:['调整日常语气和心声，减少无依据的揣测与反问。'],items:['连同记忆清空后，本会话不再自动引用清空前的线下记录，线下存档保留。','优化世界书触发、情侣空间邀请识别和回复格式兼容，增加线下回复篇幅余量。']},{v:'1.1.118',d:'2026-12-24',t:'登录提示修复',k:'小屏适配',brief:['登录长提示自动换行，左右保留空隙。'],items:['修复旧账号升级提示超出屏幕的问题。']},{v:'1.1.117',d:'2026-12-24',t:'约会同行与店铺修复',k:'同行钱包 · 记忆 · 行程',brief:['角色请客和离店记忆跟随实际同行角色，切换店铺时忽略迟到的回复。'],items:['约会对话、点单与行程总结支持生活独立接口。','修复行程总结返回后写错角色的问题。']},{v:'1.1.116',d:'2026-12-24',t:'桌面美化预设修复',k:'导入后另存 · 卡片恢复',brief:['从磨砂切换到新拟态后，预设栏随桌面同步更新。'],items:['勾选保存布局时一并保存已摆放的卡片模板和照片。','预设写入完成后再提示保存成功。']},{v:'1.1.115',d:'2026-12-24',t:'旧版桌面美化包兼容修复',k:'桌面类型 · 布局 · 底栏',brief:['旧版自由布局美化包可在导入时切换到新拟态桌面。'],items:['导入自由布局后显示第一页，恢复方案中指定的图标。','兼容旧方案底栏中的 3Ds 图标。']},{v:'1.1.114',d:'2026-12-24',t:'圣诞灰白信纸',k:'平安夜 · 圣诞节',brief:['平安夜和圣诞节的来信换成灰白信纸。'],items:['拆信和重读使用同款信纸，保留灰色信封与红色火漆。']},{v:'1.1.113',d:'2026-12-24',t:'线下心声入口修复',k:'立即见面 · 剧情剧场',brief:['进入线下故事后，点击顶部或对话旁的角色头像都可以查看心声。'],items:['点击对话正文仍可打开消息操作，封面头像仍用于切换角色。','线下心声卡片重新生成时读取当前剧情。']},{v:'1.1.112',d:'2026-12-24',t:'心声触发与保存修复',k:'自动补算 · 手动刷新',brief:['修复普通心声重新推算后没有更新的问题。','连续聊天时按当前会话的轮数触发心声。'],items:['修复上一轮仍在推算时漏掉新一轮心声的问题。','线下心声支持消息独立接口，关闭自动推算后仍可手动刷新。']},{v:'1.1.111',d:'2026-12-24',t:'我们之间 · 手账与种花',k:'手账装饰 · 自动浇水',brief:['TA 来写会显示进度，贴上便签和装饰，页面放满后自动开新页。','已加入空间的角色每天首次进入种花页时自动浇一次水。'],items:['在纸张空白处左右滑动可翻页，手账最多保留 100 页。','已开花或 TA 当天已浇过水时跳过自动浇水。']},{v:'1.1.110',d:'2026-12-24',t:'显示设置与资料保护',k:'显示与控制 · 备份检查',brief:['全局字号、全屏显示、显示状态栏和悬浮控制台集中到显示与控制。','保留聊天、线下剧场和桌面美化，移除功能页 CSS 编辑器。'],items:['整包导入前检查设置、角色和身份资料。','本机数据库暂时无法读取时暂停启动，避免写入默认资料。']},{v:'1.1.109',d:'2026-12-24',t:'桌面图标与显示设置',k:'透明图标 · 独立底栏 · 全局字号',brief:['第一套桌面可调图标大小、圆角、底色、透明度与阴影。','设置内可调整字号，支持的浏览器可进入全屏。'],items:['修复内置风格颜色被覆盖、批量换图后底栏未刷新。','底栏可直接上传图片、调节透明度或分离显示。']},{v:'1.1.108',d:'2026-12-24',t:'功能页美化与文风调整',k:'分页面美化 · 番外续写 · 剧情连贯',brief:['导入备份时可选择只合并身份资料。','新增功能页 CSS 编辑器，区分番外、剧情剧场、立即见面与深渊回廊。'],items:['保留暂时读不到的头像和锁脸图片引用，设置存储失败时提醒。','线下按当前协议排版，剧本隔离日常聊天，番外续写沿用原笔法，深渊实时推演强调线索与后果。']},{v:'1.1.107',d:'2026-12-24',t:'按组件导出 CSS 框架',k:'心声、聊天卡片与其他美化分栏',brief:['美化工作台可搜索并单独导出 44 份框架，未写过 CSS 也能使用。'],items:['可选附带原生参考。修改后使用上传本栏导回，保留文件标记可按组件合并。','区分群红包和个人红包、亲属卡和支付记录、阅读和听歌记录。补齐位置与游戏卡片作用范围。']},{v:'1.1.106',d:'2026-12-24',t:'分场景预设与心声修复',k:'80 条默认预设 · 按场景选用',brief:['新增 57 条预设，支持搜索、展开正文和独立开关。','修复关闭心声或未到更新轮次仍要求输出标记的问题。'],items:['普通聊天、主动消息和线下相处分开选择规则，原有独立方案不自动追加。','修复心声混进气泡、面板重复请求及多行心声干扰条数检查的问题。','查手机后不再强制角色心虚。']},{v:'1.1.105',d:'2026-12-23',t:'本周使用时长',k:'黑白灰表盘 · 每周 60 分钟',brief:['北京时间每周一零点重新累计，满 60 分钟即达标。'],items:['超过目标继续记录，未达标不会自动停用。']},{v:'1.1.104',d:'2026-12-23',t:'设置首页 · 使用时长',k:'在账户下方看今日时长',brief:['蓝灰色半圆表盘显示今日使用时长，底部保留累计时长和活跃天数。'],items:['在卡片右上角管理统计参与状态，取消单独的时长详情页。']},{v:'1.1.103',d:'2026-12-23',t:'内测使用时长',k:'设置 → 数据与维护 → 使用时长',brief:['本轮自愿选择，拒绝不影响正常使用。无需额外邀请码。'],items:['同意后记录有效前台时长、活跃日期和功能次数。可在设置里查看或撤回。','后续轮次将重新展示参与条件，保留备份导出入口。']},{v:'1.1.102',d:'2026-12-23',t:'查手机内容修复',k:'按角色关系和实际对话显示消息。',brief:['不再固定补出妈妈、老陈、阿哲，预览跟随双方最近一句，修正双方头像，取消固定的小号对话和随机互动。','翻整台时切换角色或退出会停止后续请求，失败后可重试。'],items:['角色资料识别读取人设、日常及开场白，支持长文与本地明确关系，保留手动名单。','支持小手机副 API，修复生成异常时旧内容被覆盖、相册配图写错位置。']},{v:'1.1.101',d:'2026-12-23',t:'私信、配图与角色切换修复',k:'切换窗口后，回复和图片回到原来的位置。',brief:['修复 X 私信回复落到其他会话、生成私信覆盖新消息。','小红书切换到微博后，配图仍保存到原笔记，旧版卡住的图片可以重试。'],items:['按当前身份筛选社交、论坛和陪伴的候选角色。切换角色后，情侣空间忽略过期的生成结果。','修复社交副 API 识别，关闭编辑页后不再自动弹回草稿。','日程、入镜与外卖分享按身份筛选。亲属卡发送给选定角色，购物记录校验收卡人、当月累计额度与余额。','社交推荐分批生成，减少同时发起的请求。']},{v:'1.1.100',d:'2026-12-23',t:'安卓后台运行优化',k:'减少隐藏页面的绘制和图片处理。',brief:['退出五款单人小游戏后暂停画面刷新，重新打开继续。','关闭美化工作台后释放预览页面。'],items:['应用切到后台时暂缓相册缩略图队列，降低蛋仔闲逛的渲染分辨率。']},{v:'1.1.99',d:'2026-12-23',t:'备份恢复与美化修复',k:'导入备份时等待照片和聊天数据写入完成。',brief:['修复整页 CSS 分区识别与返回键丢失草稿。','修复取消小组件配色后仍保留预览色。'],items:['修复悬浮球回桌面后组队游戏仍运行，以及深渊回廊退出后仍加载的问题。','整页文件误传到分栏时提供提示。导入备份出错时停止自动刷新。']},{v:'1.1.98',d:'2026-12-23',t:'聊天与线下整页 CSS',k:'在美化工作台编辑、导入和导出整页样式。',brief:['聊天与线下分别导出为 CSS 文件，支持复制和实时示例。'],items:['保留分栏和专属样式，导入先预览，保存后应用。']},{v:'1.1.97',d:'2026-12-23',t:'桌面小组件文字配色',k:'修复部分小组件文字不跟随选色的问题。',brief:['内置与自制卡片支持嵌套文字、数字、弧形文字和动态更新内容改色。'],items:['资料卡心情栏文字可单独选色。','单卡可恢复跟随全局，取消修改时还原原有颜色。']}, {v:'1.1.96',d:'2026-12-23',t:'深渊回廊 · 双人同行',k:'组队后开启自由推演，可与队友一起进入新副本。',brief:['使用小手机接口时角色可婉拒邀请。队友有独立行动、对白、生命和理智值。','双人结算记录本局经历并同步到队友聊天。'],items:['新副本可以选择单人进入。存档保留实际队友和关键行动。','修复重复提交行动和重试上下文丢失。默认跟随游戏副 API 或当前对话接口。']},{v:'1.1.95',d:'2026-12-22',t:'组队游戏 · 角色行动',k:'在组队大厅查看最近一次角色行动的调用结果。',brief:['临时调用失败后，后续回合可恢复接口决策。'],items:['兼容数字字符串形式的行动编号。','保留组队模式，明确标注本地规则、接口选择和失败原因。']}, {v:'1.1.94',d:'2026-12-22',t:'游戏大厅入口和返回修复',k:'撤下磨砂桌面上的七个独立游戏入口。',brief:['七款游戏统一从游戏大厅打开。','修复奶油玩偶盒返回大厅和小游戏加载失败后无法重试。'],items:['统一小游戏返回方式，保留本次游戏进度。大富翁再来一局沿用当前模式。']},{v:'1.1.92',d:'2026-12-22',t:'磨砂玻璃桌面 · 全部应用',k:'第二页补齐应用入口。',brief:['补上日历、相册和设置，首页快捷应用也保留在全部应用中。'],items:['全部应用与快捷区候选列表统一去重，保留原有快捷排列和导入应用。']},{v:'1.1.91',d:'2026-12-22',t:'安卓稳定性优化与异常记录',k:'降低长时间使用时的内存占用。',brief:['安卓按需读取历史语音，减少相册和游戏缓存。','贴纸列表使用小图，添加时保留原图清晰度。'],items:['合并短时间内重复触发的桌面恢复。','Tobi 异常记录增加最近页面、打开时长和浏览器可提供的内存信息。系统直接结束浏览器时可能无法记录原因。']},{v:'1.1.90',d:'2026-12-22',t:'桌面恢复、聊天时间和好友互动',k:'修复桌面壁纸和卡片改色，更新组队状态判断。',brief:['修复壁纸预设与卡片配色被默认样式覆盖，回到前台重新应用桌面。','朋友圈角色互动检查关系网，全部已读原地刷新。'],items:['聊天持续标记早前消息，明早、明晚的约定不立即弹出线下邀请。','峡谷按队员身份、分路与对局阶段回复。新域名接收推送时兼容旧站链接。']},{v:'1.1.89',d:'2026-12-22',t:'拍照锁脸、贴纸和单条删除',k:'双人照片按选人顺序匹配参考图。',brief:['修复英文性别识别，区分左右人物，缺图和单图接口会提示。','101 张 PNG 贴纸随页面加载，拍照历史与礼物记录支持单条删除。'],items:['小焦糖只保留日程提醒，关闭主动闲聊、购物分享、听歌邀请和节日送礼。','删除记录不会删除另存入相册的照片。']},{v:'1.1.88',d:'2026-12-22',t:'随信照片 · 拆信时刻',k:'揭开火漆，取下夹在信上的照片。',brief:['照片和信纸依次抽出，点照片可单独查看。','支持保存到 Tobi 相册、重新生成和放回信纸。'],items:['照片尚未生成时可先读信，冲印完成后会自动夹入。','保留节日限定和双人照锁脸检查。']},{v:'1.1.87',d:'2026-12-22',t:'节日礼物与火漆信封',k:'仅节日当天送礼，平日不再送礼。',brief:['聊天右上角 → 设置和行为 → 节日礼物，可按角色开启送礼和自动附照，默认关闭。','许愿瓶右侧仅保留礼物记录。'],items:['拆信改为揭开火漆、翻开信封、抽出信纸。','须开启主动消息，同一身份每个节日当天最多收到一份。']},{v:'1.1.86',d:'2026-12-22',t:'来自常聊角色的礼物',k:'打开桌面，看看谁寄来一封信。',brief:['近两周互聊且开启主动消息的角色，每天合计最多送一份礼物。','在记忆的许愿瓶右侧查看礼物记录，可关闭惊喜或自动附照。'],items:['信件和礼物使用对话接口，照片使用生图接口，可能产生费用。双人照要求当前身份与角色均开启锁脸、有不同参考图且接口支持双图。','修复悬浮球回桌面后应用页仍遮挡的问题。']},{v:'1.1.85',d:'2026-12-22',t:'拍照 · 奶油风 PNG 贴纸',k:'换回手绘质感，保留透明白边。',brief:['新增整套 101 款透明 PNG 贴纸，打开贴纸面板时加载。','两顶圣诞帽保留完整帽檐和绒球。'],items:['气泡、爪印、铃铛、冬青、拐杖糖、水晶球、花环等可分别选择。','保留旋转防裁边和保存比例修复，移除圆嘴贴纸。']},{v:'1.1.84',d:'2026-12-22',t:'拍照 · 高清贴纸',k:'重绘两顶圣诞帽，拆开组合贴纸。',brief:['内置贴纸改为矢量绘制，支持独立移动、缩放和旋转。','修复圣诞帽裁边、保存时贴纸被拉伸的问题。'],items:['拆分气泡、爪印、耳朵、尾巴和圣诞装饰，移除圆嘴贴纸。','按相纸范围限制贴纸位置，保留旧照片中的原贴纸。']},{v:'1.1.83',d:'2026-12-22',t:'自制卡片 · 自由尺寸',k:'选择自定义，分别填写列数和行数。',brief:['新增 4×2 横卡和自定义尺寸，支持 1×5、1×6 等组合。','也可用 data-size 标记自动识别。'],items:['普通桌面最多四列，自由布局中的卡片按画布可用空间放置。']},
   {v:'1.1.82',d:'2026-12-22',t:'自制卡片尺寸与排版修复',k:'自制卡片默认自动识别尺寸，也可以手动指定。',brief:['支持 2×2、2×4、4×4，保存后再次添加会沿用模板尺寸。','修复部分卡片指令丢失模板编号和尺寸的问题。','调整保存按钮和提示条的间距。'],items:['根据尺寸标记、设计尺寸或外框比例识别卡片。无法确定时提示手选。','编辑已有模板可同步更新已放置的卡片。']},
   {v:'1.1.81',d:'2026-12-22',t:'壁纸配色对齐修复',k:'调整桌面美化中的图案配色。',brief:['图案色 A、底色 B 和「黑白」按钮等高对齐。'],items:['修复壁纸配色区的按钮偏高问题，保留主屏幕图标原样。']},
   {v:'1.1.80',d:'2026-12-22',t:'桌面美化功能页排版调整',k:'主屏幕和底栏图标恢复至 1.1.78 的显示方式。',brief:['桌面美化页的按钮和选项按列对齐。','保留长按新增卡片和折叠式卡片管理。'],items:['统一壁纸、图标、卡片和代码页的操作按钮高度和间距。','恢复主屏幕和底栏图标的原有尺寸及间距，保留自定义图片和布局。']},
@@ -39481,6 +39621,7 @@ if(CT==='kin'||CT==='shop')card.classList.add(CT+'107');      if(CT==='bili'){
         // 直接进入这个角色的聊天对话窗口（不是消息列表页）
         if(typeof roleSwitch==='function' && String(settings.curRoleId||'')!==String(r.id)) roleSwitch(r);
         Array.prototype.forEach.call(document.querySelectorAll('.app-page.on'), function(p){ p.classList.remove('on'); });
+        document.documentElement.classList.remove('iframe-app');
         var dk=$('desk'); if(dk) dk.classList.remove('on');
         if(typeof deskZqHide==='function') deskZqHide();
         try{ closeSheet(); }catch(e){}
@@ -51474,6 +51615,9 @@ MEM.lastTs=0;MEM.offAfter119=Date.now();
 
       '<div class="grp" id="m_heartgrp" style="display:none"><div class="grp-hd"><span class="cn">心声</span><span class="vdiv"></span><span class="en">Heart</span><span class="r-inline"><button class="jbtn" type="button" id="m_heartopen">打开</button></span></div><div class="grp-hr"></div></div>'+
 
+      '<div class="grp" id="m_skingrp" style="padding:4px 12px 10px">'+
+      '<button class="jbtn" type="button" id="m_theme_pick" style="width:100%;padding:9px 12px;font-size:12.5px">选择主题 · 当前：'+esc(window.TobiChatSkin?window.TobiChatSkin.name():'Tobi 主题')+'</button>'+
+      '</div>'+
       sectionTitle('设置')+
       '<div class="tabs2">'+
         '<button class="tab2 on" data-t="chat" type="button">设置和行为</button>'+
@@ -52058,6 +52202,7 @@ MEM.lastTs=0;MEM.offAfter119=Date.now();
         else _hg.style.display='none';
       }
     }catch(e){}
+    var _mtp=$('m_theme_pick'); if(_mtp) _mtp.onclick=function(){ closeSheet(); try{ window.TobiChatSkin.pick(); }catch(e){} };
     prRender();
     wbRefreshBindingSelect();
     arrangeChatCats();
@@ -68970,13 +69115,20 @@ btn[0].onclick=function(){mask.remove()};btn[1].onclick=function(){ta.focus();ta
 btn[2].onclick=function(){btDownload('Tobi-'+cur().n+'-框架.css',ta.value)};
 mask.onclick=function(e){if(e.target===mask)mask.remove()};document.body.appendChild(mask);fill();
 }
-  function openBeauty(){
+  function openBeauty(forDesk){
     var ctx=btContext(), layer='', k=BEAUTY_CUR==='msg'?BEAUTY_MSG_CUR:BEAUTY_CUR;
+    var onlyDesk=forDesk===true;
+    if(onlyDesk){
+      k=beautyIsZq()?'zq':'desk'; BEAUTY_CUR='desk';
+    }else if(BEAUTY_CUR==='desk'||/^(desk|zq)$/.test(k)){
+      // v1.1.213：聊天里的「美化设置」不再带桌面分区，桌面样式统一在桌面美化里改
+      k='bar'; BEAUTY_CUR='msg'; BEAUTY_MSG_CUR='bar';
+    }
     if(k==='desk'&&beautyIsZq())k='zq';
     var dragMode=false,movePart=null,dragTarget=null;
     var drafts={},history={},initial={},timer,frameKey='',stage='',writing=0;
     if(/^(contacts|moments)$/.test(k))k='bubble';
-    var tabs=BEAUTY_SCOPES.filter(function(sc){return /^(msg|cards|offline|desk)$/.test(sc.k)}).map(function(sc){return '<button class="bty-tab" data-area="'+sc.k+'">'+ (sc.k==='cards'?'消息卡片':sc.label) +'</button>';}).join('');
+    var tabs=BEAUTY_SCOPES.filter(function(sc){return onlyDesk?sc.k==='desk':/^(msg|cards|offline)$/.test(sc.k)}).map(function(sc){return '<button class="bty-tab" data-area="'+sc.k+'">'+ (sc.k==='cards'?'消息卡片':sc.label) +'</button>';}).join('');
     var roles=ROLES.filter(function(r){return r&&roleInCurrentWorld(r);});
     var options='<option value="">全部通用</option><option value="'+esc(ctx[0])+'">当前身份 · '+esc(identityName(settings.curIdentityId)||'我')+'</option>';
     roles.forEach(function(r){var id='r:'+encodeURIComponent(ctx[0].slice(2))+':'+encodeURIComponent(r.id);options+='<option value="'+esc(id)+'">角色 · '+esc(r.name||'未命名')+'</option>';});
@@ -69638,9 +69790,13 @@ else data[pmk[1]]=mergeFrame107(pmk[1],data[pmk[1]],rr.slice(pmk[0].length).trim
         '<div class="wx-me-row" id="setMomCfg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="nm">朋友圈发布设置</span><span class="arr"></span></div>'+
         '<div class="wx-me-row" id="setBeauty"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span class="nm">美化设置</span><span class="arr"></span></div>'+
       '</div>'+
+      '<div class="wx-me-group" style="margin:10px 0 0">'+
+        '<div class="wx-me-row" id="setTheme"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.7 1.8-1.6 0-.9-.5-1.3-.5-2.1 0-.8.7-1.5 1.7-1.5h1.7c1.6 0 2.9-1.2 2.9-3A8.9 8.9 0 0 0 12 3.5z"/><circle cx="8" cy="11.2" r="1" fill="currentColor" stroke="none"/><circle cx="10.2" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg></span><span class="nm">选择主题</span><span class="vdiv"></span><span class="sub">Tobi / 微信 / QQ</span><span class="arr"></span></div>'+
+      '</div>'+
       '<div class="warn">主接口在聊天设置里配置；这里可为朋友圈单独启用副 API。</div>');
     $('setMomCfg').onclick=openMomCfg;
     $('setBeauty').onclick=openBeauty;
+    $('setTheme').onclick=function(){ closeSheet(); try{ window.TobiChatSkin.pick(); }catch(e){ location.href='Tobi-选择主题.html?cur=tobi'; } };
   }
 
   // 消息列表会话长按菜单：置顶 / 取消置顶
@@ -69912,6 +70068,7 @@ else data[pmk[1]]=mergeFrame107(pmk[1],data[pmk[1]],rr.slice(pmk[0].length).trim
           '<div class="wx-notice-card me-card" data-me="wallet"><span class="nm">钱包</span><span class="vdiv"></span><span class="sub">Wallet</span><span class="arr"></span></div>'+
           '<div class="wx-notice-card me-card" data-me="fav"><span class="nm">收藏</span><span class="vdiv"></span><span class="sub">Favorites</span><span class="arr"></span></div>'+
           '<div class="wx-notice-card me-card" data-me="emoji"><span class="nm">表情</span><span class="vdiv"></span><span class="sub">Stickers</span><span class="arr"></span></div>'+
+          '<div class="wx-notice-card me-card" data-me="theme"><span class="nm">选择主题</span><span class="vdiv"></span><span class="sub">Tobi / 微信 / QQ</span><span class="arr"></span></div>'+
           '<div class="wx-notice-card me-card" data-me="settings"><span class="nm">设置</span><span class="vdiv"></span><span class="sub">Settings</span><span class="arr"></span></div>'+
         '</div>';
       // 共用资料卡：封面/头像/名称两处一致，绑定也共用
@@ -69923,6 +70080,7 @@ else data[pmk[1]]=mergeFrame107(pmk[1],data[pmk[1]],rr.slice(pmk[0].length).trim
         r.onclick=function(){
           var g=r.getAttribute('data-me');
           if(g==='settings'){ openMeSettings(); return; }
+          if(g==='theme'){ try{ window.TobiChatSkin.pick(); }catch(e){ location.href='Tobi-选择主题.html?cur=tobi'; } return; }
           if(g==='wallet'){ openWallet(); return; }
           if(g==='fav'){ openFavorites(); return; }
           if(g==='emoji'){ openStickers('manage'); return; }
@@ -72516,7 +72674,7 @@ controls109(body);
      var box=$('dbCode');
       $('btStudioGo').onclick=function(){
         if(box.value!==btRead(beautyLoad(),'',zqCode?'zq':'desk')&&!confirm('桌面还有未保存的草稿，继续进入工作台可能覆盖草稿。继续吗？'))return;
-        openBeauty();
+        openBeauty(true);
       };
       $('btShareDesk').onclick=btShareStyle;
       $('dbDefaultBeauty').onclick=exportDefaultTemplate;
@@ -72807,6 +72965,7 @@ controls109(body);
     // 都会清，唯独「回桌面」这条路径漏了，导致进过 X 深色再回桌面后编辑界面突然变灰。
     try{
       var _rt=document.documentElement;
+      if(_rt.classList.contains('iframe-app')) _rt.classList.remove('iframe-app');
       if(_rt.classList.contains('x-dark')||_rt.classList.contains('x-light')) _rt.classList.remove('x-dark','x-light');
       Array.prototype.forEach.call(document.querySelectorAll('.x-app.on'), function(ap){ ap.classList.remove('on'); });
     }catch(e){}
@@ -74355,7 +74514,8 @@ controls109(body);
   }
   function smsOpen168(){
     var mp=$('pgSms'), f=$('smsFrame');mp.classList.add('on');
-    if(!f.getAttribute('src'))f.src='xjt-sms.html?v=208';
+    document.documentElement.classList.add('iframe-app');
+    if(!f.getAttribute('src'))f.src='xjt-sms.html?v=212';
     else try{if(f.contentWindow.SMS168)f.contentWindow.SMS168.open();}catch(_){}
   }
   function smsBack168(){
@@ -74525,8 +74685,8 @@ controls109(body);
       if(!st?.opts?.photo)return Promise.reject(Error('请先在信息设置开启生图'));
       if(!imgApiCfg().base)return Promise.reject(Error('请先在设置中配置图像生成 API'));
       var scenes={
-        training:'A fictional adult man aged 28, athletic tapered torso, natural defined abs, relaxed asymmetric stance, fitted charcoal performance shirt hem raised just above abs, mid-rise running shorts, matte black phone, understated silver bracelet.',
-        trainingWoman:'A fictional adult woman aged 28, lean trained core with defined abs, clean matching sports crop top and mid-rise athletic leggings, understated jewelry, candid relaxed athletic posture.',
+        training:'Fictional adult man aged 26, handsome fitness creator with a clean Xiaohongshu blogger vibe, lean athletic swimmer build, broad shoulders, narrow waist, low body fat, sharply defined six-pack abs with clear abdominal lines, visible obliques and V-line, sculpted chest and arms, post-workout pump, healthy natural skin with a subtle sheen, sharp jawline and neck.',
+        trainingWoman:'Fictional adult woman aged 26, stylish fitness creator with a clean Xiaohongshu blogger vibe, lean toned athletic figure, shapely shoulders, narrow waist, low body fat, clearly defined six-pack abs with visible obliques and V-line, post-workout glow, healthy natural skin, graceful neck and shoulders.',
         bread:'Casual phone snapshot of two freshly baked sesame buns in a folded brown paper bag beside a bakery refrigerator, natural indoor light, candid and realistic, no people, no readable text.',
         book:'Candid mobile photograph of a worn paperback with a faded old cinema ticket peeking out, on a used bookstore counter, warm window light, no people, no legible text.',
         cat:'Casual candid phone photograph of a house cat beside a TV remote inside an empty ceramic pet bowl, ordinary living room, realistic soft light, no people, no text.',
@@ -74535,14 +74695,34 @@ controls109(body);
       if(kind==='still'&&typeof scene203==='string'&&scene203.trim())scenes.still='Candid handheld smartphone still life or scenery, natural available light, believable details. Subject: '+scene203.slice(0,140)+'. Environment or objects only. No people, no text, no personal information, no logos.';
       if(!Object.prototype.hasOwnProperty.call(scenes,kind))return Promise.reject(Error('这张照片不支持生成'));
       if(kind==='training'||kind==='trainingWoman'){
-        var light199=[
-          'Golden hour loft gym. Warm low-angle sunlight skims the shoulder and core. White-wall bounce, hazy honey highlights and olive grey shadows.',
-          'Blue hour in a high-rise studio. Large soft side key shapes the torso, cool rim light picks out the shoulders against city bokeh.',
-          'Minimal concrete gym at sunrise. Diffused window light, pale stone, muted sage, creamy whites, subtle natural contrast.',
-          'Low-key boutique gym. Soft amber practical far behind, gridded side light defines the core, broad subtle bounce, clean charcoal shadows.'
+        var male199=kind==='training';
+        var poses199=male199?[
+          'Three-quarter mirror selfie in the gym: shirtless with an open lightweight grey track jacket slipping off his shoulders, black phone raised in one hand covering his upper face, sharp jawline, chin and Adam’s apple visible, other hand tucked into the pocket of his mid-rise grey athletic shorts, relaxed confident stance with a slight hip tilt.',
+          'Candid half-body mirror selfie: fitted white ribbed tank top pulled up and bunched at the chest exposing his entire bare midsection, black phone held in front of his face, free hand resting on his hip, torso angled slightly, post-workout breathing, jawline and neck in frame.',
+          'Relaxed mirror selfie from a slight side angle: shirtless, a small white towel draped around his neck, black phone in front of his face, one hand hanging casually at his side, shoulders relaxed, torso turned three-quarter so the six-pack and V-line catch the light.',
+          'Post-workout mirror selfie leaning one shoulder against the wall: white tank top lifted just above the abs, charcoal athletic shorts, phone held up covering his face, other arm relaxed at his side, slight head tilt showing the jawline and Adam’s apple.'
+        ]:[
+          'Three-quarter mirror selfie in the gym: simple matte black sports bra and mid-rise grey athletic shorts sitting below the navel, oversized white zip hoodie slipping off her shoulders, phone raised in one hand covering her upper face, sharp jawline and neck visible, free hand hooked lightly at the waistband, relaxed confident stance with a slight hip shift.',
+          'Candid mirror selfie with a slight side turn: cream ribbed sports bra and dark mid-rise athletic shorts, phone held in front of her face, free hand resting lightly on her collarbone, torso angled three-quarter so the abs and V-line are clearly lit, post-workout glow.',
+          'Relaxed mirror selfie after training: matching sage green sports bra and mid-rise leggings sitting below the navel, a small towel over one shoulder, phone in front of her face, free hand resting on her hip, relaxed shoulders, slight head tilt showing the jawline.',
+          'Post-workout selfie leaning by a gym mirror: black sports top and low-rise light grey joggers, phone raised covering her face, other hand holding a water bottle, hip shifted to one side, abs clearly visible, natural relaxed posture.'
         ];
-        scenes[kind]+=' Editorial fitness creator smartphone photo, single adult, strong deliberate crop from collarbones down to upper thighs. The entire head including chin is above the top edge. No face, head or facial features anywhere, including in mirrors, glass and background reflections. Relaxed three-quarter posture, camera at chest height, clean diagonal lines, natural athletic definition, realistic skin and fabric, subtle post-workout sheen and fine film grain. '+light199[Math.floor(Math.random()*light199.length)]+' No text or watermark.';
-        return aiGenImage(scenes[kind],'1024x1024',{noLock:true,noRef:true,gender:kind==='training'?'male':'female'});
+        var places199=male199?[
+          'Sunlit modern gym beside floor-to-ceiling windows, warm golden-hour side light, cream walls and pale wood, blurred equipment in the background.',
+          'Minimal boutique gym with a large clean mirror, cool soft morning daylight, pale concrete walls and matte black equipment, uncluttered background.',
+          'Bright sunlit apartment by a tall window with sheer white curtains, cozy home-workout corner, soft warm morning light, light wood floor.',
+          'Industrial loft gym with warm amber practical lights, dark moody background, gentle bokeh and sculpted side light.'
+        ]:[
+          'Sunlit bright fitness studio with large windows, soft warm side light, clean cream walls and pale wood, blurred plants and yoga mats in the background.',
+          'Minimal boutique gym with a large clean mirror, cool soft daylight, pale concrete walls and matte black equipment, uncluttered background.',
+          'Cozy sunlit apartment by a tall window with sheer white curtains, home-workout corner, soft morning light, light wood floor.',
+          'Warm evening fitness studio with amber practical lights, dark soft background, gentle bokeh and sculpted side light.'
+        ];
+        var tail199=male199
+          ?'Editorial fitness-creator iPhone photo, framed from the jawline down to the upper thighs, only the jawline, chin, neck and Adam’s apple may appear; eyes, nose, mouth and full face are never visible, including in mirrors and reflections, with the phone covering the upper face. The bare abs are the bright, unobstructed focal point in the centre of the frame. Natural human anatomy, exactly six-pack abs, realistic hands and fingers, crisp focus on the core, subtle film grain, high detail, no text, no watermark, no logos, no extra limbs.'
+          :'Editorial fitness-creator iPhone photo, framed from the jawline down to the upper thighs, only the jawline, chin, neck and collarbone may appear; eyes, nose, mouth and full face are never visible, including in mirrors and reflections, with the phone covering the upper face. The bare abs are the bright, unobstructed focal point in the centre of the frame. Natural human anatomy, exactly six-pack abs, realistic hands and fingers, crisp focus on the core, subtle film grain, high detail, no text, no watermark, no logos, no extra limbs.';
+        var prompt199=scenes[kind]+' '+poses199[Math.floor(Math.random()*poses199.length)]+' '+places199[Math.floor(Math.random()*places199.length)]+' '+tail199;
+        return aiGenImage(prompt199,'1024x1024',{noLock:true,noRef:true,gender:kind==='training'?'male':'female'});
       }
       return aiGenImage(scenes[kind],'1024x1024',{noLock:true,noRef:true});
     }
@@ -74670,7 +74850,6 @@ controls109(body);
     };
   }
 
-
   $('phoneHome').onclick=phoneClose171;
   $('phoneSettings').onclick=phoneSettings172;
   $('smsExit').onclick=smsBack168;
@@ -74697,8 +74876,9 @@ controls109(body);
   }
   function phoneOpen171(){
     $('pgPhone171').classList.add('on');
+    document.documentElement.classList.add('iframe-app');
     var f=$('phoneFrame171');
-    if(!f.getAttribute('src'))f.src='xjt-phone.html?v=208';
+    if(!f.getAttribute('src'))f.src='xjt-phone.html?v=212';
     else try{f.contentWindow.__tobiPhone.refresh();}catch(e){}
   }
   function phoneClose171(){
@@ -74835,6 +75015,7 @@ controls109(body);
   // 统一的功能跳转：桌面图标与底栏图标共用，保证底栏更换后仍能正确打开
   function openDkByKey(k){
     if(!k) return;
+    document.documentElement.classList.remove('iframe-app');
     // 离开陪伴前：如果正在一起听，先把这段收尾成记录卡发到对话框
     try{ if(k!=='companion' && k!=='music' && window.ListenRoom && window.ListenRoom.leave) window.ListenRoom.leave(); }catch(e){}
     // 先收掉上一层的应用页：外卖 z-index 比购物高，不关就会一直压在新打开的页面上
@@ -78002,6 +78183,7 @@ if(window.usage103View)window.usage103View();
     Array.prototype.forEach.call(body.querySelectorAll('[data-setgo]'),function(b){
       b.onclick=function(){ openSetView(b.getAttribute('data-setgo')); };
     });
+    try{ body.scrollTop=0; }catch(e){}
   }
 
   var SET_TITLES={apiPreset:'API 预设',subApi:'副 API',memApi:'记忆整理模型',imgApi:'图像生成 API',albumSet:'相册',visionApi:'识图 API',voiceApi:'语音 API',keepAlive:'后台保活',notifyRemind:'通知与提醒',
@@ -78019,6 +78201,8 @@ if(window.usage103View)window.usage103View();
       keepAlive:setViewKeepAlive,notifyRemind:setViewNotifyRemind,testNotify:setViewTestNotify,floatConsole:setViewFloatConsole,statusBar:setViewStatusBar,
       backup:setViewBackup,apiLog:setViewApiLog,about:setViewAbout,legal:setViewLegal}[k];
     if(fn) fn();
+    // v1.1.211：子视图从顶部开始显示，避免继承设置首页/上一页的滚动位置（如「关于与更新」直接停在历史版本）
+    try{ body.scrollTop=0; }catch(e){}
   }
   /* —— 装配预览 —— */
   function setViewPromptPreview(){
@@ -80708,8 +80892,8 @@ if(window.usage103View)window.usage103View();
       // 只处理内置 srcdoc，与可能跳往外站后的页面隔离。
       var doc=frame.contentDocument;
       if(!doc||!doc.head) return;
-      if(frame.id==='phoneFrame171'){if(doc.URL!==new URL('xjt-phone.html?v=208',location.href).href) return;}
-      else if(frame.id==='smsFrame'){if(doc.URL!==new URL('xjt-sms.html?v=208',location.href).href) return;}
+      if(frame.id==='phoneFrame171'){if(doc.URL!==new URL('xjt-phone.html?v=212',location.href).href) return;}
+      else if(frame.id==='smsFrame'){if(doc.URL!==new URL('xjt-sms.html?v=212',location.href).href) return;}
       else if(!frame.hasAttribute('srcdoc')||doc.URL!=='about:srcdoc')return;
       var link=doc.getElementById('tobiUserFont166');
       if(!fontFrameUrl166){if(link) link.remove();return;}
@@ -115214,5 +115398,171 @@ window.DiySticker={
 
 
 
+<script>
+(function(){
+  var viewMe = /[?&]view=me(&|$)/.test(location.search);
+  if(!/[?&]from=(theme|qq|wechat)(&|$)/.test(location.search)) return;
+  try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  var shown=false;
+  function show(){
+    if(shown) return; shown=true;
+    var el=document.createElement('div'); el.className='xd-toast'; el.textContent='已切换到 Tobi 主题';
+    document.body.appendChild(el);
+    setTimeout(function(){ el.classList.add('on'); },30);
+    setTimeout(function(){ el.classList.remove('on'); setTimeout(function(){ el.remove(); },260); },2100);
+  }
+  function goMe(){
+    if(!viewMe) return;
+    try{
+      var dock=document.querySelector('#deskDock [data-ddk="chat"]');
+      if(dock) dock.click();
+      setTimeout(function(){
+        var tab=document.querySelector('.wxt[data-tab="me"]');
+        if(tab) tab.click();
+      }, 420);
+    }catch(e){}
+  }
+  function ready(){
+    var h=document.documentElement;
+    if(h.classList.contains('desk-ready') && !h.classList.contains('need-login')){
+      setTimeout(show,420); setTimeout(goMe,580); return true;
+    }
+    return false;
+  }
+  if(!ready()){
+    var ob=new MutationObserver(function(){ if(ready()) ob.disconnect(); });
+    ob.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    setTimeout(function(){ try{ob.disconnect();}catch(e){} if(!document.documentElement.classList.contains('need-login')){ show(); goMe(); } }, 4200);
+  }
+})();
+</script>
+<div class="tsk" id="skMask" aria-hidden="true"></div>
+<script id="tobiChatSkinJS">
+(function(){
+  var KEY='tobi.chat.skin.v1';
+  var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.6 4.5L19 7"/></svg>';
+  var DEFS=[
+    {k:'tobi',n:'Tobi 主题',tag:'Tobi 原生',s:'原生白灰',
+     desc:'Tobi 聊天原生界面：纯白留白、浅灰气泡、线性图标；个人页是钱包 / 收藏 / 表情 / 设置，也是部署包里打开 index.html 看到的那一套。',
+     sw:['#ffffff','#f2f3f5','#d9dce1','#1f2228']},
+    {k:'wechat',n:'微信主题',tag:'经典绿白',s:'经典绿白',
+     desc:'经典微信绿白：绿色 95EC69 气泡、灰底消息列表、微信「我」页与设置。',
+     sw:['#ededed','#07c160','#95ec69','#ffffff']},
+    {k:'qq',n:'QQ 主题',tag:'白灰 QQ',s:'白灰 QQ',
+     desc:'QQ 新版白灰界面：消息 / 联系人 / 动态 / 我的四个 tab、在线状态胶囊和整页个人中心。',
+     sw:['#1b1d22','#f6e6ec','#ece8f6','#f7efe3','#e4efe8']}
+  ];
+  function norm(v){ return (v==='wechat'||v==='qq')?v:'tobi'; }
+  function get(){
+    var v=null;
+    try{ v=localStorage.getItem(KEY); }catch(e){}
+    if(!v){ try{ v=sessionStorage.getItem(KEY); }catch(e){} }
+    return norm(v);
+  }
+  function name(){ var v=get(); for(var i=0;i<DEFS.length;i++) if(DEFS[i].k===v) return DEFS[i].n; return 'Tobi 主题'; }
+  function skToast(m){
+    var el=document.querySelector('.sk-toast');
+    if(!el){ el=document.createElement('div'); el.className='sk-toast'; document.body.appendChild(el); }
+    el.textContent=m; el.classList.add('on');
+    clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove('on'); },1600);
+  }
+  function apply(v){ v=norm(v); try{ if(v==='tobi') document.documentElement.removeAttribute('data-chat-skin'); else document.documentElement.setAttribute('data-chat-skin',v); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function previewHTML(mode){
+    var cfg = mode === 'wechat'
+      ? { bg:'#ededed', bg2:'#e8e8e8', bg3:'#e3e3e3', ink:'#111', sub:'#9b9b9b', soft:'#e4e4e4', soft2:'#dcdcdc', soft3:'#d3d3d3', side:'#ffffff', bgc:'#f7f7f7', them:'#ffffff', mebg:'#95ec69', meink:'#111', deep:'#07c160', field:'#ffffff' }
+      : mode === 'qq'
+        ? { bg:'#ffffff', bg2:'#f6f7f9', bg3:'#eef0f3', ink:'#1b1d22', sub:'#9aa0a9', soft:'#f1f2f4', soft2:'#e8eaee', soft3:'#dfe2e7', side:'#ffffff', bgc:'#f7f8fa', them:'#ffffff', mebg:'linear-gradient(160deg,#3a3e46 0%,#1b1d22 100%)', meink:'#ffffff', deep:'#1f2228', field:'#f3f4f6' }
+        : { bg:'#ffffff', bg2:'#f6f7f9', bg3:'#eef0f3', ink:'#1b1d22', sub:'#9aa0a9', soft:'#f1f2f4', soft2:'#e8eaee', soft3:'#dfe2e7', side:'#ffffff', bgc:'#f7f8fa', them:'#f2f3f5', mebg:'#e6e8ec', meink:'#16181d', deep:'#1f2228', field:'#f7f8fa' };
+    var vars = '--p-bg:'+cfg.bg+';--p-bg2:'+cfg.bg2+';--p-bg3:'+cfg.bg3+';--p-ink:'+cfg.ink+';--p-sub:'+cfg.sub+';--p-soft:'+cfg.soft+';--p-soft2:'+cfg.soft2+';--p-soft3:'+cfg.soft3+';--p-side:'+cfg.side+';--p-bgc:'+cfg.bgc+';--p-them:'+cfg.them+';--p-me-bg:'+cfg.mebg+';--p-me-ink:'+cfg.meink+';--p-deep:'+cfg.deep+';--p-field:'+cfg.field;
+    var bb = mode === 'qq'
+      ? ['周六晚上老地方？我订了靠窗那桌','六点半，我准时到','好，给你留锅底～']
+      : ['周六有空吗，想去看那个新展','有啊，几点？','下午两点吧，看完吃个饭'];
+    var mins = mode === 'tobi' ? ['钱包','收藏','表情'] : (mode === 'wechat' ? ['服务','收藏','朋友圈'] : ['个性装扮','选择主题','钱包']);
+    var sub = mode === 'qq' ? '在线 · LV.18' : '微信号：tobi_xxm';
+    var pill = mode === 'tobi' ? 'Tobi · 原生' : (mode === 'wechat' ? '微信 · 绿白' : '已打卡');
+    return '<span class="tsk-pv" style="'+vars+'">'+
+      '<span class="tsk-main">'+
+        '<span class="tsk-ph"><i>‹</i><b>'+(mode==='tobi'?'小焦糖':'林知夏')+'</b><i>···</i></span>'+
+        '<span class="tsk-chat">'+
+          '<span class="tsk-row them"><i class="tsk-av"></i><span class="tsk-bb">'+bb[0]+'</span></span>'+
+          '<span class="tsk-row me"><span class="tsk-bb">'+bb[1]+'</span></span>'+
+          '<span class="tsk-row them"><i class="tsk-av"></i><span class="tsk-bb">'+bb[2]+'</span></span>'+
+        '</span>'+
+        '<span class="tsk-pin"><i></i><span class="tsk-pf"></span><i></i></span>'+
+      '</span>'+
+      '<span class="tsk-side">'+
+        '<span class="tsk-prof"><span class="tsk-prof-av"><i></i></span><span class="tsk-pt"><b>'+(mode==='tobi'?'我':'小满')+'</b><span>'+sub+'</span></span></span>'+
+        mins.map(function(x){ return '<span class="tsk-mini"><i></i><b>'+x+'</b><em></em></span>'; }).join('')+
+        '<span class="tsk-pill"><i></i>'+pill+'</span>'+
+      '</span>'+
+    '</span>';
+  }
+  function renderList(){
+    var box=document.getElementById('skList'); if(!box) return;
+    var cur=get(), c=null;
+    for(var i=0;i<DEFS.length;i++) if(DEFS[i].k===cur) c=DEFS[i];
+    var chip=document.getElementById('tskChip'); if(chip&&c) chip.innerHTML='<i></i>'+esc(c.n);
+    var lead=document.getElementById('tskLead'); if(lead&&c) lead.textContent='当前使用「'+c.n+'（'+c.tag+'）」。三套主题：Tobi 主题（原生白灰）、微信主题（经典绿白）、QQ 主题（新版白灰 QQ）；点哪张就换哪套外观，聊天、联系人、我的内容都不变。';
+    box.innerHTML=DEFS.map(function(d){
+      var on=d.k===cur;
+      return '<button class="tsk-card'+(on?' on':'')+'" type="button" data-skin="'+d.k+'" aria-pressed="'+(on?'true':'false')+'">'+
+        '<span class="tsk-head"><span class="tsk-txt">'+
+          '<span class="tsk-name-row"><span class="tsk-name">'+esc(d.n)+'</span><em class="tsk-tag">'+(on?'当前':esc(d.tag))+'</em></span>'+
+          '<span class="tsk-desc">'+esc(d.desc)+'</span>'+
+          '<span class="tsk-meta"><span class="tsk-sws">'+d.sw.map(function(x){ return '<i style="background:'+x+'"></i>'; }).join('')+'</span>'+(on?'<span class="tsk-cur">使用中</span>':'')+'</span>'+
+        '</span><span class="tsk-check">'+CHECK_SVG+'</span></span>'+
+        previewHTML(d.k)+
+      '</button>';
+    }).join('');
+  }
+  function build(){
+    var d=document.getElementById('skMask'); if(!d) return;
+    if(!d.getAttribute('data-built')){
+      d.setAttribute('data-built','1');
+      d.innerHTML='<div class="tsk-page">'+
+        '<div class="tsk-top">'+
+          '<button class="tsk-back" id="skCancel" type="button" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>'+
+          '<h1>选择主题</h1>'+
+          '<span class="tsk-chip" id="tskChip"><i></i>Tobi 主题</span>'+
+        '</div>'+
+        '<div class="tsk-scroll" id="tskScroll">'+
+          '<div class="tsk-lead"><i></i><span id="tskLead"></span></div>'+
+          '<div class="tsk-sec"><b>主题风格</b><span>Tobi ↔ 微信 ↔ QQ</span></div>'+
+          '<div id="skList"></div>'+
+          '<p class="tsk-foot">三套主题只换 Tobi 聊天 / 联系人 / 我的外观，功能与聊天记录不变；点哪张即时生效并停留当前页面。</p>'+
+        '</div>'+
+      '</div>';
+      d.addEventListener('click', function(ev){
+        var t=ev.target;
+        if(t===d || (t&&t.closest&&t.closest('#skCancel'))){ close(); return; }
+        var it=t&&t.closest?t.closest('[data-skin]'):null;
+        if(it){
+          var k=it.getAttribute('data-skin');
+          if(k===get()){ skToast('当前已是「'+name()+'」'); return; }
+          set(k); close();
+        }
+      });
+    }
+  }
+  function set(v, silent){
+    v=norm(v); apply(v);
+    try{ localStorage.setItem(KEY,v); }catch(e){}
+    try{ sessionStorage.setItem(KEY,v); }catch(e){}
+    if(!silent){ try{ skToast('已切换到「'+name()+'」'); }catch(e){} }
+    renderList();
+  }
+  function pick(){
+    build(); renderList();
+    var m=document.getElementById('skMask'); if(m){ m.classList.add('on'); m.setAttribute('aria-hidden','false'); }
+    var sc=document.getElementById('tskScroll'); if(sc){ try{ sc.scrollTop=0; }catch(e){} }
+  }
+  function close(){ var m=document.getElementById('skMask'); if(m){ m.classList.remove('on'); m.setAttribute('aria-hidden','true'); } }
+  window.TobiChatSkin={get:get,set:set,apply:apply,pick:pick,close:close,name:name};
+  apply(get());
+  try{ document.addEventListener('DOMContentLoaded', function(){ apply(get()); }); }catch(e){}
+  try{ setTimeout(function(){ apply(get()); }, 150); setTimeout(function(){ apply(get()); }, 500); }catch(e){}
+})();
+</script>
 </body>
 </html>
