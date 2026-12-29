@@ -6711,6 +6711,7 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .ucard-hd{display:flex;align-items:center;gap:10px;cursor:pointer}
   .ucard-hd .t{flex:1 1 auto;min-width:0;font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
   .ucard-hd .sw{flex:0 0 auto}
+  .ucard-hd button.sw{padding:0;appearance:none;-webkit-appearance:none;font:inherit}
   .ucard-sub{font-size:11.5px;color:var(--ink-soft);margin-top:6px;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ucard-ft{display:flex;align-items:center;gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
   .ucard-note{flex:0 1 auto;min-width:0;font-size:11px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:2px}
@@ -6828,9 +6829,12 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .wb-bk-bar{position:relative;z-index:3;flex:0 0 29px;height:29px;display:flex;align-items:center;gap:4px;
     padding:0 5px 0 9px;background:var(--bk-bar,rgba(0,0,0,.18));
     border-top:1px solid var(--bk-line,rgba(255,255,255,.16))}
-  .wb-bk-sw{position:relative;width:22px;height:12px;border-radius:999px;flex:0 0 auto;cursor:pointer;
+  .wb-bk-sw{position:relative;width:22px;height:12px;min-width:22px;min-height:12px;padding:0;border:0;flex:0 0 auto;cursor:pointer;
+    appearance:none;-webkit-appearance:none;font:inherit;line-height:0;
     background:rgba(0,0,0,.26);box-shadow:inset 0 0 0 1px var(--bk-line,rgba(255,255,255,.16));
     transition:background .16s ease}
+  .wb-bk-sw::before{content:'';position:absolute;inset:-8px -6px;border-radius:999px}
+  .wb-bk-sw:focus-visible{outline:2px solid var(--bk-fg,#f4f4f4);outline-offset:2px}
   .wb-bk-sw i{position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:50%;
     background:var(--bk-fg,#f4f4f4);opacity:.75;transition:transform .16s ease,opacity .16s ease,background .16s ease}
   .wb-bk-sw.on{background:var(--bk-fg,#f4f4f4)}
@@ -6843,6 +6847,13 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .wb-bk-act:active{opacity:1;background:rgba(255,255,255,.14)}
   .wb-bk-act svg{width:11px;height:11px}
   .wb-book.off .wb-bk-cover{opacity:.4;filter:saturate(.4)}
+  .wb-offnote{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;
+    border:1px solid rgba(180,72,90,.22);border-radius:12px;background:rgba(180,72,90,.07);
+    color:#96505d;font-size:11.5px;line-height:1.6}
+  .wb-offnote span{flex:1 1 auto;min-width:0}
+  .wb-offnote button{flex:0 0 auto;border:1px solid rgba(180,72,90,.28);background:transparent;color:#96505d;
+    border-radius:999px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+  .wb-offnote button:active{background:rgba(180,72,90,.1)}
   .wb-bk-slot{flex:1 1 0;min-height:180px}
   @media (max-width:345px){
     .wb-rack-body{box-shadow:inset 7px 0 0 #fbfbf9,inset -7px 0 0 #fbfbf9,0 14px 22px -12px rgba(20,20,20,.22)}
@@ -7218,6 +7229,11 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .off-footer textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);border-radius:18px;padding:8px 12px;
     font:inherit;font-size:13px;line-height:1.5;color:var(--ink);background:var(--bg);outline:none;max-height:120px}
   .off-footer textarea:focus{border-color:var(--ink-soft)}
+  /* 立即见面：生图键挂在输入框右侧，生成 / 发送仍留在最右 */
+  .off-input-wrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:flex-end}
+  .off-input-wrap textarea{width:100%;padding-right:48px}
+  .off-input-wrap .off-photo{position:absolute;right:4px;bottom:2px;flex:none;border:0;border-radius:9px;background:transparent}
+  .off-input-wrap .off-photo:active{background:rgba(128,128,128,.14)}
   .off-gen,.off-send{flex:0 0 34px;width:34px;height:38px;border:0;border-radius:0;background:transparent;
     cursor:pointer;display:grid;place-items:center;padding:0}
   .off-photo{flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink-soft);font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer}
@@ -10819,6 +10835,19 @@ button svg.ui-ic, .jbtn svg.ui-ic, .btn svg.ui-ic{vertical-align:-0.16em}
 .sc-pick.on .sc-pick-ck{background:#1c1c1f;border-color:#1c1c1f;color:#fff}
 .sc-pick-ck svg{width:11px;height:11px}
 .sc-pick-empty{padding:18px 4px 8px;text-align:center;font-size:12px;color:var(--ink-soft)}
+/* 世界书：多文件导入的勾选面板 */
+.wb-imp-list{max-height:48vh}
+.wb-imp-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wb-imp-name{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-imp-meta{font-size:10.5px;line-height:1.45;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-imp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px}
+.wb-imp-bar>span{font-size:11.5px;color:var(--ink-soft)}
+.wb-imp-acts{display:flex;gap:6px}
+.wb-imp-acts button{border:1px solid var(--line);background:transparent;color:var(--ink-soft);border-radius:999px;
+  padding:4px 10px;font:inherit;font-size:11px;line-height:1.3;cursor:pointer}
+.wb-imp-acts button:active{background:var(--them)}
+.wb-imp-warn{margin:0 0 8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(160,90,50,.2);
+  background:rgba(160,90,50,.07);color:#965c3c;font-size:11px;line-height:1.65;word-break:break-word}
 /* 日程：内容左右边距与其它应用统一为 20px */
 #pgSchedule .sc-roles{padding-left:20px;padding-right:20px}
 #pgSchedule .sc-map{width:calc(100% - 40px)}
@@ -19889,6 +19918,176 @@ html[data-chat-skin="qq"] .lookPanel button[data-look=use]{background:#0b7cff}
 <div class="splash-app" id="pgSplash">
   <iframe id="splashFrame" title="开屏"></iframe>
 </div>
+<style>
+/* ===== Tobi 全局锁屏：iOS 风格时钟 / 通知横幅 / 可选数字密码 ===== */
+#tobiLock{position:fixed;inset:0;z-index:10030;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;
+  background:linear-gradient(155deg,#111a35 0%,#2c2548 35%,#6c3e61 68%,#bd7865 100%);color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-user-select:none;user-select:none;isolation:isolate;outline:none}
+#tobiLock.on{visibility:visible;opacity:1;pointer-events:auto}
+#tobiLock *,#tobiLock *::before,#tobiLock *::after{box-sizing:border-box}
+#tobiLock button{font-family:inherit;outline:none}
+#tobiLock button:focus-visible{outline:2px solid rgba(255,255,255,.88);outline-offset:3px}
+#tobiLock .lk-bg{position:absolute;inset:-4%;z-index:0;background:linear-gradient(155deg,#111a35 0%,#2c2548 35%,#6c3e61 68%,#bd7865 100%);background-position:center;background-size:cover;background-repeat:no-repeat;transform:scale(1.03);transition:filter .5s ease,transform .5s ease}
+#tobiLock .lk-tint{display:none}
+#tobiLock .lk-base{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 14px);touch-action:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s ease,opacity .4s ease}
+#tobiLock.lk-pass-open .lk-bg{filter:blur(28px) saturate(1.12);transform:scale(1.14)}
+#tobiLock.lk-pass-open .lk-tint{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,8,16,.10) 0%,rgba(6,8,16,.16) 42%,rgba(6,8,16,.38) 100%)}
+#tobiLock.lk-pass-open .lk-base{filter:none;transform:none;opacity:1}
+#tobiLock.lk-pass-open .lk-banner-host,#tobiLock.lk-pass-open .lk-foot{display:none}
+#tobiLock .lk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:26px;padding:0 4px;font-size:12.5px;letter-spacing:.02em;color:rgba(255,255,255,.92);text-shadow:0 1px 7px rgba(0,0,0,.58)}
+#tobiLock .lk-brand{display:inline-flex;align-items:center;gap:5px;font-weight:650;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+#tobiLock .lk-brand svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tobiLock .lk-top-time{display:none;font-size:16px;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.95);text-shadow:0 1px 7px rgba(0,0,0,.5)}
+#tobiLock .lk-sys{display:inline-flex;align-items:center;gap:6px;opacity:.95;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+#tobiLock .lk-sys svg{display:block}
+#tobiLock.lk-pass-open .lk-brand{display:none}
+#tobiLock.lk-pass-open .lk-top-time{display:inline-flex;align-items:center}
+#tobiLock.lk-pass-open .lk-main{display:none}
+#tobiLock .lk-main{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(32px,8.2vh,78px) 0 18px;min-height:0}
+#tobiLock .lk-date{font-size:clamp(14px,4vw,17px);font-weight:600;letter-spacing:.03em;color:rgba(255,255,255,.95);text-shadow:0 1px 8px rgba(0,0,0,.28),0 0 1px rgba(0,0,0,.16)}
+#tobiLock .lk-clock{margin-top:2px;font-family:"SF Pro Display","SF Pro Rounded","Segoe UI Variable Display","Segoe UI","Roboto",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:clamp(80px,23vw,128px);font-weight:600;line-height:.96;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.14);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+#tobiLock .lk-banner-host{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(22px,5vh,42px);padding:0 2px}
+#tobiLock .lk-banner{width:min(430px,100%);display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1px solid rgba(255,255,255,.48);border-radius:22px;background:rgba(250,250,252,.80);color:#17171a;text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.05);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);-webkit-tap-highlight-color:transparent;animation:lkBannerIn .45s cubic-bezier(.18,.9,.24,1) both}
+#tobiLock .lk-banner:active{transform:scale(.985)}
+#tobiLock .lk-banner-ic{width:40px;height:40px;flex:0 0 40px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(145deg,#3c3e51,#13141f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 4px 12px rgba(0,0,0,.18)}
+#tobiLock .lk-banner-body{flex:1 1 auto;min-width:0;display:block}
+#tobiLock .lk-banner-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#tobiLock .lk-banner-hd b{font-size:13px;line-height:1.35;font-weight:680;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tobiLock .lk-banner-hd time{flex:0 0 auto;font-size:10.5px;color:#85858d}
+#tobiLock .lk-banner-msg{display:-webkit-box;margin-top:2px;font-size:12.5px;line-height:1.5;color:#35353a;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#tobiLock .lk-banner-chev{align-self:center;flex:0 0 auto;color:#a3a3ab}
+#tobiLock .lk-banner-chev svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tobiLock .lk-banner.flash{animation:lkBannerFlash .6s cubic-bezier(.18,.9,.24,1) both}
+#tobiLock .lk-foot{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:20px;padding-bottom:2px}
+#tobiLock .lk-hint{display:inline-flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;color:rgba(255,255,255,.92);padding:8px 16px 4px;font-size:12.5px;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;text-shadow:0 1px 10px rgba(0,0,0,.58)}
+#tobiLock .lk-hint:active{opacity:.7}
+#tobiLock .lk-hint-chev{display:block;width:18px;height:18px;color:rgba(255,255,255,.8);animation:lkSwipeUp 2.2s ease-in-out infinite}
+#tobiLock .lk-hint-chev svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tobiLock .lk-homebar{width:clamp(102px,34vw,136px);height:5px;border-radius:99px;background:rgba(255,255,255,.92);box-shadow:0 1px 5px rgba(0,0,0,.25)}
+#tobiLock.lk-nosb .lk-top{display:none}
+#tobiLock .lk-pass{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px calc(env(safe-area-inset-bottom,0px) + 8px);background:transparent;border:0;border-radius:0;box-shadow:none;transform:translateY(100%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.82,.22,1),visibility .42s ease;overflow-y:auto;overscroll-behavior:contain;outline:none;-webkit-overflow-scrolling:touch}
+#tobiLock .lk-pass.on{transform:translateY(0);visibility:visible}
+#tobiLock .lk-pass-inner{width:100%;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:11px;padding:clamp(58px,12vh,120px) 0 4px}
+#tobiLock .lk-pass-title{font-size:clamp(17px,4.7vw,19px);font-weight:500;letter-spacing:.01em;color:rgba(255,255,255,.94);text-shadow:0 1px 10px rgba(0,0,0,.42);margin-top:2px;margin-bottom:7px}
+#tobiLock .lk-dots{display:flex;align-items:center;justify-content:center;gap:18px;min-height:16px;margin-top:0}
+#tobiLock .lk-dots i{display:block;width:16px;height:16px;border-radius:50%;border:1.8px solid rgba(255,255,255,.86);background:transparent;transition:background .15s ease,transform .15s ease,border-color .15s ease}
+#tobiLock .lk-dots i.on{background:#fff;border-color:#fff;transform:scale(1.06)}
+#tobiLock .lk-dots.shake{animation:lkShake .42s cubic-bezier(.36,.07,.19,.97) both}
+#tobiLock .lk-pass-err{min-height:16px;font-size:12px;color:#ffd5d5;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+#tobiLock .lk-forgot-note{display:none;width:min(340px,100%);margin:0;padding:11px 13px;border-radius:16px;background:rgba(20,22,30,.55);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.92);text-align:left}
+#tobiLock .lk-forgot-note.on{display:block}
+#tobiLock .lk-keys{--lk-key:clamp(60px,18.5vw,78px);display:grid;grid-template-columns:repeat(3,var(--lk-key));gap:clamp(16px,2.4vh,22px) calc(var(--lk-key)*.42);justify-content:center;align-items:center;padding-bottom:0;margin-top:clamp(30px,6vh,64px)}
+#tobiLock .lk-key{position:relative;width:var(--lk-key);height:var(--lk-key);border-radius:50%;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.16);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s ease,transform .1s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 8px 22px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);padding:0}
+#tobiLock .lk-key:active{background:rgba(255,255,255,.42);transform:scale(.94)}
+#tobiLock .lk-key b{font-size:clamp(27px,7.2vw,34px);line-height:1;font-weight:400;letter-spacing:-.01em}
+#tobiLock .lk-key small{font-size:9px;line-height:1;letter-spacing:.14em;color:rgba(255,255,255,.68);margin-top:2px}
+#tobiLock .lk-pass:not(.has-digit) .lk-key-del{visibility:hidden;pointer-events:none}
+#tobiLock .lk-key-del svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tobiLock .lk-key-spacer{display:block}
+#tobiLock .lk-pass-foot{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:auto;padding:0 clamp(26px,11vw,60px) 2px}
+#tobiLock .lk-pass-foot>button{border:0;background:transparent;color:rgba(255,255,255,.94);font:inherit;font-size:15px;font-weight:500;padding:10px 6px;cursor:pointer;letter-spacing:.01em;-webkit-tap-highlight-color:transparent;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+#tobiLock .lk-pass-foot>button:active{opacity:.65}
+#tobiLock .lk-pass-foot .lk-pass-forgot{font-size:12.5px;font-weight:400;color:rgba(255,255,255,.7)}
+#tobiLock .lk-pass-homebar{margin-top:8px;margin-bottom:0;flex:0 0 auto;opacity:.92;pointer-events:none}
+@keyframes lkBannerIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes lkBannerFlash{0%{opacity:.35;transform:translateY(-12px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes lkSwipeUp{0%,100%{transform:translateY(0);opacity:.58}50%{transform:translateY(-5px);opacity:.95}}
+@keyframes lkShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+html.tobi-lock-on,html.tobi-lock-on body{overflow:hidden!important}
+/* 锁屏期间把主程序所有顶层层隐藏，避免高 z-index 的应用弹层（信件、来电、相册等）越过锁屏；
+   年龄确认 / 使用时长 / 登录 / 开屏属于系统闸门，仍按原层级优先显示。 */
+html.tobi-lock-on body>:not(#tobiLock):not(#ageGate):not(#usageGate):not(#pgLogin):not(#pgSplash){visibility:hidden!important;pointer-events:none!important}
+#tobiLock .lk-pass::-webkit-scrollbar{width:0;height:0}
+@media (max-height:620px){
+  #tobiLock .lk-main{padding-top:18px}
+  #tobiLock .lk-clock{font-size:clamp(64px,18vw,96px)}
+  #tobiLock .lk-banner-host{margin-top:14px}
+  #tobiLock .lk-foot{gap:12px}
+  #tobiLock .lk-pass-inner{padding-top:clamp(32px,7vh,60px);gap:8px}
+  #tobiLock .lk-keys{--lk-key:clamp(50px,18vw,60px);gap:clamp(12px,2vh,18px) calc(var(--lk-key)*.40);margin-top:clamp(14px,4vh,32px)}
+  #tobiLock .lk-dots{gap:13px}
+  #tobiLock .lk-dots i{width:13px;height:13px}
+  #tobiLock .lk-pass-foot>button{padding:7px 6px}
+  #tobiLock .lk-hint{padding-top:4px;padding-bottom:2px}
+}
+@media (max-width:360px){
+  #tobiLock .lk-banner{padding:11px;border-radius:20px}
+  #tobiLock .lk-banner-ic{width:36px;height:36px;flex-basis:36px}
+  #tobiLock .lk-pass{padding-left:12px;padding-right:12px}
+  #tobiLock .lk-keys{--lk-key:clamp(52px,18.5vw,64px);gap:clamp(14px,2.4vh,20px) calc(var(--lk-key)*.40)}
+}
+@media (prefers-reduced-motion:reduce){
+  #tobiLock,#tobiLock .lk-base,#tobiLock .lk-pass,#tobiLock .lk-banner,#tobiLock .lk-hint-chev{transition:none!important;animation:none!important}
+}
+/* 锁屏设置页补充 */
+.lk-set .set-togrow .l{flex:1;line-height:1.35}
+.lk-set .lk-pwstate{font-size:13px;color:var(--ink);line-height:1.65;overflow-wrap:anywhere}
+.lk-set .lk-mini{margin-top:8px;padding:8px 13px;font-size:12px}
+.lk-set .set-fld .si + .si{margin-top:8px}
+.lk-set .sw{padding:0}
+.lk-set .lk-wallprev{position:relative;overflow:hidden;width:100%;height:154px;margin-top:3px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(155deg,#111a35,#2c2548 36%,#6c3e61 68%,#bd7865);background-position:center!important;background-size:cover!important;
+  background-repeat:no-repeat!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 8px 22px rgba(0,0,0,.08)}
+.lk-set .lk-wallstate{font-size:12px;color:var(--ink-soft);margin-top:8px;line-height:1.6}
+</style>
+<div id="tobiLock" role="dialog" aria-modal="true" aria-label="Tobi 锁屏" aria-hidden="true" tabindex="-1">
+  <div class="lk-bg" id="lkBg" aria-hidden="true"></div>
+  <div class="lk-tint" aria-hidden="true"></div>
+  <div class="lk-base" id="lkBase">
+    <div class="lk-top" aria-hidden="true">
+      <span class="lk-brand">
+        <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/></svg>
+        Tobi
+      </span>
+      <span class="lk-top-time" id="lkTopTime" aria-hidden="true"></span>
+      <span class="lk-sys">
+        <svg viewBox="0 0 24 24" width="16" height="13" fill="currentColor"><rect x="1" y="14" width="3" height="6" rx="1"/><rect x="6" y="10" width="3" height="10" rx="1"/><rect x="11" y="6" width="3" height="14" rx="1"/><rect x="16" y="3" width="3" height="17" rx="1"/></svg>
+        <svg viewBox="0 0 24 24" width="16" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>
+        <svg viewBox="0 0 26 14" width="23" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="20" height="12" rx="3"/><rect x="3" y="3" width="14" height="8" rx="1.5" fill="currentColor" stroke="none"/><path d="M23 5v4" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <div class="lk-main">
+      <div class="lk-date" id="lkDate"></div>
+      <div class="lk-clock" id="lkClock">9:41</div>
+      <div class="lk-banner-host" id="lkBannerHost"></div>
+    </div>
+    <div class="lk-foot">
+      <button class="lk-hint" id="lkUnlockHint" type="button">
+        <span class="lk-hint-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></span>
+        <span id="lkHintTxt">向上轻扫解锁</span>
+      </button>
+      <span class="lk-homebar" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="lk-pass" id="lkPass" tabindex="-1" aria-hidden="true">
+    <div class="lk-pass-inner">
+      <div class="lk-pass-title">输入密码</div>
+      <div class="lk-dots" id="lkDots" role="status" aria-live="polite"></div>
+      <div class="lk-pass-err" id="lkPassErr" role="alert"></div>
+      <div class="lk-forgot-note" id="lkForgotNote">这是只保存在本机的隐私锁，没有云端找回。忘记密码时只能清除本机站点数据，这会同时删除聊天、角色和设置；如果还要保留数据，请先确认已有备份。</div>
+      <div class="lk-keys" id="lkKeys">
+        <button class="lk-key" type="button" data-lk-digit="1" aria-label="1"><b>1</b><small></small></button>
+        <button class="lk-key" type="button" data-lk-digit="2" aria-label="2"><b>2</b><small>ABC</small></button>
+        <button class="lk-key" type="button" data-lk-digit="3" aria-label="3"><b>3</b><small>DEF</small></button>
+        <button class="lk-key" type="button" data-lk-digit="4" aria-label="4"><b>4</b><small>GHI</small></button>
+        <button class="lk-key" type="button" data-lk-digit="5" aria-label="5"><b>5</b><small>JKL</small></button>
+        <button class="lk-key" type="button" data-lk-digit="6" aria-label="6"><b>6</b><small>MNO</small></button>
+        <button class="lk-key" type="button" data-lk-digit="7" aria-label="7"><b>7</b><small>PQRS</small></button>
+        <button class="lk-key" type="button" data-lk-digit="8" aria-label="8"><b>8</b><small>TUV</small></button>
+        <button class="lk-key" type="button" data-lk-digit="9" aria-label="9"><b>9</b><small>WXYZ</small></button>
+        <span class="lk-key-spacer" aria-hidden="true"></span>
+        <button class="lk-key" type="button" data-lk-digit="0" aria-label="0"><b>0</b><small></small></button>
+        <button class="lk-key lk-key-del" type="button" data-lk-del="1" aria-label="删除一位"><svg viewBox="0 0 24 24"><path d="M21 5H9L3 12l6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"/><path d="m12 9 6 6m0-6-6 6"/></svg></button>
+      </div>
+      <div class="lk-pass-foot">
+        <button class="lk-pass-forgot" id="lkForgot" type="button">忘记密码？</button>
+        <button class="lk-pass-cancel" id="lkPassCancel" type="button">取消</button>
+      </div>
+      <span class="lk-homebar lk-pass-homebar" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
 <!-- 首次进入年龄确认（独立于应用样式，盖在开屏/登录/桌面之上） -->
 <div id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle">
   <div class="ag-card" id="agCard">
@@ -20939,11 +21138,29 @@ window.AppAssetProgress=function(key, p){
   // 开屏播完后由用户点击进入；这里只留 15 秒兜底，避免无人操作一直停在开屏
   function splashEnterNow(){
     var s=document.getElementById('pgSplash');
-    if(!s||s.classList.contains('fadeout')) return;
-    s.classList.add('fadeout');
-    setTimeout(function(){s.classList.add('gone');var f=document.getElementById('splashFrame');if(f){f.removeAttribute('srcdoc');f.src='about:blank';}SPLASH_HTML_B64='';},480);
-    setTimeout(function(){ try{ window.__deskRepaint&&window.__deskRepaint(); }catch(e){} }, 300);
-    setTimeout(function(){ try{ window.__xjtUpdateNotice&&window.__xjtUpdateNotice(); }catch(e){} }, 820);
+    if(!s||s.classList.contains('fadeout')||s.__enterBusy) return;
+    s.__enterBusy=true;
+    function beginFade(){
+      s.classList.add('fadeout');
+      // 锁屏模块在文末；等它可用后再退场并立刻询问锁屏，避免先露出桌面。
+      // 锁屏层在开屏之上，所以即使开屏还在淡出，也会被锁屏完整盖住。
+      try{ if(typeof window.__tobiLockStartup==='function') window.__tobiLockStartup(); }catch(e){}
+      setTimeout(function(){
+        s.classList.add('gone');
+        var f=document.getElementById('splashFrame');if(f){f.removeAttribute('srcdoc');f.src='about:blank';}
+        SPLASH_HTML_B64='';
+      },480);
+      setTimeout(function(){ try{ window.__deskRepaint&&window.__deskRepaint(); }catch(e){} }, 300);
+      setTimeout(function(){ try{ window.__xjtUpdateNotice&&window.__xjtUpdateNotice(); }catch(e){} }, 820);
+    }
+    // 正常情况下锁屏模块早已加载完；若用户点得极快，则先停在开屏，
+    // 不先做淡出，等模块可用（最多约 2 秒）后再一起进入锁屏或桌面。
+    var tries=0;
+    (function waitLock(){
+      if(typeof window.__tobiLockStartup==='function'){ beginFade(); return; }
+      if(tries++<80) setTimeout(waitLock,25);
+      else beginFade();
+    })();
   }
   window.TobiSplashEnter=function(){
     if(!SP.done) return;   // 进度条没到 100% / 桌面没加载好，禁止进入桌面
@@ -22901,11 +23118,13 @@ window.AppAssetProgress=function(key, p){
   </div>
   <div class="pg-body off-body" id="offBody"></div>
   <div class="off-footer">
-    <textarea id="offInput" rows="1" placeholder="打完字点发送，再点「生成」…"></textarea>
+    <div class="off-input-wrap">
+      <textarea id="offInput" rows="1" placeholder="打完字点发送，再点「生成」…"></textarea>
+      <button class="off-photo" id="offPhoto" type="button" aria-label="生成见面插图" title="根据当前见面生成插图">图</button>
+    </div>
     <button class="off-gen" id="offAi" type="button" aria-label="生成" title="点此让 AI 生成剧情">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
     </button>
-    <button class="off-photo" id="offPhoto" type="button" aria-label="生成见面插图" title="根据当前见面生成插图">图</button>
     <button class="off-send" id="offSend" type="button" aria-label="发送">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13L21 3"/></svg>
     </button>
@@ -24207,6 +24426,7 @@ var HEART_RULES_V5=[
     showCot:false,       // 显示思维链：API 推理 / <think> / <cot> / [思维链] 收进气泡上方的折叠卡片（默认关）
     cotDeepCtx:false,    // 深度推理上下文：默认不回传历史思维链；打开只回传最近 1 条的摘要
     allowSticker:true,   // 允许 AI 使用表情包：默认开启，AI 可按名称从表情库（含内置小焦糖表情）调用
+    allowVoice:true,     // 允许角色主动发语音条：默认开启；关闭后 AI 的新回复与主动消息不再生成语音条
     pinned:[],           // 置顶的会话（角色 id）
     walletBalance:0,     // 我的 · 钱包余额
     walletBills:[],      // 我的 · 钱包账单
@@ -25400,11 +25620,27 @@ if(String(_it.id)===String(settings.curIdentityId||'')&&!_it.avatar&&_fbAv){_it.
   // ---- 世界书（分组 → 世界书 → 条目）----
   var WORLDGROUPS = load(K_WB, []);
   if(!Array.isArray(WORLDGROUPS)) WORLDGROUPS = [];
+  // 旧数据可能没有显式 on 字段：统一补成 true，避免第一次点封面开关时看起来没反应。
+  WORLDGROUPS.forEach(function(g){
+    if(!g || typeof g!=='object') return;
+    if(g.on===undefined) g.on=true;
+    if(!Array.isArray(g.books)) g.books=[];
+    g.books.forEach(function(b){
+      if(!b || typeof b!=='object') return;
+      if(b.on===undefined) b.on=true;
+      if(!Array.isArray(b.entries)) b.entries=[];
+    });
+  });
   // 视图状态：view = 'groups' | 'books' | 'entries'
   var WB = { view:'groups', groupId:null, bookId:null, bookQ:'', entryQ:'' };
   function wbSave(){ _wbRev=(_wbRev||0)+1; save(K_WB, WORLDGROUPS); }
   function wbGroup(){ for(var i=0;i<WORLDGROUPS.length;i++) if(WORLDGROUPS[i].id===WB.groupId) return WORLDGROUPS[i]; return null; }
   function wbGroupById(id){ for(var i=0;i<WORLDGROUPS.length;i++) if(WORLDGROUPS[i].id===id) return WORLDGROUPS[i]; return null; }
+  function wbDisabledTag(g,b){
+    if(g && g.on===false) return '（分组已停用）';
+    if(b && b.on===false) return '（单本已停用）';
+    return '';
+  }
   function wbBook(){ var g=wbGroup(); if(!g) return null; var books=g.books||[]; for(var i=0;i<books.length;i++) if(books[i].id===WB.bookId) return books[i]; return null; }
   function $(id){ return document.getElementById(id); }
   function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
@@ -25414,6 +25650,46 @@ if(String(_it.id)===String(settings.curIdentityId||'')&&!_it.avatar&&_fbAv){_it.
     return '<div class="pgh"><span class="pgh-cn">'+esc(cn)+'</span><i class="pgh-div"></i>'+
       '<span class="pgh-en">'+esc(en)+'</span></div><div class="pgh-rule"></div>';
   }
+  function readImportFileData(file, done, fail){
+    fail = fail || function(msg){ toast(msg); };
+    if(!file){ fail('文件读不出来'); return; }
+    var name = file.name || '';
+    var low = name.toLowerCase();
+    var isJson = /\.json$/.test(low);
+    var claimsDocx = /\.docx$/.test(low);
+    var claimsDoc = /\.doc$/.test(low);
+    var fr = new FileReader();
+    fr.onload = function(){
+      var buf = fr.result;
+      var bytes = new Uint8Array(buf);
+      // 以文件头判断，不只认扩展名：手机里传过来的文件经常丢后缀或被改名
+      var isZip = bytes.length > 3 && bytes[0] === 0x50 && bytes[1] === 0x4b &&
+                  (bytes[2] === 0x03 || bytes[2] === 0x05 || bytes[2] === 0x07);
+      if(claimsDoc && !isZip){ fail('这是旧版 .doc，请在 Word 里「另存为 .docx」再导入'); return; }
+      if(isZip || claimsDocx){
+        extractDocxTextAsync(buf).then(function(txt){
+          if(!txt || !txt.trim()){ fail('docx 里没读到文字'); return; }
+          done(txt, name);
+        }).catch(function(e){
+          if(!isZip) fail('这个文件不是标准 docx，可能改过扩展名');
+          else fail('docx 读取失败：' + ((e && e.message) || '格式不支持'));
+        });
+        return;
+      }
+      var txt = decodeTextBytes(bytes);
+      if(isJson){
+        try{
+          var j = JSON.parse(txt);
+          done(JSON.stringify(j, null, 2), name, j);
+        }catch(e){ fail('JSON 格式不对'); }
+        return;
+      }
+      done(txt, name);
+    };
+    fr.onerror = function(){ fail('文件读不出来'); };
+    fr.readAsArrayBuffer(file);
+  }
+
   function readImportFile(done){
     var f = document.createElement('input');
     f.type = 'file';
@@ -25421,43 +25697,33 @@ if(String(_it.id)===String(settings.curIdentityId||'')&&!_it.avatar&&_fbAv){_it.
     f.onchange = function(){
       var file = f.files && f.files[0];
       if(!file) return;
-      var name = file.name || '';
-      var low = name.toLowerCase();
-      var isJson = /\.json$/.test(low);
-      var claimsDocx = /\.docx$/.test(low);
-      var claimsDoc = /\.doc$/.test(low);
+      readImportFileData(file, done);
+    };
+    f.click();
+  }
 
-      var fr = new FileReader();
-      fr.onload = function(){
-        var buf = fr.result;
-        var bytes = new Uint8Array(buf);
-        // 以文件头判断，不只认扩展名：手机里传过来的文件经常丢后缀或被改名
-        var isZip = bytes.length > 3 && bytes[0] === 0x50 && bytes[1] === 0x4b &&
-                    (bytes[2] === 0x03 || bytes[2] === 0x05 || bytes[2] === 0x07);
-        if(claimsDoc && !isZip){ toast('这是旧版 .doc，请在 Word 里「另存为 .docx」再导入'); return; }
-        if(isZip || claimsDocx){
-          extractDocxTextAsync(buf).then(function(txt){
-            if(!txt || !txt.trim()){ toast('docx 里没读到文字'); return; }
-            done(txt, name);
-          }).catch(function(e){
-            if(!isZip) toast('这个文件不是标准 docx，可能改过扩展名');
-            else toast('docx 读取失败：' + ((e && e.message) || '格式不支持'));
-          });
-          return;
-        }
-
-        var txt = decodeTextBytes(bytes);
-        if(isJson){
-          try{
-            var j = JSON.parse(txt);
-            done(JSON.stringify(j, null, 2), name, j);
-          }catch(e){ toast('JSON 格式不对'); }
-          return;
-        }
-        done(txt, name);
-      };
-      fr.onerror = function(){ toast('文件读不出来'); };
-      fr.readAsArrayBuffer(file);
+  // 世界书批量选择：允许多个文件，逐个读取后再交给勾选面板。
+  function readImportFiles(done){
+    var f = document.createElement('input');
+    f.type = 'file';
+    f.multiple = true;
+    f.accept = '.txt,.md,.markdown,.json,.docx,.doc,text/plain,application/json';
+    f.onchange = function(){
+      var files = Array.prototype.slice.call(f.files || []);
+      if(!files.length) return;
+      var results = [], i = 0;
+      function next(){
+        if(i >= files.length){ done(results); return; }
+        var file = files[i++];
+        readImportFileData(file, function(txt, fileName, obj){
+          results.push({ file:file, fileName:fileName || file.name || '未命名文件', txt:txt, obj:obj });
+          next();
+        }, function(msg){
+          results.push({ file:file, fileName:file.name || '未命名文件', error:msg || '文件读不出来' });
+          next();
+        });
+      }
+      next();
     };
     f.click();
   }
@@ -26311,12 +26577,12 @@ return saved108;}
     return save(bucketKey(kind, rid), val);
   }
   /* —— 聊天设置也按角色隔离 ——
-     回复条数、真人感、流式、自动回复、主动消息、心声、动作、表情包、时间感知、温度、上下文轮数
+     回复条数、真人感、流式、自动回复、主动消息与主动语音条、心声、动作、表情包、时间感知、温度、上下文轮数
      每个角色各存一份（chat.v3.chatcfg.<rid>）；线下配置（字数、人称、番外触发等）同理（chat.v3.offcfg.<rid>）。
      _cfgOwner / _offCfgOwner 标记「内存里这份属于谁」：切角色时先存旧的、再读新的。 */
   var ROLE_CFG_KEYS = ['replyCount','replyMin','humanFeel','stream','autoReply','autoReplyDelay','proactive',
     'proactiveMin','proactiveMax','ctxMemory','autoState','enableTimePost','heartEvery','actionDesc','allowSticker','sendKey',
-    'showStamp','showCot','cotDeepCtx','onlineThoughtPrompt','timeAware','timeMode','customTime','timezone','temperature','maxHistory'];
+    'showStamp','showCot','cotDeepCtx','onlineThoughtPrompt','timeAware','timeMode','customTime','timezone','temperature','maxHistory','allowVoice'];
   // 时间跳跃按角色隔离：跳转偏移与显示基准都跟随角色，切角色不继承上一位的跳转状态
   var JUMP_CFG_KEYS = ['timeOffset','jumpBaseTs'];
   var _cfgOwner = null, _offCfgOwner = null;
@@ -26362,6 +26628,9 @@ return saved108;}
     }
     // 时空邮局：老角色没有这个字段时默认开启，避免沿用上一位角色的开关
     if(!c || c.enableTimePost===undefined) settings.enableTimePost=true;
+    // 角色主动发语音条：已有聊天配置但还没有这个字段的老角色默认开启，保持升级前行为；
+    // 完全没有配置的新角色沿用当前设置（与其它聊天设置一致），关闭后按角色保存。
+    if(c && c.allowVoice===undefined) settings.allowVoice=true;
     // 思维链预设按角色隔离，但不能因为旧桶里还没有这个字段就把它清空：
     // 首次升级时 K_SET 里还留着上一位/当前角色的旧值，先把它迁进当前角色；只有切到别的角色才清空。
     if(c && Object.prototype.hasOwnProperty.call(c,'onlineThoughtPrompt')){
@@ -27582,8 +27851,22 @@ L.push('条数、标点与分隔符只约束聊天台词。先写台词，再按
   function canInvite225(rid=settings.curRoleId){
     return !!rid && String(rid)===String(settings.curRoleId) && !isGroupChat() && load(inviteKey225(rid),false)===true;
   }
+  // 允许角色主动发语音条：跟聊天设置一起按角色保存。当前角色用内存值；
+  // 异步回包或切换角色时，用目标角色的聊天设置桶兜底，避免把别的角色的开关拿来判断。
+  function canVoiceMsg225(rid){
+    rid = rid || settings.curRoleId || '';
+    if(!rid) return false;
+    if(String(rid)===String(settings.curRoleId||'')) return settings.allowVoice !== false;
+    try{
+      var c=readBucket('chatcfg', rid);
+      return !c || c.allowVoice !== false;
+    }catch(e){ return true; }
+  }
   function callInviteBlock(){
-    if(!canInvite225())return '【通话权限】本轮禁止发起语音或视频通话，不输出 CALL 指令。语音消息不受影响。\n';
+    if(!canInvite225()){
+      return '【通话权限】本轮禁止发起语音或视频通话，不输出 CALL 指令。'+
+        (canVoiceMsg225()?'语音条不受影响，可按上面的语音格式发送。\n':'本轮也不要发送语音条，不输出【语音:…】或 <voice> 标签，用普通文字表达。\n');
+    }
 
     try{ if(isGroupChat()) return ''; }catch(e){}
     try{ if(typeof offMeetBlocked==='function' && offMeetBlocked()) return ''; }catch(e){}
@@ -27594,7 +27877,7 @@ L.push('条数、标点与分隔符只约束聊天台词。先写台词，再按
       '· [[CALL:video]] —— 视频通话。想让对方看见你（刚剪了头发、换了衣服、在外面看到好看的、想一起看点什么），或对方说想见你、想知道你在干嘛的时候用。',
       '规则：',
       '· 一次回复最多一个标记，必须独占一行、前后不加任何字；系统会替你拨出去，你不用再写「我给你打电话」这类话。',
-      '· 主动消息（没有新消息、你主动找对方）同样可以打：可以先发一条文字或【语音:…】开口，再在末尾带上通话标记；不要因为「现在没人说话」就只敢打字。',
+      '· 主动消息（没有新消息、你主动找对方）同样可以打：可以先发一条文字'+(canVoiceMsg225()?'或【语音:…】':'')+'开口，再在末尾带上通话标记；不要因为「现在没人说话」就只敢打字。',
       '· 对方说过在忙、在睡、不方便，或刚拒绝过通话时，不要打；同一段对话里两次邀请至少隔 8 轮。',
       '· 不用每一轮都打，但确实想听/想看对方时就要用出来，不要永远只发文字。'
     ].join('\n');
@@ -27739,6 +28022,17 @@ L.push('条数、标点与分隔符只约束聊天台词。先写台词，再按
   // 统一用中文【】标记，前端 parseActionSegments 负责渲染成对应 UI 组件
   function actionProtocolBlock(){
     if(settings.actProtocol === false) return '';
+    var voiceOn=canVoiceMsg225();
+    var voiceSpec=voiceOn
+      ? '\n· 语音：【语音:要说的话】；一条只说一句完整的话，40 字以内，不要写成一段台词。'+
+        '\n  什么时候发语音：深夜、刚醒或犯困、情绪上头、撒娇/哄人/道歉、手不方便打字、或者这句话用声音说比打字更认真的时候，可以用一条语音代替普通文字。一条回复最多 1 条语音，可以和文字搭配。语音是按情境自然使用的可选项：有就用、没有就不强求，不要每轮都发，也不要刻意固定在第几条回复；更不要为了凑数而发。'
+      : '\n· 语音条：本轮已关闭，不要输出【语音:…】或 <voice>…</voice>，也不要用其他方式表示语音；把想说的话写成普通文字。';
+    var voiceTail=voiceOn
+      ? '语音和通话按上面写的时机该用就主动用——不用每轮都发，但别永远只打字。'
+      : '本轮不生成语音条；通话邀请按上面的权限与规则处理。';
+    var voiceExample=voiceOn
+      ? '\n正确示例（语气合适时就这样写，不要只停在想法里）：\n  刚醒呢，眼睛都睁不开\n【语音:早……让我再赖五分钟】'
+      : '';
     var stickerLine='';
     if(settings.allowSticker === true){
       // 只从用户自己导入的图片表情库里挑；把可用名称列出来，AI 才不会凭空编名字。
@@ -27753,8 +28047,7 @@ L.push('条数、标点与分隔符只约束聊天台词。先写台词，再按
       }
     }
     return '【特殊消息格式】当需要发送特殊消息时，必须严格使用以下格式（必须单独一行，前后不留任何字，一条只放一个标记；不许把标记塞进句子里，也不许在一个标记里套台词、动作、心声或第二个标记）：'+
-      '\n· 语音：【语音:要说的话】；一条只说一句完整的话，40 字以内，不要写成一段台词。'+
-      '\n  什么时候发语音：深夜、刚醒或犯困、情绪上头、撒娇/哄人/道歉、手不方便打字、或者这句话用声音说比打字更认真的时候，可以用一条语音代替普通文字。一条回复最多 1 条语音，可以和文字搭配。语音是按情境自然使用的可选项：有就用、没有就不强求，不要每轮都发，也不要刻意固定在第几条回复；更不要为了凑数而发。'+
+      voiceSpec+
       '\n· 红包：【红包:金额:备注】；例如【红包:8.88:中秋快乐】'+
       stickerLine+
       '\n· 转账：【转账:金额:备注】；例如【转账:20:请你喝奶茶】'+
@@ -27764,8 +28057,8 @@ L.push('条数、标点与分隔符只约束聊天台词。先写台词，再按
       '\n  点外卖的节制（重要）：对方刚吃过、正在吃、刚说过不饿，或者你最近已经给 TA 点过一次，就不要再点；现实里没有人会连着给同一个人点三份外卖。一顿饭最多点一次，一次回复里最多写一个点外卖标记。想表达关心，用说话、转账或者别的方式，不要靠反复下单。'+
       '\n· 送购物礼物（你主动给对方买东西）：[购物: 商品: 金额]；例如 [购物: NIKE Dunk 熊猫配色板鞋: 769]。只有你真的决定买来送对方时才用；金额填数字。输出后聊天里会自动生成一张得物订单卡，你在这句话之外写的文字会作为卡片下方的附言（一句 20 字以内的交代，如「记得趁热吃」），不要写「这是订单卡」之类说明，也不要写心里话。'+
       '\n· 开小号（你想瞒着对方、换一个身份去接近 TA 时）：【小号:网名:第一句要说的话】；例如【小号:晚风:你好，请问是刚搬到 3 栋的那位吗】。网名自己取，不要用你现在的名字，也不要带能直接认出你的字眼；只有真的想瞒着对方时才用，平时不要用。输出后，第一句话会出现在那个陌生号的聊天里。'+
-      '\n每次回复最多使用 1 个特殊格式（语音可以和一条文字一起发，不算挤掉其他格式）；金额必须是数字，冒号用半角。红包/转账/点外卖/购物/小号这些没有由头就别用，金额不要太大；语音和通话按上面写的时机该用就主动用——不用每轮都发，但别永远只打字。标记是「一条独立的消息」，不是句子的一部分：写完台词先换行，再单独写标记，标记之后不要再接话。'+
-      '\n正确示例（语气合适时就这样写，不要只停在想法里）：\n  刚醒呢，眼睛都睁不开\n【语音:早……让我再赖五分钟】'+
+      '\n每次回复最多使用 1 个特殊格式'+(voiceOn?'（语音可以和一条文字一起发，不算挤掉其他格式）':'')+'；金额必须是数字，冒号用半角。红包/转账/点外卖/购物/小号这些没有由头就别用，金额不要太大；'+voiceTail+'标记是「一条独立的消息」，不是句子的一部分：写完台词先换行，再单独写标记，标记之后不要再接话。'+
+      voiceExample+
       '\n注意：如果你在文字里说了「转给你了 / 发你红包」，就必须同时输出对应的【转账:金额:备注】或【红包:金额:备注】标记，否则对方那边收不到，只有文字没有卡片。';
   }
   /* ===== 拍照与发图 =====
@@ -33048,7 +33341,7 @@ out.push({id:'quotereply',name:'引用回复',kind:'rule',text:'当用户的最�
 if(!_jxOn&&!isGroupChat()){
 out.push({id:'tone119',name:'角色语气与对话边界',kind:'preset',text:'按当前角色资料和已触发的世界书落实称呼、语气、习惯及禁忌，具体设定优先于通用聊天示例。反问、毒舌、调侃、试探或直白关心都可以。按这个人的说话习惯、当下情绪、双方关系与明确边界选择。角色可以误会对方，区分主观猜测和已知事实。示例只说明可能性，不给所有人套同一种语气。'});
 }
-if(!isGroupChat()&&!(opts&&(opts.pro||opts.call))&&window.__pendingUs119&&window.__pendingUs119())out.push({id:'invite119',name:'本轮情侣空间邀请',kind:'preset',text:'对方已在本聊天内发来有效的情侣空间邀请。你已收到卡片，无需链接、验证码或再次发送。请先在回复末尾单独一行填写一个决定标记：[[US_INVITE:YES]] 表示同意，[[US_INVITE:NO]] 表示拒绝，[[US_INVITE:HOLD]] 表示犹豫。正文仍用本轮设定的语言和角色语气明确回答，如“我愿意。”“我不愿意。”或“让我想想。”。后续可以自然聊天。系统会隐藏标记，勿编造已点击或已开通。'});
+if(!isGroupChat()&&!(opts&&(opts.pro||opts.call))&&window.__pendingUs119&&window.__pendingUs119())out.push({id:'invite119',name:'本轮情侣空间邀请',kind:'preset',text:'对方已在本聊天内发来有效的情侣空间邀请。你已收到卡片，无需链接、验证码或再次发送。请先在回复末尾单独一行填写一个决定标记：[[US_INVITE:YES]] 表示同意，[[US_INVITE:NO]] 表示拒绝，[[US_INVITE:HOLD]] 表示犹豫。判断以正文最后明确的表态为准：只要正文明确答应（如“我愿意”“当然可以”“没问题”“开吧”），即使后面补充“还没想好名字 / 怎么布置”等细节，也必须标 YES；只有正文仍在犹豫、提出未满足的条件或明确暂时不开时才标 HOLD。正文可用引号或动作描写，但决定标记必须独立成行，不要只写标记。后续可以自然聊天。系统会隐藏标记，勿编造已点击或已开通。'});
 if(hs)out.push({id:'heartsync',name:'本轮心声',kind:'preset',text:hs});
     out.forEach(function(b){ b.tokens = estimateTokens(b.text); });
     return out;
@@ -33445,7 +33738,7 @@ if(compact&&ct<b.tokens){sysTokens-=b.tokens-ct;trimmed.push({id:b.id,name:b.nam
     // 语音只按「自然时机」来，不用固定轮次计数去强制。之前每累计 4 轮纯文字就硬塞一句
     // 「务必发语音」，结果模型把它当成固定格式：几乎每轮都带一条、还常落在第三条。
     // 现在只给一条很轻的提醒，明确不要求本轮一定发、不指定第几条，避免形成套路。
-    if(!_callMode && settings.actProtocol !== false && settings.allowVoice !== false){
+    if(!_callMode && settings.actProtocol !== false && settings.allowVoice !== false && canVoiceMsg225()){
       var _vAny=false;
       for(var _vi=hist.length-1; _vi>=0; _vi--){
         var _vm=hist[_vi];
@@ -33549,6 +33842,14 @@ if(compact&&ct<b.tokens){sysTokens-=b.tokens-ct;trimmed.push({id:b.id,name:b.nam
       if(!un || /^(我|user|用户|你自己)$/i.test(un)) un=String(settings.userName||'').trim();
       if(!un || /^(我|user|用户|你自己)$/i.test(un)) un='对方';
     }catch(e){ un='对方'; }
+    var voiceOn=canVoiceMsg225(), callOn=canInvite225();
+    var mediaLine = voiceOn
+      ? (callOn
+          ? '· 这次也可以主动发语音或打过去（按上面的格式与【通话邀请】规则）：这句话用声音说更真（深夜、刚醒/犯困、撒娇哄人、手不方便）就单独一行写【语音:一句完整的话】；想听/想看对方就在末尾单独一行写 [[CALL:voice]] 或 [[CALL:video]]。符合时机就直接用，不要只发文字；\n'
+          : '· 可按需发语音消息，不发起语音或视频通话。\n')
+      : (callOn
+          ? '· 本轮不要发语音条，不输出【语音:…】或 <voice> 标签；如果想听/想看对方，可在末尾单独一行写 [[CALL:voice]] 或 [[CALL:video]]。符合时机就直接用；\n'
+          : '· 本轮不要发语音条，也不发起语音或视频通话；只发普通文字。\n');
     // 有具体由头（比如角色刚在楼下买完东西）时，换成「由头版」指令：
     // 由头只提供事实，怎么开口仍然交给角色自己（人设、关系、语气都在上面的 system 里）。
     if(PRO_HINT){
@@ -33561,7 +33862,7 @@ if(compact&&ct<b.tokens){sysTokens-=b.tokens-ct;trimmed.push({id:b.id,name:b.nam
         '· 不要解释「为什么突然发消息」，不要提「多久没聊了」，不要说「在吗」；\n'+
         '· 不要每条都用问句收尾，可以只是分享，说完就停在那儿；\n'+
         '· 不写旁白、动作、心理活动；不编造由头之外没发生过的事；\n'+
-(canInvite225()?'· 这次也可以主动发语音或打过去（按上面的格式与【通话邀请】规则）：这句话用声音说更真（深夜、刚醒/犯困、撒娇哄人、手不方便）就单独一行写【语音:一句完整的话】；想听/想看对方就在末尾单独一行写 [[CALL:voice]] 或 [[CALL:video]]。符合时机就直接用，不要只发文字；\n':'可按需发语音消息，不发起语音或视频通话。\n')+
+        mediaLine+
         '· 直接输出消息本身，不要序号、引号、说明、代码块。';
     }
     var d=new Date();
@@ -33582,7 +33883,7 @@ if(compact&&ct<b.tokens){sysTokens-=b.tokens-ct;trimmed.push({id:b.id,name:b.nam
       '· 不要每条都用问句收尾，可以只是分享，说完就停在那儿；\n'+
       '· 不写旁白、动作、心理活动（格式规则允许动作时，最多一条）；\n'+
       '· 不编造「我一直在等你」「刚梦到你」这类没发生过的重大情感事实；\n'+
-(canInvite225()?'· 这次也可以主动发语音或打过去（按上面的格式与【通话邀请】规则）：这句话用声音说更真（深夜、刚醒/犯困、撒娇哄人、手不方便）就单独一行写【语音:一句完整的话】；想听/想看对方就在末尾单独一行写 [[CALL:voice]] 或 [[CALL:video]]。符合时机就直接用，不要只发文字；\n':'可按需发语音消息，不发起语音或视频通话。\n')+
+      mediaLine+
       '· 直接输出消息本身，不要序号、引号、说明、代码块。';
   }
 
@@ -36998,6 +37299,11 @@ txt=stripState106(txt);
     var nm = (_rr && _rr.name) || (rid === (settings.curRoleId||'default') ? ((curRole()&&curRole().name)||settings.charName) : '') || 'TA';
     if(p.kind==='voice'){
       var txt=String(p.text||'').trim(); if(!txt) return false;
+      // 关闭「允许角色主动发语音条」后，任何漏网的语音标记都降级为普通文字，不能只靠提示词约束模型。
+      if(!canVoiceMsg225(rid)){
+        box.push({ id:uid(), role:'assistant', text:txt, ts:ts, rid:rid });
+        return true;
+      }
       var dur=Math.max(1,Math.min(60,Math.ceil(txt.length/4)));
       box.push({ id:uid(), role:'assistant', ts:ts, voice:{ text:txt, dur:dur }, rid:rid });
       return true;
@@ -37625,12 +37931,15 @@ var _cnt=splitBubbles(body,{noGrow:true}).filter(function(x){return !isBubbleMar
   }
 
   function usInviteParse166(value,active){
-    var text=String(value||''), decision='';
-    if(active){
-      var picks=[];
-      text=text.replace(/\[\[\s*US_INVITE\s*[:：]\s*(YES|NO|HOLD)\s*\]\]/gi,function(_,value){picks.push(value.toLowerCase());return '\n';});
-      if(picks.length) decision=picks.every(function(p){return p===picks[0];})?picks[0]:'hold';
-    }
+    var text=String(value||''), decision='', picks=[];
+    // 宽容解析：单/双方括号、中英文冒号、等号、大小写都可以；正文里的引号留给判断器处理。
+    text=text.replace(/(?:\[{1,2}|【)\s*US_INVITE\s*[:：=]?\s*(YES|NO|HOLD)\s*(?:\]{1,2}|】)/gi,function(_,v){
+      if(active) picks.push(String(v||'').toLowerCase());
+      return '\n';
+    });
+    // 格式不完整也不要让标记露进聊天气泡
+    text=text.replace(/\[{1,2}\s*US_INVITE[^\]\n]*\]{1,2}|【\s*US_INVITE[^】\n]*】/gi,'\n');
+    if(active&&picks.length) decision=picks.every(function(x){return x===picks[0];})?picks[0]:'hold';
     return {text:text,decision:decision};
   }
   function fireReply(opts){
@@ -38100,6 +38409,16 @@ var _compCount=0;
         // arr 是「这一批要落地的消息」。切走了也不会写进当前界面，
         // 而是由 send/append 写回 tok 记录的那个会话。
         function land(arr, p, ts){
+          // 语音条开关关闭时，模型仍可能残留【语音:…】/ <voice> 标记。
+          // 在组件计次之前先降级成普通文字：不生成语音气泡，也不占用红包等组件名额。
+          if(p.kind==='voice' && !canVoiceMsg225(tok.rid)){
+            var vtxt=String(p.text||'').trim();
+            if(!vtxt) return false;
+            var _replyMsgV={ id:uid(), role:'assistant', text:vtxt, ts:ts };
+            if(jxLinks154.length){_replyMsgV.jxNav154=jxLinks154;jxLinks154=[];}
+            trInlineLand149(inlineReply149,_replyMsgV,p.inlineTr151);
+            arr.push(_replyMsgV); added++; if(!firstText) firstText=vtxt; return true;
+          }
           if(p.kind==='cal'){
             var cd=_calDrafts[p.idx];
             if(!cd) return false;
@@ -41975,7 +42294,11 @@ if(CT==='kin'||CT==='shop')card.classList.add(CT+'107');      if(CT==='bili'){
   function unreadTotal(){ var u=unreadMap(), n=0; for(var k in u){ if(u.hasOwnProperty(k)) n+=Number(u[k])||0; } return n; }
   function clearUnread(rid){
     var u=unreadMap();
-    if(u[rid]){ delete u[rid]; unreadSave(); }
+    if(u[rid]){
+      delete u[rid]; unreadSave();
+      // 已读后，锁屏横幅不要继续显示这条旧消息。
+      try{ if(typeof window.__tobiLockClearNote==='function') window.__tobiLockClearNote(rid); }catch(e){}
+    }
   }
   function groupUnreadKey(gid){ return 'grp:'+gid; }
   function clearGroupUnread(gid){
@@ -42001,6 +42324,7 @@ if(CT==='kin'||CT==='shop')card.classList.add(CT+'107');      if(CT==='bili'){
     var u=unreadMap();
     u[rid]=(Number(u[rid])||0)+1;
     unreadSave();
+    try{ if(typeof window.__tobiLockNotify==='function') window.__tobiLockNotify(rid, name, text); }catch(e){}
     showMsgAlert(rid, name, text);
   }
   var msgAlertTimer=null;
@@ -42040,6 +42364,26 @@ if(CT==='kin'||CT==='shop')card.classList.add(CT+'107');      if(CT==='bili'){
       });
     }catch(e){}
   }
+  // 锁屏通知横幅点击后，进入对应角色的聊天；同时收起可能还开着的应用页。
+  window.__tobiLockOpenChat=function(rid){
+    try{
+      var r=roleFind(rid); if(!r) return false;
+      if(String(r.id)!==String(settings.curRoleId||'')) roleSwitch(r);
+      var dk=$('desk'); if(dk) dk.classList.remove('on'); if(typeof deskZqHide==='function') deskZqHide();
+      Array.prototype.forEach.call(document.querySelectorAll('.app-page.on:not(#pgLogin)'), function(p){ p.classList.remove('on'); });
+      closeSheet();
+      WX.tab='msg';
+      Array.prototype.forEach.call(document.querySelectorAll('.wxt'), function(x){ x.classList.toggle('on', x.getAttribute('data-tab')==='msg'); });
+      if(homeEl) homeEl.classList.add('away');
+      pushChatState(); renderHeader(); render(); scrollDown();
+      clearUnread(r.id);
+      return true;
+    }catch(e){ return false; }
+  };
+  // 锁屏横幅只展示「确实还有未读」的消息，已读/已删除的角色不会展示旧通知。
+  window.__tobiLockNoteValid=function(rid){
+    try{ return !!roleFind(rid)&&unreadCount(rid)>0; }catch(e){ return false; }
+  };
   function syncTabUnread(total){
     var tab=document.querySelector('#home .wxt[data-tab="msg"]');
     if(!tab) return;
@@ -42374,6 +42718,10 @@ if(CT==='kin'||CT==='shop')card.classList.add(CT+'107');      if(CT==='bili'){
     _sbHideT=setTimeout(_sbDismiss,3000);
   }
   function showSystemBanner(title, message, iconType, onClick){
+    try{
+      // 锁屏通知中心：把真实的系统横幅（时空邮局、朋友圈、钱包、提醒等）也写入锁屏记录。
+      if(typeof window.__tobiLockSystemNotify==='function') window.__tobiLockSystemNotify(title||'',message||'',iconType||'app',typeof onClick==='function'?onClick:null);
+    }catch(e){}
     try{ if(document.hidden) ntfSystemNotify(title||'Tobi phone', message||'', {tag:'tobi-banner', onClick:onClick||null}); }catch(e){}
     _sbQueue.push({ title:title||'', message:message||'', icon:iconType||'app', onClick:onClick||null });
     if(_sbQueue.length>4) _sbQueue.shift();
@@ -54520,8 +54868,10 @@ MEM.lastTs=0;MEM.offAfter119=Date.now();
           '<div class="grp-fold" data-f="autoReply"><div class="grp-sb"><span class="l">等待时间</span><span class="r">发送消息后 <input id="f_autodelay" type="text" inputmode="numeric" placeholder="自己填" value="'+esc(settings.autoReplyDelay==null?'':String(settings.autoReplyDelay))+'"> 秒自动回复</span></div></div></div>'+
         '<div class="grp"><div class="grp-hd"><span class="cn">主动消息</span><span class="vdiv"></span><span class="en">Proactive</span><span class="sw" data-k="proactive"><i></i></span></div><div class="grp-hr"></div>'+
           '<div class="grp-note">没有新消息时，角色会按下面的间隔主动发来一条消息，内容由 AI 结合人设、记忆和上下文生成。计时从你们最后一次说话（或 TA 最后一条回复）算起；在桌面、消息列表或聊天页时才会走，进别的 App 或切到后台会暂停，回来接着算。</div>'+
+          '<div class="grp-sb"><span class="l">允许角色主动发语音条</span><button type="button" class="sw'+(settings.allowVoice!==false?' on':'')+'" id="chatVoiceMsg225" role="switch" aria-label="允许角色主动发语音条" aria-checked="'+(settings.allowVoice!==false)+'"><i></i></button></div>'+
           '<div class="grp-sb"><span class="l">允许角色主动语音和视频通话</span><button type="button" class="sw" id="chatInvite225" role="switch" aria-label="允许角色主动语音和视频通话" aria-checked="false"><i></i></button></div>'+
           '<div class="grp-sb"><span class="l">允许角色主动分享音乐</span><button type="button" class="sw" id="chatMusic225" role="switch" aria-label="允许角色主动分享音乐" aria-checked="false"><i></i></button></div>'+
+          '<div class="grp-note">关闭「主动发语音条」后，这个角色不会在新的文字回复或主动消息里再发语音条；你仍可以给 TA 发语音，已经收到的语音也会保留。</div>'+
           '<div class="grp-fold deep" data-f="proactive">' +
             '<div class="grp-sb"><span class="l">最短间隔</span><span class="r"><select id="f_pmin" class="sel">'+proStepOptions(settings.proactiveMin)+'</select></span></div>' +
             '<div class="grp-sb" id="f_pmin_custom" style="display:none"><span class="l">自定义最短间隔</span><span class="r"><input id="f_pmin_x" type="text" inputmode="numeric" placeholder="30" value="'+esc(String(settings.proactiveMin||''))+'"> 分钟</span></div>' +
@@ -54621,7 +54971,7 @@ MEM.lastTs=0;MEM.offAfter119=Date.now();
 
         '<div class="sec-cat" data-cat="preset"><span class="sec-cat-tx"><span class="sec-cat-t">设置预设</span><small class="sec-cat-en">Presets</small></span><span class="sec-cat-ar"></span></div>'+
         '<div class="grp"><div class="grp-hd"><span class="cn">存为预设 / 套用</span><span class="vdiv"></span><span class="en">Config preset</span></div><div class="grp-hr"></div>'+
-          '<div class="grp-note">这里的聊天设置<b>每个角色各存一份</b>（回复条数、自动回复、心声、动作、时间感知、温度、上下文，以及线下的字数、人称、番外触发）。新角色第一次打开会沿用你当时那套，之后各改各的；想一次统一多个角色，就存成预设再逐个套用。预设同时带上<b>API 连接</b>和<b>世界书绑定</b>；套完世界书不满意可以单独改。人设和拉黑关系不存。</div>'+
+        '<div class="grp-note">这里的聊天设置<b>每个角色各存一份</b>（回复条数、自动回复、主动语音条、心声、动作、时间感知、温度、上下文，以及线下的字数、人称、番外触发）。新角色第一次打开会沿用你当时那套，之后各改各的；想一次统一多个角色，就存成预设再逐个套用。预设同时带上<b>API 连接</b>和<b>世界书绑定</b>；套完世界书不满意可以单独改。人设和拉黑关系不存。</div>'+
           '<div class="actions"><button class="btn ghost" id="f_cfgsave" type="button">存为预设</button>'+
           '<button class="btn ghost" id="f_cfgapply" type="button">套用预设</button></div></div>'+
         '<div class="sec-cat" data-cat="records"><span class="sec-cat-tx"><span class="sec-cat-t">聊天记录</span><small class="sec-cat-en">History</small></span><span class="sec-cat-ar"></span></div>'+
@@ -54724,6 +55074,22 @@ MEM.lastTs=0;MEM.offAfter119=Date.now();
     var pokeSw=$('f_poke_on'), pokeTa=$('f_poke_suffixes');
     const inviteBtn=$('chatInvite225'), inviteRole=settings.curRoleId, inviteKey=inviteKey225(inviteRole);
     const musicBtn=$('chatMusic225'), musicKey=musicKey225(inviteRole);
+    const voiceMsgBtn=$('chatVoiceMsg225'), voiceMsgRole=settings.curRoleId;
+    if(voiceMsgBtn){
+      const paintVoiceMsg=()=>{
+        const on=!!voiceMsgRole && settings.curRoleId===voiceMsgRole && canVoiceMsg225(voiceMsgRole);
+        voiceMsgBtn.classList.toggle('on',on);
+        voiceMsgBtn.setAttribute('aria-checked',String(on));
+      };
+      paintVoiceMsg();
+      voiceMsgBtn.onclick=function(e){
+        e.stopPropagation();
+        if(!voiceMsgRole||settings.curRoleId!==voiceMsgRole||isGroupChat())return;
+        settings.allowVoice=!canVoiceMsg225(voiceMsgRole);
+        saveSettings();
+        paintVoiceMsg();
+      };
+    }
     if(musicBtn){
       const paintMusic=()=>{const on=canMusic225(inviteRole);musicBtn.classList.toggle('on',on);musicBtn.setAttribute('aria-checked',String(on));};
       paintMusic();
@@ -55752,7 +56118,7 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
         '<div class="wb-bk-sub"'+ (bindNm?' title="绑定身份：'+esc(bindNm)+'"':'') +'>'+books.length+' 本 · '+nEntry+' 条'+(bindNm?' · ◈ '+esc(bindNm):'')+'</div>'+
       '</div>'+
       '<div class="wb-bk-bar">'+
-        '<span class="wb-bk-sw'+(off?'':' on')+'" data-gsw="'+g.id+'" role="switch" aria-label="启用分组"><i></i></span>'+
+        '<button type="button" class="wb-bk-sw'+(off?'':' on')+'" data-gsw="'+g.id+'" role="switch" aria-checked="'+(off?'false':'true')+'" aria-label="'+(off?'启用':'停用')+'分组 '+esc(nm)+'" title="'+(off?'启用':'停用')+'这个分组"><i></i></button>'+
         '<span class="wb-bk-onlbl">'+(off?'OFF':'ON')+'</span>'+
         '<button class="wb-bk-act" data-gedit="'+g.id+'" aria-label="修改分组">'+wbIcon('edit')+'</button>'+
         '<button class="wb-bk-act del" data-gdel="'+g.id+'" aria-label="删除分组">'+wbIcon('del')+'</button>'+
@@ -55916,7 +56282,7 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
           '<div class="wb-rack-meta"><span>'+metaL+'</span><span>'+rows+' TIERS</span></div>'+
         '</div>';
       }
-      body.innerHTML = head+'<div class="wb-tip">长按书本拖动，可调整排列顺序（只改摆放，不改内容）</div>'+racks;
+      body.innerHTML = head+'<div class="wb-tip">长按书本拖动，可调整排列顺序（只改摆放，不改内容）；封面左下角开关启用 / 停用整个分组，停用后组内世界书不再注入聊天。</div>'+racks;
     }
     $('wbGroupNew').onclick = function(){ wbGroupForm(null, true); };
     Array.prototype.forEach.call(body.querySelectorAll('[data-group]'), function(c){
@@ -55946,13 +56312,18 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
       '<button class="jbtn" id="wbBookImport" type="button">导入</button>'+
       '<button class="jbtn on" id="wbBookNew" type="button">新建</button>';
     var body = $('wbBody');
+    var offNote = g.on===false
+      ? '<div class="wb-offnote"><span>这个分组当前已停用：下面的单本开关会保留，但发消息、线下和日程都不会读取这个分组。</span><button type="button" id="wbOffOn">启用分组</button></div>'
+      : '';
     var feat='<div class="wb-feat">'+
       '<div class="wb-feat-hd">使用说明</div>'+
-      '<div class="wb-feat-note">每本书右侧：编辑 / 导出 / 复制 / 绑定到聊天 / 删除。常驻与正则在「编辑整本书」里设置；常驻 = 每轮都带上，正则 = 触发词按正则匹配。新建或导入的书会自动绑定到聊天，发消息时立即读取。</div>'+
+      '<div class="wb-feat-note">书名右侧的开关控制单本世界书是否参与聊天；封面左下角的开关控制整个分组。每本书右侧：编辑 / 导出 / 复制 / 删除，底部可绑定到聊天。常驻与正则在「编辑整本书」里设置；常驻 = 每轮都带上，正则 = 触发词按正则匹配。新建或导入的书会自动绑定到聊天，发消息时立即读取。<br>导入可一次选择多个文件；识别到多本世界书时会先列出，可单本或多本勾选后再导入。</div>'+
       '</div>';
     var searchBar='<div class="wb-search"><span class="wb-search-ic">'+wbIcon('search')+'</span>'+
       '<input id="wbBookQ" type="text" placeholder="搜索书名 / 条目内容" value="'+esc(WB.bookQ||'')+'"></div>';
-    body.innerHTML = feat + searchBar + '<div id="wbBookList"></div>';
+    body.innerHTML = offNote + feat + searchBar + '<div id="wbBookList"></div>';
+    var offOn=$('wbOffOn');
+    if(offOn) offOn.onclick=function(){ wbToggleGroup(g.id, true); };
     function paintList(){
       var q=(WB.bookQ||'').trim().toLowerCase();
       var list=(g.books||[]).filter(function(b){
@@ -55967,10 +56338,11 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
         box.innerHTML=list.map(function(b){
           var n=(b.entries||[]).length;
           var bound=wbIsBound(b.id);
+          var bookOn=b.on!==false;
           return '<div class="ucard">'+
             '<div class="ucard-hd" data-book="'+b.id+'">'+
               '<span class="t">'+esc(b.name)+'</span>'+
-              '<span class="sw'+(b.on?' on':'')+'" data-bsw="'+b.id+'"><i></i></span>'+
+              '<button type="button" class="sw'+(bookOn?' on':'')+'" data-bsw="'+b.id+'" role="switch" aria-checked="'+(bookOn?'true':'false')+'" aria-label="'+(bookOn?'停用':'启用')+'世界书 '+esc(b.name)+'"><i></i></button>'+
             '</div>'+
             '<div class="ucard-ft">'+
               '<span class="ucard-note" style="margin-right:auto">'+esc(b.intro||(n+' 条条目'))+'</span>'+
@@ -56152,9 +56524,16 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
     toast('已删除分组');
   }
 
-  function wbToggleGroup(id){
-    WORLDGROUPS.forEach(function(g){ if(g.id===id) g.on = !g.on; });
-    wbSave(); wbRenderGroups();
+  function wbToggleGroup(id, keepView){
+    var g = wbGroupById(id); if(!g) return null;
+    // 旧分组可能没有 on：只有明确为 false 才算停用；第一次点击必须真的从「开」变「关」。
+    var wasOn = g.on !== false;
+    g.on = !wasOn;
+    wbSave();
+    if(keepView && WB.view==='books' && String(WB.groupId)===String(id)) wbRender();
+    else wbRenderGroups();
+    toast(g.on ? ('已启用分组「'+(g.name||'未命名')+'」：里面的世界书会参与聊天') : ('已停用分组「'+(g.name||'未命名')+'」：里面的世界书不再注入聊天'));
+    return g.on;
   }
 
   function wbBookForm(id, isNew){
@@ -56195,8 +56574,14 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
 
   function wbToggleBook(id){
     var g = wbGroup(); if(!g) return;
-    (g.books||[]).forEach(function(b){ if(b.id===id) b.on = !b.on; });
+    var b = null;
+    (g.books||[]).forEach(function(x){ if(x.id===id) b=x; });
+    if(!b) return;
+    var wasOn = b.on !== false;
+    b.on = !wasOn;
     wbSave(); wbRenderBooks();
+    toast(b.on ? ('已启用世界书「'+(b.name||'未命名')+'」：聊天时会读取这本书') : ('已停用世界书「'+(b.name||'未命名')+'」：不会再注入这本书'));
+    return b.on;
   }
 
   // 是否已显式绑定到当前聊天
@@ -56434,6 +56819,53 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
     return null;
   }
 
+  // 将一份 JSON 展开成若干本世界书：支持单本、数组、{books:[...]}，
+  // 以及包含 groups / books 的整组打包文件。只有单本格式时退回原有解析。
+  function wbBooksFromJsonAll(obj){
+    var out=[];
+    function pushOne(raw, fallbackName){
+      if(!raw || typeof raw!=='object' || Array.isArray(raw)) return;
+      var b=null;
+      try{ b=wbFromJson(raw); }catch(e){ b=null; }
+      if(!b) return;
+      if((!b.name || b.name==='导入的世界书') && fallbackName) b.name=fallbackName;
+      out.push(b);
+    }
+    function scan(x, depth){
+      if(!x || typeof x!=='object' || depth>4) return;
+      if(Array.isArray(x)){
+        x.forEach(function(it){ scan(it, depth+1); });
+        return;
+      }
+      if(Array.isArray(x.groups)){
+        x.groups.forEach(function(g, gi){
+          if(!g || typeof g!=='object') return;
+          if(Array.isArray(g.books)){
+            g.books.forEach(function(raw, i){
+              if(!raw || typeof raw!=='object') return;
+              if(Array.isArray(raw.books)){ scan(raw, depth+1); return; }
+              pushOne(raw, (g.name ? (g.name+' / ') : '') + '导入的世界书 ' + (i+1));
+            });
+          } else {
+            pushOne(g, g.name || ('导入的世界书 ' + (gi+1)));
+          }
+        });
+        return;
+      }
+      if(Array.isArray(x.books)){
+        x.books.forEach(function(raw, i){
+          if(!raw || typeof raw!=='object') return;
+          if(Array.isArray(raw.books)){ scan(raw, depth+1); return; }
+          pushOne(raw, '导入的世界书 ' + (i+1));
+        });
+        return;
+      }
+      pushOne(x, '');
+    }
+    scan(obj, 0);
+    return out;
+  }
+
   // 从一行文字里识别「标题」，识别到就返回标题文字，没识别到返回 ''。
   // 优先级：数字编号 → Markdown # → 书名号/方括号/括号包裹 → 加粗 → 冒号短标题。
   // 标题必须短（≤24字）且不含句末标点，避免把正文整句误当标题。
@@ -56498,18 +56930,108 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
   function wbImportBook(){
     var g = wbGroup();
     if(!g){ toast('先新建一个分组，再导入世界书'); return; }
-    readImportFile(function(txt, fileName, obj){
-      var book = (obj && typeof obj==='object') ? wbFromJson(obj) : wbFromText(txt, fileName);
-      if(!book){ toast('没识别出世界书内容'); return; }
-      book.id = uid();
-      book.on = true;
-      if(!g.books) g.books = [];
-      g.books.push(book);
-      // 导入即可用：只绑定到当前角色/群
-      wbBindAdd(book.id);
-      wbSave();
-      wbRender();
-      toast('已导入「'+book.name+'」，共 '+book.entries.length+' 条，已绑定到聊天');
+    readImportFiles(function(results){
+      var books = [], skipped = [];
+      results.forEach(function(r){
+        if(r.error){ skipped.push({ name:r.fileName, msg:r.error }); return; }
+        var got = [];
+        if(r.obj && typeof r.obj==='object'){
+          got = wbBooksFromJsonAll(r.obj);
+        }else{
+          var one = wbFromText(r.txt, r.fileName);
+          if(one) got = [one];
+        }
+        if(!got.length){ skipped.push({ name:r.fileName, msg:'没识别出世界书内容' }); return; }
+        got.forEach(function(book){ books.push({ book:book, source:r.fileName }); });
+      });
+      if(!books.length){
+        var reason = skipped.length ? skipped[0].msg : '没识别出世界书内容';
+        toast(('没有识别出可导入的世界书：'+reason).slice(0,120));
+        return;
+      }
+
+      var skippedHtml = '';
+      if(skipped.length){
+        skippedHtml = '<div class="wb-imp-warn">已跳过 '+skipped.length+' 个文件：'+
+          skipped.slice(0,4).map(function(x){ return esc(x.name)+'（'+esc(x.msg||'未识别')+'）'; }).join('；')+
+          (skipped.length>4?' 等':'')+'</div>';
+      }
+      var rows = books.map(function(c, i){
+        var b = c.book || {};
+        var n = Array.isArray(b.entries) ? b.entries.length : 0;
+        var intro = String(b.intro||'').replace(/\s+/g,' ').trim();
+        return '<button type="button" class="sc-pick on" data-wbimpick="'+i+'" aria-pressed="true">'+
+          '<span class="sc-pick-av" aria-hidden="true">'+uiIcon('book',18)+'</span>'+
+          '<span class="wb-imp-info">'+
+            '<span class="wb-imp-name">'+esc(b.name||'未命名世界书')+'</span>'+
+            '<span class="wb-imp-meta">'+esc(c.source||'本地文件')+' · '+n+' 条'+
+              (intro ? (' · '+esc(intro.slice(0,24))) : '')+'</span>'+
+          '</span>'+
+          '<span class="sc-pick-ck">'+uiIcon('check',11)+'</span>'+
+        '</button>';
+      }).join('');
+      var total = books.length;
+      openSheet('<h3>选择要导入的世界书</h3>'+
+        '<p class="hint">已识别 '+total+' 本。勾选要加入「'+esc(g.name||'当前分组')+'」的世界书，可以只选一本，也可以多选；导入后会自动绑定到聊天。</p>'+
+        skippedHtml+
+        '<div class="wb-imp-bar"><span id="wbImpCount">已选 '+total+' / '+total+' 本</span>'+
+          '<span class="wb-imp-acts"><button type="button" id="wbImpAll">全选</button><button type="button" id="wbImpNone">全不选</button></span></div>'+
+        '<div class="sc-pick-list wb-imp-list" id="wbImpList">'+rows+'</div>'+
+        '<div class="actions"><button class="btn ghost" id="wbImpCancel" type="button">取消</button>'+
+        '<button class="btn primary" id="wbImpOk" type="button">导入所选（'+total+' 本）</button></div>');
+
+      var picked = {};
+      books.forEach(function(_, i){ picked[i] = true; });
+      var okBtn = $('wbImpOk');
+      function paintPick(){
+        var n = 0;
+        books.forEach(function(_, i){ if(picked[i]) n++; });
+        Array.prototype.forEach.call($('wbImpList').querySelectorAll('[data-wbimpick]'), function(row){
+          var i = parseInt(row.getAttribute('data-wbimpick'), 10);
+          var on = !!picked[i];
+          row.classList.toggle('on', on);
+          row.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        $('wbImpCount').textContent = '已选 '+n+' / '+total+' 本';
+        okBtn.disabled = !n;
+        okBtn.textContent = n ? ('导入所选（'+n+' 本）') : '导入所选';
+      }
+      Array.prototype.forEach.call($('wbImpList').querySelectorAll('[data-wbimpick]'), function(row){
+        row.onclick = function(){
+          var i = parseInt(row.getAttribute('data-wbimpick'), 10);
+          picked[i] = !picked[i];
+          paintPick();
+        };
+      });
+      $('wbImpAll').onclick = function(){ books.forEach(function(_, i){ picked[i] = true; }); paintPick(); };
+      $('wbImpNone').onclick = function(){ books.forEach(function(_, i){ picked[i] = false; }); paintPick(); };
+      $('wbImpCancel').onclick = closeSheet;
+      okBtn.onclick = function(){
+        var target = wbGroupById(g.id);
+        if(!target){ closeSheet(); toast('当前分组已不存在'); return; }
+        if(!target.books) target.books = [];
+        var chosen = [], sum = 0;
+        books.forEach(function(c, i){
+          if(!picked[i]) return;
+          var b = c.book;
+          if(!b) return;
+          b.id = uid();
+          b.on = true;
+          if(!Array.isArray(b.entries)) b.entries = [];
+          target.books.push(b);
+          // 导入即可用：只绑定到当前角色/群
+          wbBindAdd(b.id);
+          chosen.push(b);
+          sum += b.entries.length;
+        });
+        if(!chosen.length){ toast('先勾选要导入的世界书'); return; }
+        wbSave();
+        closeSheet();
+        wbRender();
+        var extra = skipped.length ? ('；另有 '+skipped.length+' 个文件未识别') : '';
+        if(chosen.length===1) toast('已导入「'+(chosen[0].name||'未命名世界书')+'」，共 '+sum+' 条，已绑定到聊天'+extra);
+        else toast('已导入 '+chosen.length+' 本世界书，共 '+sum+' 条，已绑定到聊天'+extra);
+      };
     });
   }
 
@@ -56520,7 +57042,7 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
     var opts = [];
     WORLDGROUPS.forEach(function(g){
       (g.books||[]).forEach(function(b){
-        opts.push('<option value="'+esc(b.id)+'"'+(cur.indexOf(b.id)>=0?' selected':'')+'>'+esc(g.name+' / '+b.name)+'</option>');
+        opts.push('<option value="'+esc(b.id)+'"'+(cur.indexOf(b.id)>=0?' selected':'')+'>'+esc(g.name+' / '+b.name+wbDisabledTag(g,b))+'</option>');
       });
     });
     sel.innerHTML = opts.join('') || '<option value="">（还没有世界书）</option>';
@@ -62149,7 +62671,7 @@ if(pg){pg.classList.toggle('off-dark',isScript);pg.dataset.mode108=isScript?'scr
       return '<button class="opt-it'+(c.person===p[0]?' on':'')+'" type="button" data-offperson="'+p[0]+'">'+esc(p[1])+'</button>'; }).join('');
     var wbOpts=[];
     WORLDGROUPS.forEach(function(g){ (g.books||[]).forEach(function(b){
-      wbOpts.push('<option value="'+esc(b.id)+'"'+(c.worldBooks.indexOf(b.id)>=0?' selected':'')+'>'+esc(g.name+' / '+b.name)+'</option>');
+      wbOpts.push('<option value="'+esc(b.id)+'"'+(c.worldBooks.indexOf(b.id)>=0?' selected':'')+'>'+esc(g.name+' / '+b.name+wbDisabledTag(g,b))+'</option>');
     }); });
     var preOpts=['<option value="">不使用预设</option><option value="chat"'+(c.preset==='chat'?' selected':'')+'>跟随聊天当前预设</option>'];
     Object.keys(PRESET_SCHEMES).forEach(function(k){ preOpts.push('<option value="'+esc(k)+'"'+(c.preset===k?' selected':'')+'>'+esc(k)+'</option>'); });
@@ -74166,6 +74688,10 @@ if(typeof PTS_DEF!=="undefined")tune109(p);}
     }
     return (WALL_STYLES[idx]||WALL_STYLES[0]).v;
   }
+  // 全局锁屏沿用当前桌面壁纸（纯色 / 图案 / 图片都可以），取不到时由锁屏自己的暮色渐变兜底。
+  window.__tobiLockWall=function(){
+    try{ return wallColor(Number(wallLoad().i)||0); }catch(e){ return ''; }
+  };
   function dkIconLoad(){ try{ var j=JSON.parse(localStorage.getItem(DKICON_KEY)||'0'); return Number(j)||0; }catch(e){ return 0; } }
   function beautyLsSet(key,obj,inline){
     try{
@@ -81400,6 +81926,8 @@ $('reset109').onclick=function(){changeDock109('')};
      - 不支持 / 被拒：在按钮与弹窗里如实显示状态。 */
   var NTF_CFG_KEY='tobi.notify.cfg.v1';
   var NTF_SUB_KEY='tobi.notify.sub.v1';
+  var NTF_LOCAL_KEY='tobi.notify.local.v1';
+  var NTF_ERR_KEY='tobi.notify.lastErr.v1';
   var NTF_DEFAULT_WORKER='https://tobi-push.sxfyep.workers.dev';
   var NTF_DEFAULT_VAPID='BNlTNBP2HetX2w-1XMejstcwmdeJUU2HfWnJ5w9yzIGPCJcwSa9Z3_c_-YHxHyFo04W7-PUw57ANLCRIHUA7zRY';
   var __ntfBusy=false;
@@ -81417,6 +81945,60 @@ $('reset109').onclick=function(){changeDock109('')};
     try{ var x=JSON.parse(localStorage.getItem(NTF_SUB_KEY)||'null'); return (x && typeof x==='object' && x.endpoint)?x:null; }catch(e){ return null; }
   }
   function ntfSubSave(x){ try{ if(x) localStorage.setItem(NTF_SUB_KEY, JSON.stringify(x)); else localStorage.removeItem(NTF_SUB_KEY); }catch(e){} }
+  function ntfLocalLoad(){ try{ return localStorage.getItem(NTF_LOCAL_KEY)==='1'; }catch(e){ return false; } }
+  function ntfLocalSave(on){ try{ if(on) localStorage.setItem(NTF_LOCAL_KEY,'1'); else localStorage.removeItem(NTF_LOCAL_KEY); }catch(e){} }
+  function ntfErrLoad(){
+    try{ var x=JSON.parse(localStorage.getItem(NTF_ERR_KEY)||'null'); return (x && typeof x==='object' && x.message)?x:null; }catch(e){ return null; }
+  }
+  function ntfErrSave(message,detail){
+    try{
+      if(message) localStorage.setItem(NTF_ERR_KEY, JSON.stringify({message:String(message).slice(0,180),detail:String(detail||'').slice(0,160),at:Date.now()}));
+      else localStorage.removeItem(NTF_ERR_KEY);
+    }catch(e){}
+  }
+  function ntfStageError(stage,e){
+    var err=(e && e.message) ? e : new Error(String(e||'未知错误'));
+    if(!err.stage) err.stage=stage;
+    return err;
+  }
+  // 把底层英文错误翻译成能看懂的原因；开启失败时会保存在本机并显示在卡片里。
+  function ntfFriendlyErr(err){
+    var raw=String((err&&err.message)||err||'未知错误');
+    var stage=(err&&err.stage)||'';
+    if(!stage){
+      if(/push service error/i.test(raw)) stage='subscribe';
+      else if(/serviceworker|sw\.js|mime type|script resource|redirect/i.test(raw)) stage='sw';
+      else if(/timeout|timed out/i.test(raw)) stage='server';
+      else if(/failed to fetch|networkerror|load failed|fetch failed/i.test(raw)) stage='server';
+    }
+    if(stage==='sw') return 'Service Worker 注册失败或超时（请确认 sw.js 与页面同目录部署）';
+    if(stage==='subscribe'){
+      if(/push service error|registration failed/i.test(raw)) return '浏览器的推送服务不可用（部分安卓机无法连接 Google 服务）';
+      if(/timeout|timed out/i.test(raw)) return '浏览器推送订阅超时（推送服务可能不可用）';
+      if(/notallowed|permission|denied/i.test(raw)) return '通知权限被拒绝';
+      if(/vapid|applicationserverkey|application server key/i.test(raw)) return 'VAPID 公钥无效';
+      return '浏览器推送订阅失败：'+raw;
+    }
+    if(stage==='server'){
+      if(/timeout|timed out/i.test(raw)) return '连接推送服务器超时（主屏幕 PWA 常见于默认 workers.dev 地址不可达）';
+      if(/failed to fetch|networkerror|load failed|fetch failed/i.test(raw)) return '无法连接推送服务器（网络不可达或被跨域拦截）';
+      if(/推送服务没有接受订阅|HTTP \d+/i.test(raw)) return '推送服务器没有接受订阅（'+raw+'）';
+      return '推送服务器返回错误：'+raw;
+    }
+    if(/未配置 VAPID/i.test(raw)) return '未配置 VAPID 公钥';
+    return raw.slice(0,120);
+  }
+  function ntfDiagText(){
+    var a=[];
+    try{ a.push('页面 '+location.protocol+'//'+(location.host||'')); }catch(e){}
+    a.push('通知 '+(ntfPermission()==='granted'?'已允许':ntfPermission()==='denied'?'已拒绝':ntfPermission()==='default'?'未允许':'不支持'));
+    a.push('Service Worker '+(('serviceWorker' in navigator)?'支持':'不支持'));
+    a.push('Push '+(typeof window.PushManager!=='undefined'?'支持':'不支持'));
+    if(ntfIsIOS()) a.push('主屏幕模式 '+(ntfIsStandalone()?'是':'否'));
+    var le=ntfErrLoad();
+    if(le && ntfLocalLoad()) a.push('上次远程失败 '+(le.message||'')+(le.detail && le.detail!==le.message?'（'+le.detail+'）':''));
+    return a.join(' · ');
+  }
   function ntfIsIOS(){
     try{
       var ua=navigator.userAgent||'';
@@ -81463,21 +82045,29 @@ $('reset109').onclick=function(){changeDock109('')};
       return {key:'ios', label:'未开启', sub:false, perm:perm, ios:ios, standalone:standalone,
         note:'请先添加到主屏幕并从桌面图标打开后再开启'};
     }
-    if(perm==='granted' && sub){
+    if(perm==='granted' && sub && sub.confirmed!==false){
       return {key:'on', label:'已开启', sub:true, perm:perm, ios:ios, standalone:standalone,
         note:'新消息提醒已开启：已订阅网页推送，有新消息会推到这台设备。'};
+    }
+    if(perm==='granted' && ntfLocalLoad()){
+      var le=ntfErrLoad();
+      return {key:'local', label:'已开启 · 仅本机', sub:false, perm:perm, ios:ios, standalone:standalone,
+        note:'本机提醒已开启：App 打开或在后台存活时能收到通知，完全关闭后收不到。远程推送未开启'+(le?'：'+le.message:'。')+'。需要远程推送时，可检查推送服务地址后点「重试远程推送」。'};
     }
     var note='还没有开启新消息提醒。点「开启提醒」后才会向浏览器申请通知权限，页面加载不会自动申请。';
     if(perm==='denied') note='通知权限已被拒绝。请到浏览器 / 系统的网站设置里允许通知，再回来点「开启提醒」。';
     return {key:'off', label:'未开启', sub:false, perm:perm, ios:ios, standalone:standalone, note:note};
   }
-  function ntfPillClass(key){ return key==='on'?'on':(key==='unsupported'?'no':'off'); }
+  function ntfPillClass(key){ return (key==='on'||key==='local')?'on':(key==='unsupported'?'no':'off'); }
   function ntfEntryHTML(entry){
     var st=ntfState();
     var h='<span class="ntf-entry'+(__ntfBusy?' ntf-busy':'')+'" data-ntf-entry="'+esc(entry||'')+'">'+
       '<span class="ntf-pill '+ntfPillClass(st.key)+'" data-ntf-state>'+esc(st.label)+'</span>';
     if(st.key==='on'){
       h+='<button class="btn ghost ntf-mini" type="button" data-ntf-disable="'+esc(entry||'')+'"'+(__ntfBusy?' disabled':'')+'>关闭提醒</button>';
+    }else if(st.key==='local'){
+      h+='<button class="btn primary ntf-mini" type="button" data-ntf-enable="'+esc(entry||'')+'"'+(__ntfBusy?' disabled':'')+'>'+(__ntfBusy?'处理中…':'重试推送')+'</button>'+
+        '<button class="btn ghost ntf-mini" type="button" data-ntf-disable="'+esc(entry||'')+'"'+(__ntfBusy?' disabled':'')+'>关闭提醒</button>';
     }else if(st.key==='unsupported'){
       // 当前设备不支持：只显示状态胶囊
     }else{
@@ -81492,12 +82082,15 @@ $('reset109').onclick=function(){changeDock109('')};
     var h='<div class="ntf-card'+(busy?' ntf-busy':'')+'" data-ntf-card="'+esc(entry||'')+'">'+
       '<div class="ntf-hd">'+
         '<span class="ntf-bell '+ntfPillClass(st.key)+'">'+uiIcon('bell',22)+'</span>'+
-        '<span class="ntf-hd-tx"><b>新消息提醒</b><small class="'+(st.key==='on'?'on':'')+'" data-ntf-state>'+esc(st.label)+'</small></span>'+
+        '<span class="ntf-hd-tx"><b>新消息提醒</b><small class="'+((st.key==='on'||st.key==='local')?'on':'')+'" data-ntf-state>'+esc(st.label)+'</small></span>'+
       '</div>'+
       '<p class="ntf-note" data-ntf-note>'+esc(busy?'正在处理，请稍候…':st.note)+'</p>'+
       '<div class="ntf-acts">';
     if(st.key==='on'){
       h+='<button class="btn ghost" type="button" data-ntf-disable="'+esc(entry||'')+'"'+(busy?' disabled':'')+'>关闭提醒</button>';
+    }else if(st.key==='local'){
+      h+='<button class="btn primary" type="button" data-ntf-enable="'+esc(entry||'')+'"'+(busy?' disabled':'')+'>'+(busy?'处理中…':'重试远程推送')+'</button>'+
+        '<button class="btn ghost" type="button" data-ntf-disable="'+esc(entry||'')+'"'+(busy?' disabled':'')+'>关闭提醒</button>';
     }else if(st.key==='unsupported'){
       h+='<button class="btn primary" type="button" disabled>当前设备不支持</button>';
     }else{
@@ -81523,6 +82116,9 @@ $('reset109').onclick=function(){changeDock109('')};
         var p=ntfPermission();
         el.textContent = p==='unsupported' ? '当前浏览器不支持' : (p==='granted' ? '已允许' : (p==='denied' ? '已拒绝' : '未允许'));
       });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ntf-diag]'), function(el){
+        el.textContent = ntfDiagText();
+      });
     }catch(e){}
   }
   function ntfWithTimeout(p, ms){
@@ -81538,7 +82134,11 @@ $('reset109').onclick=function(){changeDock109('')};
   // 只读检查当前订阅状态（不会申请权限）：弹窗 / 设置页打开时调用
   function ntfSyncState(){
     if(!ntfSupported()){ ntfRefreshUI(); return Promise.resolve(); }
-    if(ntfPermission()!=='granted'){ if(ntfSubLoad()) ntfSubSave(null); ntfRefreshUI(); return Promise.resolve(); }
+    if(ntfPermission()!=='granted'){
+      if(ntfSubLoad()) ntfSubSave(null);
+      ntfLocalSave(false); ntfErrSave('');
+      ntfRefreshUI(); return Promise.resolve();
+    }
     return ntfGetReg().then(function(reg){
       if(!reg||!reg.pushManager){if(ntfSubLoad())ntfSubSave(null);ntfRefreshUI();return}
       return reg.pushManager.getSubscription().then(function(sub){
@@ -81546,7 +82146,7 @@ $('reset109').onclick=function(){changeDock109('')};
         if(sub){
           if(!old||old.endpoint!==sub.endpoint||old.origin!==location.origin){
             var j=null; try{ j=sub.toJSON?sub.toJSON():{endpoint:sub.endpoint}; }catch(e){}
-            ntfSubSave({endpoint:sub.endpoint,worker:(old&&old.worker)||ntfCfg().worker,origin:location.origin,ts:(old&&old.ts)||Date.now(),entry:(old&&old.entry)||''});
+            ntfSubSave({endpoint:sub.endpoint,worker:(old&&old.worker)||ntfCfg().worker,origin:location.origin,ts:(old&&old.ts)||Date.now(),entry:(old&&old.entry)||'',confirmed:false});
           }
         }else if(old){ ntfSubSave(null); }
         ntfRefreshUI();
@@ -81590,18 +82190,23 @@ $('reset109').onclick=function(){changeDock109('')};
     if(!cfg.vapid) return Promise.reject(new Error('未配置 VAPID 公钥'));
     if(!navigator.serviceWorker || !navigator.serviceWorker.register) return Promise.reject(new Error('当前环境不支持 Service Worker'));
     return ntfWithTimeout(navigator.serviceWorker.register('./sw.js', {scope:'./'}), 12000).then(function(reg){
-      return reg.pushManager.getSubscription().then(function(existing){
+      if(!reg || !reg.pushManager) throw ntfStageError('sw', new Error('Service Worker 没有推送能力'));
+      return ntfWithTimeout(reg.pushManager.getSubscription().then(function(existing){
         if(existing) return existing;
         var appKey=ntfUrlB64ToU8(cfg.vapid);
         return reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:appKey});
-      });
+      }), 15000).catch(function(e){ throw ntfStageError('subscribe', e); });
+    }, function(e){
+      throw ntfStageError('sw', e);
     }).then(function(sub){
       var j=null; try{ j=sub.toJSON?sub.toJSON():{endpoint:sub.endpoint}; }catch(e){ j={endpoint:sub.endpoint}; }
       var payload={subscription:j,ua:navigator.userAgent||'',entry:entry||'',ts:Date.now(),origin:location.origin,url:new URL('./',location.href).href};
       return ntfFetchJson(cfg.worker+'/subscribe', payload).then(function(res){
-        if(!res || !res.ok) throw new Error((res&&res.error)||'推送服务没有接受订阅');
-        ntfSubSave({endpoint:j.endpoint,worker:cfg.worker,origin:location.origin,ts:Date.now(),entry:entry||''});
+        if(!res || !res.ok) throw ntfStageError('server', new Error((res&&res.error)||'推送服务没有接受订阅'));
+        ntfSubSave({endpoint:j.endpoint,worker:cfg.worker,origin:location.origin,ts:Date.now(),entry:entry||'',confirmed:true});
         return true;
+      }, function(e){
+        throw ntfStageError('server', e);
       });
     });
   }
@@ -81621,26 +82226,32 @@ $('reset109').onclick=function(){changeDock109('')};
     ntfRefreshUI();
     return permP.then(function(perm){
       if(perm!=='granted'){
-        __ntfBusy=false; ntfRefreshUI();
+        __ntfBusy=false; ntfLocalSave(false); ntfErrSave(''); ntfRefreshUI();
         toast(perm==='denied'?'通知权限被拒绝，请在浏览器设置里允许通知':'没有获得通知权限');
         return;
       }
       return ntfSubscribeRemote(entry).then(function(){
-        __ntfBusy=false; ntfRefreshUI();
+        __ntfBusy=false; ntfLocalSave(false); ntfErrSave(''); ntfRefreshUI();
         ntfKeepAliveSync(true);
         toast('提醒已开启，新消息会推送到这台设备');
       }, function(err){
-        __ntfBusy=false; ntfRefreshUI();
-        toast('开启提醒失败：'+String((err&&err.message)||err).slice(0,60));
+        __ntfBusy=false;
+        var why=ntfFriendlyErr(err), raw=String((err&&err.message)||err||'');
+        ntfErrSave(why,raw);
+        ntfLocalSave(true);
+        ntfRefreshUI();
+        ntfKeepAliveSync(true);
+        toast('已开启本机提醒；远程推送未开启：'+why);
       });
     }, function(err){
-      __ntfBusy=false; ntfRefreshUI();
+      __ntfBusy=false; ntfLocalSave(false); ntfErrSave(''); ntfRefreshUI();
       toast('申请通知权限失败：'+String((err&&err.message)||err).slice(0,50));
     });
   }
   function ntfDisable(entry){
     if(__ntfBusy) return Promise.resolve();
     __ntfBusy=true; ntfRefreshUI();
+    ntfLocalSave(false); ntfErrSave('');
     var cfg=ntfCfg();
     var old=ntfSubLoad();
     var endpoint=(old&&old.endpoint)||'';
@@ -81721,7 +82332,7 @@ $('reset109').onclick=function(){changeDock109('')};
 
   function ntfOpenSheet(entry){
     openSheet('<h3>通知与提醒</h3>'+
-      '<p class="hint">只有你点「开启提醒」时才会向浏览器申请通知权限；页面加载不会自动申请。</p>'+
+      '<p class="hint">只有你点「开启提醒」时才会向浏览器申请通知权限；页面加载不会自动申请。远程推送连不上时会改为本机提醒。</p>'+
       ntfCardHTML(entry||'popup')+
       '<div class="set-note" style="margin:2px 4px 8px">iOS 需要先「添加到主屏幕」再从桌面图标打开；开启后会注册 Service Worker，并用 VAPID 公钥订阅网页推送。</div>');
     ntfSyncState();
@@ -81749,7 +82360,8 @@ $('reset109').onclick=function(){changeDock109('')};
       return;
     }
   }, true);
-  window.__tobiNotify={ state:ntfState, enable:ntfEnable, disable:ntfDisable, sheet:ntfOpenSheet, refresh:ntfRefreshUI, sync:ntfSyncState };
+  window.__tobiNotify={ state:ntfState, enable:ntfEnable, disable:ntfDisable, sheet:ntfOpenSheet, refresh:ntfRefreshUI, sync:ntfSyncState,
+    _test:{ friendly:ntfFriendlyErr, diag:ntfDiagText, notify:ntfSystemNotify, localOn:ntfLocalLoad, lastErr:ntfErrLoad } };
   try{ window.__tobiNotifyPerm=ntfPermission(); }catch(e){}
 
   /* ================= 整体设置中心 ================= */
@@ -81779,6 +82391,7 @@ $('reset109').onclick=function(){changeDock109('')};
     testNotify:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
     floatConsole:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>',
     statusBar:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h3M6 14h6M17 10h1M17 14h1"/>',
+    lock:'<rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/>',
     backup:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', 
 usage:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
     globalBeauty:'<path d="M12 3a9 9 0 1 0 0 18h1.6a2.4 2.4 0 0 0 0-4.8H12a2 2 0 0 1 0-4h4.4A4.6 4.6 0 0 0 21 7.6C21 5 16.9 3 12 3z"/><circle cx="7.6" cy="10.6" r="1"/><circle cx="12" cy="7.6" r="1"/><circle cx="16" cy="9.9" r="1"/>',
@@ -81805,7 +82418,7 @@ usage:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
       {k:'regex',n:'正则管线',sub:'自定义查找替换，控制解析与显示'},
       {k:'albumSet',n:'相册',sub:'新建角色自动建相册 · 拍照自动存相册'}
     ]},
-    {t:'显示与控制',en:'Display',items:[      {k:'statusBar',n:'显示状态栏',sub:'模仿 iOS 顶部状态栏'},      {k:'floatConsole',n:'悬浮控制台',sub:'桌面悬浮球与快捷环'},]},    {t:'系统行为',en:'System',items:[
+    {t:'显示与控制',en:'Display',items:[      {k:'statusBar',n:'显示状态栏',sub:'模仿 iOS 顶部状态栏'},      {k:'lock',n:'锁屏',sub:'可选密码 · 自定义壁纸与通知横幅'},      {k:'floatConsole',n:'悬浮控制台',sub:'桌面悬浮球与快捷环'},]},    {t:'系统行为',en:'System',items:[
       {k:'notifyRemind',n:'通知与提醒',sub:'新消息提醒权限与网页推送（手动开启）'},
       {k:'keepAlive',n:'后台保活',sub:'关闭页面后后台是否活跃（含 5 秒弹出测试）'},
 
@@ -81959,7 +82572,7 @@ if(window.usage103View)window.usage103View();
 
   var SET_TITLES={apiPreset:'API 预设',subApi:'副 API',memApi:'记忆整理模型',imgApi:'图像生成 API',albumSet:'相册',visionApi:'识图 API',voiceApi:'语音 API',keepAlive:'后台保活',notifyRemind:'通知与提醒',
     tokenLimit:'Token 限制',regex:'正则管线',
-    testNotify:'5 秒后弹出',floatConsole:'悬浮控制台',statusBar:'显示状态栏',backup:'备份导入与导出',apiLog:'观察日志',
+    testNotify:'5 秒后弹出',floatConsole:'悬浮控制台',statusBar:'显示状态栏',lock:'锁屏',backup:'备份导入与导出',apiLog:'观察日志',
     about:'关于与更新',legal:'用户协议与隐私说明'};
 
   function openSetView(k){
@@ -81969,7 +82582,7 @@ if(window.usage103View)window.usage103View();
     var fn={apiPreset:setViewApiPreset,subApi:setViewSubApi,memApi:setViewMemApi,imgApi:function(){setViewApiForm('imgApi');},visionApi:function(){setViewApiForm('visionApi');},
       albumSet:setViewAlbumSet,voiceApi:setViewVoiceApi,
       tokenLimit:setViewTokenLimit,regex:setViewRegex,
-      keepAlive:setViewKeepAlive,notifyRemind:setViewNotifyRemind,testNotify:setViewTestNotify,floatConsole:setViewFloatConsole,statusBar:setViewStatusBar,
+      keepAlive:setViewKeepAlive,notifyRemind:setViewNotifyRemind,testNotify:setViewTestNotify,floatConsole:setViewFloatConsole,statusBar:setViewStatusBar,lock:setViewLock,
       backup:setViewBackup,apiLog:setViewApiLog,about:setViewAbout,legal:setViewLegal}[k];
     if(fn) fn();
     // v1.1.211：子视图从顶部开始显示，避免继承设置首页/上一页的滚动位置（如「关于与更新」直接停在历史版本）
@@ -83768,7 +84381,8 @@ if(window.usage103View)window.usage103View();
     var body=$('setBody'); if(!body) return;
     var cfg=ntfCfg();
     body.innerHTML='<div class="set-sub">'+
-      '<div class="set-note">新消息提醒只在你点「开启提醒」时向浏览器申请通知权限，页面加载不会自动弹权限框；不想开随时可以关闭并取消订阅。</div>'+
+      '<div class="set-note">新消息提醒只在你点「开启提醒」时向浏览器申请通知权限，页面加载不会自动弹权限框。远程推送（浏览器推送订阅 + 推送服务器）连不上时，会自动改为本机提醒：App 打开或后台存活时能收到通知，完全关闭后收不到。</div>'+
+      '<div class="set-note" data-ntf-diag>'+esc(ntfDiagText())+'</div>'+
       ntfCardHTML('settings')+
       dsec('订阅配置','Push')+
       '<div class="set-card">'+
@@ -83776,7 +84390,7 @@ if(window.usage103View)window.usage103View();
         '<div class="set-fld"><label>VAPID 公钥</label><input id="ntfCfgVapid" type="text" value="'+esc(cfg.vapid)+'" placeholder="BN..." autocapitalize="off" spellcheck="false"></div>'+
         '<div class="set-actions"><button class="btn primary" id="ntfCfgSave" type="button">保存推送配置</button></div>'+
       '</div>'+
-      '<div class="set-note">默认已内置推送服务地址与 VAPID 公钥；要用自己部署的 Cloudflare Worker，把地址和公钥换成自己的即可（源码见项目内 tobi-push-worker）。</div>'+
+      '<div class="set-note">默认已内置推送服务地址与 VAPID 公钥；默认地址位于 workers.dev，在部分网络可能无法访问，开启时若提示「连接推送服务器超时」，请换用自己的 Cloudflare Worker 地址和对应 VAPID 公钥（源码见项目内 tobi-push-worker）。</div>'+
       '</div>';
     var sv=$('ntfCfgSave');
     if(sv) sv.onclick=function(){
@@ -83895,6 +84509,136 @@ if(window.usage103View)window.usage103View();
     var p=$('sbPrevTime'); if(p){ var d=new Date(); function q(n){return n<10?'0'+n:''+n;} p.textContent=q(d.getHours())+':'+q(d.getMinutes()); }
     var sw=body.querySelector('[data-sys="statusBar"]');
     if(sw) sw.onclick=function(){ var o=sysSettings(); o.statusBar=!o.statusBar; sysSetSave(o); applyStatusBar(); sw.classList.toggle('on',o.statusBar); toast(o.statusBar?'状态栏已开启':'状态栏已关闭'); };
+  }
+  /* —— 全局锁屏：启动/后台自动锁、iOS 风格横幅、可选数字密码 —— */
+  function setViewLock(){
+    var body=$('setBody'); if(!body) return;
+    var L=window.TobiLock;
+    if(!L){ body.innerHTML='<div class="set-note">锁屏模块还没有加载完成，请退出设置再重新进入。</div>'; return; }
+    var c=L.getConfig();
+    var pwState=c.passLen>=4?('已设置 '+c.passLen+' 位数字密码 · 锁屏时需要输入密码解锁'):'未设置密码 · 锁屏时向上滑动，或轻点底部提示即可解锁';
+    function swRow(key,label,sub){
+      var on=!!c[key];
+      return '<div class="set-togrow"><span class="l">'+esc(label)+
+        '<span style="display:block;margin-top:3px;font-size:11px;color:var(--ink-soft);font-weight:400;line-height:1.45;text-align:left">'+esc(sub)+'</span></span>'+
+        '<button type="button" class="sw'+(on?' on':'')+'" data-lksw="'+key+'" role="switch" aria-checked="'+(on?'true':'false')+'" aria-label="'+esc(label)+'"><i></i></button></div>';
+    }
+    body.innerHTML='<div class="set-sub lk-set">'+
+      '<div class="set-note">锁屏会盖住整个 Tobi（桌面、聊天与各个应用页），不是角色手机里的锁屏页。没有密码时可直接滑动解锁；密码只保存在本机，不会上传。</div>'+
+      '<div class="set-actions" style="margin-top:2px"><button class="btn primary" id="lkNowBtn" type="button" style="flex:1">立即锁屏</button></div>'+
+      dsec('锁屏壁纸','Wallpaper')+
+      '<div class="set-card">'+
+        '<div class="set-fld"><label>当前壁纸</label>'+
+          '<div class="lk-wallprev" id="lkWallPrev" role="img" aria-label="锁屏壁纸预览"></div>'+
+          '<div class="lk-wallstate" id="lkWallState">'+(c.bgImage?'使用自定义图片':'跟随桌面壁纸')+'</div>'+
+          '<div class="set-actions" style="margin:10px 0 0">'+
+            '<button class="btn primary" id="lkWallPick" type="button">'+(c.bgImage?'更换图片':'选择图片')+'</button>'+
+            (c.bgImage?'<button class="btn ghost" id="lkWallClear" type="button">跟随桌面壁纸</button>':'')+
+          '</div>'+
+          '<input id="lkWallFile" type="file" accept="image/*" hidden>'+
+          '<div class="set-note" style="margin:9px 0 0">不选择时跟随当前桌面壁纸。自定义图片会自动压缩（长边约 1600px）并只保存在本机；它不随桌面壁纸一起换，也不会在换设备、清缓存或导入备份后恢复。</div>'+
+        '</div>'+
+      '</div>'+
+      dsec('锁屏方式','Lock')+
+      '<div class="set-card">'+
+        swRow('onLaunch','启动时显示锁屏','每次打开 Tobi、进入桌面时先显示锁屏')+
+        swRow('autoAway','切到后台时自动锁屏','离开页面后回来，会先看到锁屏')+
+      '</div>'+
+      dsec('锁屏横幅','Banner')+
+      '<div class="set-card">'+
+        swRow('showBanner','显示锁屏横幅','模仿 iOS 通知的毛玻璃卡片，最多显示最近 2 条通知')+
+        swRow('preferMsg','显示真实通知','显示聊天消息、时空邮局、朋友圈等内容更新；关闭后只显示下面的自定义文字')+
+        '<div class="set-fld"><label>自定义 / 备用横幅文字</label>'+
+          '<input class="si" id="lkBannerText" type="text" maxlength="60" autocomplete="off" value="'+esc(c.bannerText)+'">'+
+          '<button class="btn ghost lk-mini" id="lkSaveBanner" type="button">保存文字</button>'+
+        '</div>'+
+      '</div>'+
+      dsec('密码保护（可选）','Passcode')+
+      '<div class="set-card">'+
+        '<div class="set-fld"><label>当前状态</label><div class="lk-pwstate" id="lkPwState">'+esc(pwState)+'</div></div>'+
+        '<div class="set-fld"><label>'+(c.passLen>=4?'设置新密码（留空则不修改）':'设置数字密码')+'</label>'+
+          '<input class="si" id="lkPin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" placeholder="4–8 位数字" aria-label="新锁屏密码">'+
+          '<input class="si" id="lkPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" placeholder="再次输入密码" aria-label="再次输入新锁屏密码">'+
+          '<div class="set-actions" style="margin:12px 0 0">'+
+            '<button class="btn primary" id="lkPinSave" type="button">'+(c.passLen>=4?'修改密码':'设置密码')+'</button>'+
+            (c.passLen>=4?'<button class="btn ghost" id="lkPinClear" type="button" style="color:#b4485a">移除密码</button>':'')+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="set-hint">锁屏密码是本地隐私锁，不是账号登录安全锁。密码不会上传、不会跨设备同步，也不会随备份迁移；忘记密码无法找回，只能清除本机站点数据（会同时删除本机聊天、角色和设置）。</div>'+
+    '</div>';
+    var now=$('lkNowBtn');
+    if(now) now.onclick=function(){
+      if(!L.lock()) toast('当前页面暂时无法显示锁屏');
+    };
+    var wallPrev=$('lkWallPrev');
+    if(wallPrev) wallPrev.style.background=L.wallpaperStyle()||'';
+    var wallPick=$('lkWallPick'), wallFile=$('lkWallFile');
+    var wallPickLabel=wallPick?String(wallPick.textContent||'选择图片'):'选择图片';
+    if(wallPick && wallFile) wallPick.onclick=function(){ wallFile.value=''; wallFile.click(); };
+    if(wallFile) wallFile.onchange=function(){
+      var f=this.files&&this.files[0]; this.value='';
+      if(!f) return;
+      var btn=$('lkWallPick'); if(btn){ btn.disabled=true; btn.textContent='正在处理…'; }
+      L.setWallpaperFile(f).then(function(res){
+        if(!res||!res.ok){
+          toast((res&&res.error)||'锁屏壁纸保存失败');
+          if(btn){ btn.disabled=false; btn.textContent=wallPickLabel; }
+          return;
+        }
+        toast('锁屏壁纸已更换；点「立即锁屏」可以预览');
+        if(SET_VIEW==='lock') setViewLock();
+      }).catch(function(err){
+        toast(String((err&&err.message)||err||'图片处理失败'));
+        if(btn){ btn.disabled=false; btn.textContent=wallPickLabel; }
+      });
+    };
+    var wallClear=$('lkWallClear');
+    if(wallClear) wallClear.onclick=function(){
+      var res=L.clearWallpaper();
+      if(!res||!res.ok){ toast((res&&res.error)||'恢复失败'); return; }
+      toast('已恢复跟随桌面壁纸');
+      setViewLock();
+    };
+    Array.prototype.forEach.call(body.querySelectorAll('[data-lksw]'), function(btn){
+      btn.onclick=function(){
+        var key=btn.getAttribute('data-lksw');
+        var cur=!!L.getConfig()[key], next=!cur, patch={}; patch[key]=next;
+        var saved=L.update(patch);
+        if(!saved){ toast('保存失败，请检查本机存储空间'); return; }
+        btn.classList.toggle('on',next);
+        btn.setAttribute('aria-checked',next?'true':'false');
+        var names={onLaunch:'启动时显示锁屏',autoAway:'切到后台时自动锁屏',showBanner:'锁屏横幅',preferMsg:'显示真实通知'};
+        toast((names[key]||'锁屏设置')+(next?'已开启':'已关闭'));
+      };
+    });
+    var saveBanner=$('lkSaveBanner');
+    if(saveBanner) saveBanner.onclick=function(){
+      var el=$('lkBannerText'), v=el?String(el.value||'').replace(/\r?\n/g,' ').trim():'';
+      if(!v){ toast('请先填写横幅文字'); if(el) el.focus(); return; }
+      var saved=L.update({bannerText:v});
+      if(!saved){ toast('保存失败，请检查本机存储空间'); return; }
+      toast('锁屏横幅文字已保存');
+    };
+    var pinSave=$('lkPinSave');
+    if(pinSave) pinSave.onclick=function(){
+      var a=($('lkPin1')&&$('lkPin1').value)||'', b=($('lkPin2')&&$('lkPin2').value)||'';
+      if(!a){ toast(L.hasPassword()?'留空表示不修改；要移除密码请点「移除密码」':'请先输入 4–8 位数字密码'); return; }
+      if(!/^\d{4,8}$/.test(a)){ toast('密码必须是 4–8 位数字'); return; }
+      if(a!==b){ toast('两次输入的密码不一致'); return; }
+      var res=L.setPassword(a);
+      if(!res||!res.ok){ toast((res&&res.error)||'保存失败'); return; }
+      toast('锁屏密码已保存（'+a.length+' 位）');
+      setViewLock();
+    };
+    var pinClear=$('lkPinClear');
+    if(pinClear) pinClear.onclick=function(){
+      if(!confirm('确认移除锁屏密码？移除后，锁屏时无需密码即可滑动解锁。')) return;
+      var res=L.clearPassword();
+      if(!res||!res.ok){ toast((res&&res.error)||'移除失败'); return; }
+      toast('已移除锁屏密码');
+      setViewLock();
+    };
   }
   function setViewFloatConsole(){
     var body=$('setBody'); if(!body) return;
@@ -85292,6 +86036,9 @@ $('bkFile').onchange=function(){var f=this.files[0];this.value='';if(f)importCho
             (ar.match(/@media:[^"\\]+/g)||[]).forEach(function(k){ keep[k]=1; });
             var hr=localStorage.getItem(CAM_HIST_KEY)||'';
             (hr.match(/@media:[^"\\]+/g)||[]).forEach(function(k){ keep[k]=1; });
+            // 锁屏自定义壁纸也走媒体库；清理缓存时保留当前锁屏正在用的那张。
+            var lr=localStorage.getItem('tobi.lock.v1')||'';
+            (lr.match(/@media:[^"\\]+/g)||[]).forEach(function(k){ keep[k]=1; });
           }catch(e){}
           n+=Media.purge('@media:', keep);
         }catch(e){}
@@ -85426,7 +86173,7 @@ $('bkFile').onchange=function(){var f=this.files[0];this.value='';if(f)importCho
     }catch(e){toast('导出失败：'+e.message);}
     finally{backupBuilding170=false;if(button)button.disabled=false;if(progress)progress.style.display='none';}
   }
-window.backup103=setBackupExport;function isLocalAuthKey(k){return k==='tobi.settings.fallback108'||k===NTF_SUB_KEY||/^tobi\.(?:usage|license|device|login|logout|auth|local\.accounts)\./.test(k);}
+window.backup103=setBackupExport;function isLocalAuthKey(k){return k==='tobi.settings.fallback108'||k===NTF_SUB_KEY||/^tobi\.(?:usage|license|device|login|logout|auth|local\.accounts|lock)\./.test(k);}
   var importing99=false;
   async function restoreBackup99(obj){
     var d=obj&&obj.data,m=obj&&obj.media;
@@ -99785,7 +100532,7 @@ var all=visibleRoles101();
     var wbOpts=[];
     WORLDGROUPS.forEach(function(g){
       (g.books||[]).forEach(function(b){
-        wbOpts.push('<option value="'+esc(b.id)+'"'+(c.books.indexOf(b.id)>=0?' selected':'')+'>'+esc(g.name+' / '+b.name)+'</option>');
+        wbOpts.push('<option value="'+esc(b.id)+'"'+(c.books.indexOf(b.id)>=0?' selected':'')+'>'+esc(g.name+' / '+b.name+wbDisabledTag(g,b))+'</option>');
       });
     });
     openSheet('<h3>日程设置</h3>'+
@@ -100420,42 +101167,170 @@ var all=visibleRoles101();
       p.id=m.id;p.trigger=last.id;p.at=Number(m.card.at)||Number(m.ts)||0;
       return p;
     };
-    function answer119(txt, distinguish){
-      var t=String(txt||'').replace(/「[^」]*」|『[^』]*』|“[^”]*”|"[^"]*"/g,'').replace(/[ \t\r]/g,'');
-      var yes=false, unsure=false, no=false, conditional=false;
-      if(/不愿意|不同意|不接受|不答应|不想(?:开|绑|加入)|先不开|还没同意|没有同意|再考虑|以后再说|等一等|先等等|再想想|暂时不开|开玩笑|反悔/.test(t)) unsure=true;
-      (t.match(/[^。！!？?；;，,：:\n]+[。！!？?；;，,：:]?/g)||[]).forEach(function(s){
-        s=s.trim(); if(!s) return;
-        if(/^(?:如果|要是|假如|倘若|除非)/.test(s)&&(!yes||/开通|绑定|加入|答应|才/.test(s))) conditional=true;
-        if(/^(?:我)?(?:已经|刚刚|刚)?(?:点开|点击|点了|按了|点)?确认了[呀啦哦啊。！!，,～~]*$/.test(s)) yes=true;
-        if(/[?？]$/.test(s)) return;
-        if(/^(?:那|好啊|嗯)?(?:我(?:当然|已经|早就|也|很|非常|真的)?|当然)?(?:同意了?|愿意|答应了?|接受了?|点了同意|点击了接受|已经接受了?)(?:你(?:的)?|这(?:个|份|次)|你的这份)?(?:情侣空间的?)?(?:邀请|申请)?(?:了|啦|呀|啊|哦|吧|呢|哟|嘛|好啦)*[。！!，,；;～~.…]*$/.test(s)||
-           /^(?:那就|那我们就|我们|咱们|我跟你|我和你|我愿意和你)?(?:一起)?(?:开通|开启|绑定|开)(?:这个|我们的|属于我们的)?(?:情侣空间|我们之间|空间)?(?:吧|啦|呀|啊|了)+[。！!，,；;～~.…]*$/.test(s)) yes=true;
-        if(/^(?:(?:其实|但是|但|不过|抱歉|对不起)[，,：:]?)*(?:我(?:真的|现在|暂时|还是|还|可能|也|并)?|暂时|现在)?(?:不太愿意|不愿意|不同意|不接受|不答应|不行|没准备好|不想(?:开通|加入|绑定)|先不(?:开通|加入|绑定)|拒绝(?:邀请)?)(?:[。！!，,；;\s]|这个|情侣|我们的|你的邀请|$)/.test(s)) no=true;
-        if(/^(?:但|不过|我|先|还是|让我)*(?:再?想想|考虑一下|再看看|先等等|没收到|没看到|请重发|等我想|需要考虑|还没想好)/.test(s)) unsure=true;
-        if(/^(?:(?:嗯|好|当然|是的)[，,！!。]+)?(?:我(?:当然|真的|很|非常|也)?|当然)?(?:愿意|同意|答应了|乐意|接受(?:你的|这份|这个)?邀请|一起开通吧|绑定吧|加入吧)(?:[呀啊啦哦]?(?:[。！!，,；;～~]|$)|(?:和你|跟你)?(?:一起)?(?:开通|加入|绑定|建|开)(?:这个|情侣|我们|吧|[。！!]|$))/.test(s)||
-           /^(?:好[呀啊哇的啦哦]?|可以[呀啊啦哦]?|当然可以)(?:[。！!，,～~]|$)/.test(s)) yes=true;
+    function usInviteNorm166(v){
+      return String(v==null?'':v)
+        .replace(/\[{1,2}\s*US_INVITE[^\]\n]*\]{1,2}|【\s*US_INVITE[^】\n]*】/gi,' ')
+        .replace(/[「」『』“”"]/g,'')
+        .replace(/[*_`]/g,'')
+        .replace(/[\u200b-\u200d\ufeff]/g,'')
+        .replace(/^[^\n：:。！？!?，,]{1,16}[：:]\s*/gm,'')
+        .replace(/[ \t\r]+/g,' ')
+        .replace(/\n{2,}/g,'\n')
+        .trim();
+    }
+    function usInviteDetailHold166(c){
+      return /(?:名字|称呼|昵称|头像|照片|封面|布置|装饰|怎么布置|怎么写|写什么|手账|手帐|留言|种什么|怎么种|种花|音乐|歌单|玩法|功能|细节|怎么开通|怎么绑定|怎么加入|怎么开始|开通之后|绑定之后)/.test(c);
+    }
+    function usInviteRhetYes166(c){
+      return /(?:我|人家)?(?:怎么|哪|怎)(?:可能|会|舍得|能|忍心).{0,10}(?:拒绝|不愿意|不答应|不同意|不接受)|(?:我|人家)(?:当然|肯定|绝对|也|才|是)?(?:不会|怎么会|怎么可能|不可能)拒绝|拒绝不了|无法拒绝|不能拒绝|没法拒绝|舍不得拒绝|没有拒绝|不会拒绝|不是不愿意|并非不愿意|没有不愿意|不会不愿意|不会不同意|不会不答应|不会不接受|不是不想|不是不答应|不是不接受|哪有不愿意/.test(c);
+    }
+    function usInviteMutualCondition166(c){
+      return /^(?:(?:如果|要是|倘若|假如|只要|一旦)(?:你|您|对方)?(?:也|真的|真的也)?(?:愿意|想|同意|答应|乐意)(?:的话)?|只要(?:你)?(?:说|开口|点头)(?:一声)?(?:的话)?)$/.test(c);
+    }
+    function usInviteTailOk166(tail){
+      var t=String(tail||'').replace(/[\s。！!，,；;：:、~～.…]+/g,'');
+      if(/^(?:的|了|啦|呀|啊|哦|吧|呢|嘛|咯|喽|哈|哒|嘞|噻)*$/.test(t)) return true;
+      if(/^(?:你|你的|你的邀请|你(?:的)?(?:这份|这个)?邀请|这(?:个|份|次|件事|样)|这份|这次|这件事|这样|邀请|申请|你的提议|你的请求)$/.test(t)) return true;
+      if(/^(?:那|这)(?:个|份|次|件事|样)?(?:邀请|提议|请求|事|事情)?$/.test(t)) return true;
+      if(/^(?:马上|现在就|这就|立刻|就|去)*(?:一起)?(?:开通|开启|绑定|加入|建)(?:这个|我们的|属于我们的|一个)?(?:情侣空间|空间|我们之间)?(?:吧|啦|呀|啊|了|嘛)*$/.test(t)) return true;
+      if(/^(?:马上|现在就|这就|立刻|就|去)*(?:一起)?开(?:这个|我们的|属于我们的)?(?:情侣空间|空间|我们之间)?(?:吧|啦|呀|啊|了|嘛)*$/.test(t)) return true;
+      if(/^(?:在一起|在一起吧|在一起呀|在一起啊)$/.test(t)) return true;
+      if(/^(?:和|跟)(?:我|你|他|她|TA|ta)(?:一起)?(?:去)?(?:开通|开启|绑定|加入|开|在一起|经营|写留言|记手账|手帐|种花|种一盆花|留下|记录|建)(?:这个|我们的|属于我们的)?(?:情侣空间|空间|我们之间)?(?:吧|啦|呀|啊|了|嘛)*$/.test(t)) return true;
+      if(/^(?:和|跟)(?:我|你|他|她|TA|ta)(?:一起)?(?:吧|呀|啊)?$/.test(t)) return true;
+      if(/^(?:一起|陪你|陪你一起)(?:去)?(?:开通|开启|绑定|加入|开|在一起|经营|写留言|记手账|种花|种一盆花|记录)(?:这个|我们的|属于我们的)?(?:情侣空间|空间|我们之间)?(?:吧|啦|呀|啊|了|嘛)*$/.test(t)) return true;
+      if(/(?:情侣空间|我们之间|我们的空间|这个空间|你的邀请|这份邀请|写留言|记手账|手帐|种一盆花|种花|开通这个|绑定这个|经营(?:我们的)?空间)/.test(t) && !/(?:道歉|相信|怀疑|生气|难过|哭|离开|放弃|伤害|骗|等太久|吃饭|看电影|逛街|买东西)/.test(t)) return true;
+      return false;
+    }
+    function usInviteClauseYes166(c){
+      if(usInviteRhetYes166(c)) return true;
+      // 连续重复的短肯定，例如「可以可以」「要的要的」「好呀好呀」
+      if(/^(?:(?:好的?|好呀|好啊|好哇|好哒|好嘞|行(?:啊|嘞)?|可以(?:呀|啊)?|没问题|愿意|同意|要的?|要开|开|当然)(?:[，,]?(?:好的?|好呀|好啊|好哇|好哒|好嘞|行(?:啊|嘞)?|可以(?:呀|啊)?|没问题|愿意|同意|要的?|要开|开|当然)){1,4})(?:啊|呀|啦|哦|吧|呢|的|嘛|咯|喽|哈|哒|嘞|噻)?$/.test(c)) return true;
+      var re=/(?:^|[\s，,。！!；;）)】\]])(?:我|人家|咱|咱们|本人|他|她|TA|ta|对方)?(?:真的|真|很|非常|特别|超级|当然|肯定|也|早就|已经|完全|一直|其实|确实|绝对|百分百|太|蛮|挺|相当|好|可|都|就|还是|仍然|依然|终于|现在|目前|本来)*(?:愿意|同意|答应|接受|乐意)/g;
+      var m;
+      while((m=re.exec(c))){
+        var vre=/(愿意|同意|答应|接受|乐意)$/.exec(m[0]);
+        var verb=vre?vre[1]:'';
+        var before=c.slice(Math.max(0,m.index-2),m.index);
+        if(/(?:^|[^不没未别])[不没未别]$/.test(before)) continue;
+        if(usInviteTailOk166(c.slice(re.lastIndex))) return true;
+      }
+      // 明确想开通 / 准备行动
+      if(/(?:^|[\s，,。！!；;])(?:我|人家|咱|咱们)(?:真的|真|很|非常|特别|超级|当然|肯定|也|早就|已经|完全|一直|其实|确实|绝对|太|蛮|挺|相当|好|可|都|就|还是|仍然|依然|终于|现在|目前|本来)*(?:想|希望|想要)(?:和你|跟你|一起|马上|现在就|和你一起)*(?:一起)?(?:开通|开启|绑定|加入|开|有|要)(?:这个|我们的|属于我们的)?(?:情侣空间|空间|我们之间)?/.test(c)) return true;
+      if(/(?:^|[\s，,。！!；;])(?:我|人家|咱|咱们)(?:这就|现在就去|马上|立刻|这就去|这就来|现在|目前)?(?:就|去)?(?:开|开通|开启|绑定|加入|安排|办)/.test(c)) return true;
+      // 简短肯定
+      if(/^(?:那|那就|那咱们|那我们就)?(?:好|好的|好呀|好啊|好哇|好嘞|好哒|好滴|好极了|太好了|行|行的|行呀|行啊|行嘞|可以|可以的|可以呀|可以啊|没问题|没问题的|是的|对|对呀|对啊|就这么办|就这么定了|成交|一言为定|听你的|都行|都可以|随你|你说了算|嗯呐|嗯嗯|OK|ok|Okay|okay)(?:啊|呀|啦|哦|吧|呢|的|嘛|咯|喽|哈|哒|嘞|噻)?$/.test(c)) return true;
+      if(/^(?:那)?(?:当然|肯定|必须|那是自然|求之不得|荣幸(?:之至)?|乐意(?:之至)?)(?:啊|呀|啦|哦|吧|呢|的|嘛|哒|嘞)?$/.test(c)) return true;
+      if(/^(?:那|那就)?(?:当然|肯定|必须|那必须)(?:可以|没问题|行|好|愿意|同意|答应|接受|要|想|开|开通|绑定|加入)(?:啊|呀|啦|哦|吧|呢|的|嘛|哒|嘞)?$/.test(c)) return true;
+      if(/^(?:我)?(?:要|要的|要开|要开通|要绑定|要加入)(?:啊|呀|啦|哦|吧|呢|的|嘛|咯|喽|哈)?$/.test(c)) return true;
+      if(/^(?:我)?(?:觉得|看)(?:可以|行|没问题|能开|能开通|挺好的|不错|可以开|可以开通)(?:啊|呀|吧|呢|的)?$/.test(c)) return true;
+      if(/^(?:那|那就|就)?(?:这样|这个|这么办|这么定|这么说定)(?:吧|啦|呀|了)?$/.test(c)) return true;
+      if(/^(?:来吧|走吧|走起|搞起|欧了|成了)(?:啊|呀|啦|哦|吧|呢)?$/.test(c)) return true;
+      if(/^(?:开|开通|开启|绑定|加入|开吧|开通吧|绑定吧|加入吧|一起开吧|在一起吧|我们在一起吧|那我们在一起吧|那就开吧|那就开通吧|我们开吧|我们开通吧|我们绑定吧|我们加入吧|我这就开|我现在就开)$/.test(c)) return true;
+      if(/^(?:那|那就|那咱们|那我们|我们|咱们|一起|来|我就)?(?:一起)?(?:开通|开启|绑定|加入|开)(?:这个|我们的|属于我们的)?(?:情侣空间|空间|我们之间)?(?:吧|啦|呀|啊|了|嘛|咯|喽|哈)+$/.test(c)) return true;
+      if(/^(?:现在|目前|马上|这就|立刻)?(?:我)?(?:就)?(?:可以|能)(?:现在|马上|这就)?(?:就)?(?:去)?(?:开|开通|开启|绑定|加入|办)/.test(c)) return true;
+      if(/^(?:我)?(?:没|没有)(?:什么)?意见$/.test(c)) return true;
+      if(/(?:已经|刚才|刚刚|刚|早就)?(?:点开|点击|按下|点了|按了|点|通过了|接受了|确认了|绑定好了|开通好了)(?:了|同意|确认|接受|邀请|通过|你的邀请|情侣空间|啦|呀|啊|哦|[~～.…])*/.test(c)&&/(?:确认|同意|接受|通过|绑定好|开通好)/.test(c)) return true;
+      if(/(?:^|\s)(?:yes|yeah|yep|yup|sure|of course|absolutely|definitely|i do|i accept|i'?d love to|i would love to|with pleasure|ok|okay)(?=$|[\s,.!?])/i.test(c)) return true;
+      if(/^(?:嗯|恩|嗯呐)(?:，|,)?(?:我)?(?:愿意|同意|答应|接受|好的|好|可以|行|没问题)/.test(c)) return true;
+      return false;
+    }
+    function usInviteClauseNo166(c){
+      if(usInviteRhetYes166(c)) return false;
+      if(/(?:才怪|想得美|做梦(?:吧|呢)?|没门|免谈|下辈子|不可能(?:答应|同意|开)?)/.test(c)) return true;
+      if(/^(?:不|不行|不好|不要|不用了|不必了|算了|算了吧|还是算了|免了|不了|不可以)(?:$|[，,。！!；;\s])/.test(c)) return true;
+      if(/^(?:那)?(?:当然|肯定)不(?:用|行|可以|愿意|想|了)?(?:$|[，,。！!；;\s])/.test(c)) return true;
+      if(/^(?:我)?(?:暂时|现在|还)?不考虑(?:了)?(?:$|[，,。！!；;\s])/.test(c)) return true;
+      if(/^(?:我|人家|咱)?(?:还|暂时|现在)?不(?:太)?想(?:$|[，,。！!；;\s])/.test(c)) return true;
+      if(/(?:^|[\s，,。！!；;])(?:嗯|那个|其实|但是|但|不过|可是|抱歉|对不起|我|真的|现在|暂时|还是|还|可能|也|并|都|就|先|实在|确实|当然|本来|才|那|我觉得|我看|恐怕|肯定)*(?:不太愿意|不愿意(?!让|看到|错过|失去|伤害|骗|勉强|拖累|耽误)|不同意(?!你|他|她|这|那|这个看法|这件事)|不接受(?!这个安排)|不答应|不太行|不太可以|不行|算了|算了吧|还是算了|不用了|不必了|不了|不可以|(?:不太|不怎么|不是很|不)想(?:开通|加入|绑定|开|和你|跟你)|先不(?:开通|加入|绑定|开)|不准备(?:开通|加入|绑定)|不打算(?:开通|加入|绑定)|不能(?:答应|接受|同意|开|绑定|加入)|拒绝(?:你的|这个|这份)?邀请?|拒绝|不开|不要开|不要(?:了)?|别开|没打算(?:开通|加入|绑定)|不想要|不用麻烦(?:了)?|不必麻烦(?:了)?)/.test(c)) return true;
+      return false;
+    }
+    function usInviteClauseTiming166(c){
+      if(/^(?:现在|暂时|今天|今晚|这两天|这几天|最近|目前|这阵子|眼下).{0,6}(?:不行|不方便|没空|没时间|不能|不可以|还不可以|没有空|忙)/.test(c)) return true;
+      return false;
+    }
+    function usInviteClauseSoftHold166(c){
+      return /^(?:先别|先不要|先不用|先不急着?)(?:开|开通|开启|绑定|加入|答应|同意|着急|定)/.test(c);
+    }
+    function usInviteClauseHold166(c){
+      if(/^(?:先别|先不要|先不用|先不急着?)(?:开|开通|开启|绑定|加入|答应|同意|着急|定)/.test(c)) return true;
+      if(/(?:以后再说|回头再说|改天再说|到时候再说|下次再说|再说吧|现在还不|暂时还不|暂时不|先缓缓|不着急|先不急|过阵子再说|过段时间再说|等以后|等将来|等忙完|等我忙完|等我回来|等我想好|等到以后|等到将来|再等等|先等等|等一等|改天吧|下次吧|以后吧|明天吧|后天吧|再说$)/.test(c)) return true;
+      if(/(?:再想想|再考虑|考虑一下|考虑考虑|想想再说|缓缓再说|需要想想|需要再考虑|正在考虑|正考虑)/.test(c)){
+        return !usInviteDetailHold166(c);
+      }
+      if(/^(?:让我|我|先|再|还是|让我再)?(?:想想|想一想|看看再说|再看看|缓缓)/.test(c)){
+        return !usInviteDetailHold166(c);
+      }
+      if(/^(?:我|现在|暂时|目前|真的)?(?:还)?(?:没|没有|不(?:太)?)(?:想好|确定|准备好|决定好|决定|想清楚)/.test(c)){
+        return !usInviteDetailHold166(c);
+      }
+      if(/(?:还没|没有|尚)(?:同意|答应|决定|确定)/.test(c)) return true;
+      if(/(?:不知道|不清楚)(?:要不要|是否|该不该)/.test(c)) return true;
+      if(/^(?:如果|要是|假如|倘若|只要|除非|一旦|等到|等)/.test(c)){
+        if(usInviteMutualCondition166(c)) return false;
+        if(/^(?:除非)/.test(c)) return true;
+        if(/(?:以后|将来|改天|下次|等我|等以后|忙完|稳定|准备|才|的话|才行|才可以|才愿意|才答应|才开|才绑定|才加入)/.test(c)) return true;
+        if(/^(?:如果|要是|倘若|只要)/.test(c)&&/(?:能|会|保证|答应|陪我|爱我|娶我|嫁给我|买房|结婚)/.test(c)) return true;
+        return false;
+      }
+      if(/(?:的话|才行|才可以|才愿意|才答应|才同意|才开|才绑定|才加入)$/.test(c)) return true;
+      if(/你(?:愿意|同意|答应).{0,6}我(?:就|也|才)(?:愿意|同意|答应)/.test(c)) return true;
+      return false;
+    }
+    function usInviteRead166(txt){
+      var t=usInviteNorm166(txt);
+      var out={yes:false,no:false,hold:false,last:''};
+      if(!t) return out;
+      var sentences=t.match(/[^。！!？?…\.\n]+[。！!？?…\.\n]?/g)||[];
+      sentences.forEach(function(sentRaw){
+        var sent=String(sentRaw||'').trim(); if(!sent) return;
+        var sQuestion=/[?？]\s*$/.test(sent)||/吗[。！!\.]?$/.test(sent);
+        var clauses=sent.split(/[，,；;：:]+/).map(function(x){return x.trim();}).filter(Boolean);
+        var sConditional=false, sYes=false, sNo=false, sHold=false, sLast='';
+        clauses.forEach(function(raw,idx){
+          var question=/[?？]\s*$/.test(raw)||/吗\s*[。！!\.]?$/.test(raw)||(sQuestion&&idx===clauses.length-1);
+          var c=raw.replace(/^[。！!？?；;，,：:…\.\s]+/,'').replace(/[。！!？?；;，,：:…\.\s]+$/,'').trim();
+          if(!c) return;
+          var work=c.replace(/^(?:但是|但|不过|可是|然而|只是|其实|虽然|尽管|而且|并且|所以|因此)[，,]?/,'').trim()||c;
+          var rhet=usInviteRhetYes166(work);
+          var sarcastic=/(?:才怪|想得美|做梦(?:吧|呢)?|没门|免谈|下辈子)/.test(work);
+          var timing=usInviteClauseTiming166(work);
+          var softHold=usInviteClauseSoftHold166(work);
+          var mutual=usInviteMutualCondition166(work);
+          var noHere=!rhet&&(sarcastic||usInviteClauseNo166(work));
+          var holdHere=!mutual&&usInviteClauseHold166(work);
+          var yesHere=(!question||rhet)&&!sarcastic&&!noHere&&!timing&&!softHold&&!holdHere&&usInviteClauseYes166(work);
+          if(/^(?:如果|要是|假如|倘若|只要|除非|一旦|等到|等)/.test(work)&&holdHere) sConditional=true;
+          if(timing||softHold){ sHold=true; sLast='hold'; }
+          else if(noHere){ sNo=true; sLast='no'; }
+          else if(yesHere){ sYes=true; sLast='yes'; }
+          else if(holdHere){ sHold=true; sLast='hold'; }
+          if(question&&!rhet){ /* 问句不表态 */ }
+        });
+        var final='';
+        if(sConditional) final='hold';
+        else if(sLast) final=sLast;
+        if(!final) return;
+        if(final==='yes') out.yes=true;
+        else if(final==='no') out.no=true;
+        else out.hold=true;
+        out.last=final;
       });
-      return no?'no':unsure||conditional?'hold':yes?'yes':distinguish?'unknown':'hold';
+      return out;
+    }
+    function answer119(txt, distinguish){
+      var r=usInviteRead166(txt);
+      if(r.last==='yes') return 'yes';
+      if(r.last==='no') return 'no';
+      if(r.last==='hold') return 'hold';
+      return distinguish?'unknown':'hold';
     }
     function inviteVerdict225(reply,signal){
-      var t=String(reply||'').replace(/「[^」]*」|『[^』]*』|“[^”]*”|"[^"]*"/g,'').trim();
-      var spoken=answer119(t,true);
-      if(signal==='no'||spoken==='no') return 'no';
-      if(!t||signal==='hold'||spoken==='hold'||/还得想|再等等|先缓缓|先别|暂不|不确定|考虑|以后再|还没|并没|等我|等到|不着急|先算了|算了吧|没答应|不要开|不想加入|不想绑定|不想开|别开|拒绝了|拒绝邀请|如果|假如|除非|才会|开玩笑/.test(t)) return 'hold';
-      var clauses=t.split(/[，,。！!；;\n]/).map(function(x){return x.trim();});
-      var direct=clauses.some(function(x){
-        return !/[?？]|你说|他说|她说|你愿意|你同意|吗$/.test(x)&&
-          /^(那|嗯|好啊)?(我(当然|肯定|也|真的|很|非常|早就|已经)?|当然|肯定)?(愿意|答应|同意|接受|乐意)了?(你|(?:你的|这份|这个)?(?:情侣空间)?邀请|(?:和你|跟你)?(?:一起)?(?:加入|绑定|开通|开启)(?:这个|我们的)?(?:情侣空间|空间)?)?[了呀啊啦哦吧呢~～.…]*$/.test(x);
-      });
-      var action=clauses.some(function(x){
-        return /^(我|邀请|邀请卡|你的邀请)?(已经|刚才|刚刚|刚|早就)?(点开|点击|按下|点了|按了|点|通过了|接受了|确认了|绑定好了|开通好了)(了|同意|确认|接受|邀请|通过|你的邀请|情侣空间|啦|呀|啊|哦|[~～.…])*$/ .test(x)&&/(确认|同意|接受|通过|绑定好|开通好)/.test(x);
-      });
-      var rhetorical=/(我)?(怎么|哪|怎)(可能|会|舍得|能)拒绝/.test(t);
-      var plans=/(我们|一起|以后|咱们|我会|我来|我就).{0,24}(写|种|记录|留言|手账|手帐|那里|空间|纪念日)/.test(t);
-      var joint=/(我们|咱们|一起|那就).{0,6}(开通|绑定|开启|加入|开吧)(吧|啦|这个|情侣空间|空间|了|[。！!]|$)/.test(t)&&!/[?？]/.test(t);
-      if(direct||action||joint||plans&&(rhetorical||spoken==='yes')) return 'yes';
-      if(signal==='yes'&&(spoken==='yes'||rhetorical||plans||/没问题|求之不得|好哇|荣幸|当然|yes|i accept/i.test(t))) return 'yes';
+      var t=usInviteNorm166(reply);
+      if(!t) return 'hold';
+      var r=usInviteRead166(t);
+      if(r.last) return r.last;
+      if(signal==='yes') return 'yes';
+      if(signal==='no') return 'no';
       return 'hold';
     }
     function openChatFor(rid){
@@ -100477,20 +101352,29 @@ var all=visibleRoles101();
       if(!p||!m||inviteCard166(p)!==m) return false;
       if(m.card.status!=='accepted'){
         var c=m.card;
-        if(!/^(invited|hold)$/.test(c.status)||c.signal225||busyForCurrent()||
+        if(!/^(invited|hold|declined)$/.test(c.status)||busyForCurrent()||
            c.owner166!==p.owner||c.conv166!==p.conv||!c.trigger166) return false;
         var i=messages.findIndex(function(q){return q&&q.role==='user'&&q.id===c.trigger166;});
         if(i<0) return false;
-        var lines=[], at=0;
+        var lines=[], all=[], at=0;
         for(i++;i<messages.length;i++){
           var q=messages[i];
           if(!q||q.role!=='assistant'||q.error||q.localOnly||q.proactive||q.ts<c.at||q.ts-c.at>600000) break;
-          if(q.card||q.narr||q.act) continue;
-          lines.push((q.voice&&q.voice.text)||q.text||'');
+          if(q.card) continue;
+          var tx=(q.voice&&q.voice.text)||q.text||'';
+          if(!tx) continue;
+          all.push(tx);
+          if(!q.narr&&!q.act) lines.push(tx);
           at=q.ts;
         }
-        var reply=lines.join('\n');
-        if(!at||inviteVerdict225(reply,'')!=='yes') return false;
+        if(!at) return false;
+        var oldSig=(c.signal225==='yes'||c.signal225==='no'||c.signal225==='hold')?c.signal225:'';
+        var verdict=inviteVerdict225(lines.join('\n'),oldSig);
+        if(verdict!=='yes'&&all.length){
+          var allText=all.join('\n');
+          if(allText!==lines.join('\n')&&inviteVerdict225(allText,oldSig)==='yes') verdict='yes';
+        }
+        if(verdict!=='yes') return false;
         if(!bindRole(p.rid,at,true)) return false;
         c.status='accepted'; c.acceptedAt166=at; saveMessages();
         return true;
@@ -100533,10 +101417,15 @@ var all=visibleRoles101();
       if(!p||!now||p.id!==now.id||p.trigger!==now.trigger||p.rid!==now.rid||p.conv!==now.conv||p.owner!==now.owner||p.at!==now.at) return;
       var m=inviteCard166(now,p.id);
       if(!m) return;
-      var txt=(arr||[]).filter(function(x){return x&&x.role==='assistant'&&!x.narr&&!x.act&&!x.card&&!x.error;})
-        .map(function(x){return (x.voice&&x.voice.text)||x.text;}).filter(Boolean).join('\n');
+      var all=(arr||[]).filter(function(x){return x&&x.role==='assistant'&&!x.card&&!x.error;});
+      function txOf(x){ return (x.voice&&x.voice.text)||x.text||''; }
+      var txt=all.filter(function(x){return !x.narr&&!x.act;}).map(txOf).filter(Boolean).join('\n');
       m.card.signal225=signal||'checked';
       var decision=inviteVerdict225(txt,signal);
+      if(decision!=='yes'){
+        var allText=all.map(txOf).filter(Boolean).join('\n');
+        if(allText&&allText!==txt&&inviteVerdict225(allText,signal)==='yes') decision='yes';
+      }
       if(decision==='yes'){
         var at=Date.now();
         if(!bindRole(p.rid,at)){ toast('TA 已答应，绑定暂时无法保存。请检查本机存储后重试'); return; }
@@ -117806,7 +118695,8 @@ var ACCS=[
             ['接口与 API','API 预设、图像生成 API、识图 API、语音 API'],
             ['内容处理','正则管线'],
             ['桌面美化','图标、壁纸、卡片、代码'],
-            ['系统行为','后台保活（内含 5 秒后弹出测试）、悬浮控制台、显示状态栏、Token 限制'],
+            ['显示与控制','显示状态栏、锁屏、悬浮控制台'],
+            ['系统行为','通知与提醒、后台保活（内含 5 秒后弹出测试）、Token 限制'],
             ['数据与维护','备份导入与导出、观察日志'],
             ['其他','关于与更新、用户协议与隐私说明']
           ]}},
@@ -119412,6 +120302,853 @@ window.DiySticker={
   if(window.tbRefreshBeauty)window.tbRefreshBeauty();
   try{ document.addEventListener('DOMContentLoaded', function(){ apply(get()); }); }catch(e){}
   try{ setTimeout(function(){ apply(get()); }, 150); setTimeout(function(){ apply(get()); }, 500); }catch(e){}
+})();
+</script>
+<script>
+/* ===== Tobi 全局锁屏：本地隐私锁，可选 4–8 位数字密码，不参与备份同步 ===== */
+(function(){
+  'use strict';
+  var CFG_KEY='tobi.lock.v1';
+  var NOTE_KEY='tobi.lock.note.v1';
+  var NOTES_KEY='tobi.lock.notes.v1';
+  var MAX_NOTES=2;
+  var SESSION_KEY='tobi.lock.session.v1';
+  var PASS_DOMAIN='tobi.lock.v1:';
+  var DEFAULTS={
+    v:1,
+    onLaunch:true,       // 每次打开 Tobi、进入桌面时先显示锁屏
+    autoAway:false,      // 页面切到后台后，回来时先显示锁屏
+    showBanner:true,     // 锁屏显示 iOS 通知样式横幅
+    preferMsg:true,      // 显示真实通知（消息和其他内容）；关闭后始终显示自定义文字
+    bannerText:'今天也要好好照顾自己',
+    bgImage:'',           // 自定义锁屏壁纸：空 = 跟随桌面壁纸；否则为图片 dataURL 或 @media 引用
+    passSalt:'',
+    passHash:'',
+    passLen:0
+  };
+
+  /* ===================== 纯函数 ===================== */
+  function lkEsc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function lkClean(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }
+  function lkUid(){ return 'ln'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+  function lkGlyph(ic){
+    return ({wm:'外',sp:'包',wallet:'¥',moments:'圈',social:'动',msg:'信',spy:'!',game:'游',mail:'邮',timepost:'邮',us:'心'})[ic]||'T';
+  }
+  function lkHex(bytes){
+    var out='';
+    for(var i=0;i<bytes.length;i++){ var b=bytes[i]; out += (b<16?'0':'')+b.toString(16); }
+    return out;
+  }
+  function lkSha256(str){
+    // 纯 JS SHA-256：不依赖 crypto.subtle，file:// / 非安全上下文也能用。输入先按 UTF-8 编码。
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    function rr(v,n){ return (v>>>n)|(v<<(32-n)); }
+    str=String(str==null?'':str);
+    var bytes=[], i, c, c2, cp;
+    for(i=0;i<str.length;i++){
+      c=str.charCodeAt(i);
+      if(c<0x80) bytes.push(c);
+      else if(c<0x800){ bytes.push(0xc0|(c>>6),0x80|(c&63)); }
+      else if(c<0xd800||c>=0xe000){ bytes.push(0xe0|(c>>12),0x80|((c>>6)&63),0x80|(c&63)); }
+      else {
+        i++;
+        c2=str.charCodeAt(i);
+        cp=0x10000+(((c&0x3ff)<<10)|(c2&0x3ff));
+        bytes.push(0xf0|(cp>>18),0x80|((cp>>12)&63),0x80|((cp>>6)&63),0x80|(cp&63));
+      }
+    }
+    var bitLen=bytes.length*8;
+    bytes.push(0x80);
+    while(bytes.length%64!==56) bytes.push(0);
+    var hi=Math.floor(bitLen/0x100000000), lo=bitLen>>>0;
+    bytes.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+    var w=new Array(64);
+    for(var off=0;off<bytes.length;off+=64){
+      for(i=0;i<16;i++) w[i]=((bytes[off+i*4]<<24)|(bytes[off+i*4+1]<<16)|(bytes[off+i*4+2]<<8)|bytes[off+i*4+3])|0;
+      for(i=16;i<64;i++){
+        var s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+      }
+      var a=H[0],b=H[1],cc=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(i=0;i<64;i++){
+        var S1=rr(e,6)^rr(e,11)^rr(e,25);
+        var ch=(e&f)^((~e)&g);
+        var t1=(h+S1+ch+K[i]+w[i])|0;
+        var S0=rr(a,2)^rr(a,13)^rr(a,22);
+        var maj=(a&b)^(a&cc)^(b&cc);
+        var t2=(S0+maj)|0;
+        h=g; g=f; f=e; e=(d+t1)|0; d=cc; cc=b; b=a; a=(t1+t2)|0;
+      }
+      H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+cc)|0; H[3]=(H[3]+d)|0;
+      H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+    }
+    var out='';
+    for(i=0;i<8;i++) out += ('00000000'+(H[i]>>>0).toString(16)).slice(-8);
+    return out;
+  }
+  function lkPinNorm(v){
+    var s=String(v==null?'':v).replace(/\D+/g,'');
+    return s;
+  }
+  function lkPinHash(pin,salt){ return lkSha256(String(PASS_DOMAIN)+String(salt)+':'+String(pin)); }
+  function lkNewSalt(){
+    var a=new Uint8Array(16), i;
+    try{
+      var cr=(typeof crypto!=='undefined'&&crypto&&crypto.getRandomValues)?crypto:null;
+      if(cr) cr.getRandomValues(a);
+      else for(i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256);
+    }catch(e){ for(i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256); }
+    return lkHex(a);
+  }
+  function lkNormalizeConfig(raw){
+    var c=Object.assign({},DEFAULTS,(raw&&typeof raw==='object')?raw:{});
+    c.v=1;
+    c.onLaunch=c.onLaunch!==false;
+    c.autoAway=c.autoAway===true;
+    c.showBanner=c.showBanner!==false;
+    c.preferMsg=c.preferMsg!==false;
+    c.bannerText=String(c.bannerText==null?DEFAULTS.bannerText:c.bannerText).replace(/\r?\n/g,' ').slice(0,60).trim();
+    if(!c.bannerText) c.bannerText=DEFAULTS.bannerText;
+    c.bgImage=String(c.bgImage||'').trim();
+    if(c.bgImage && !/^(?:data:image\/(?:png|jpeg|webp|gif);base64,|@media:[a-z0-9]+-[a-z0-9]+$)/i.test(c.bgImage)) c.bgImage='';
+    c.passLen=parseInt(c.passLen,10)||0;
+    c.passHash=String(c.passHash||'').toLowerCase();
+    c.passSalt=String(c.passSalt||'');
+    if(!c.passSalt||!/^[0-9a-f]{64}$/.test(c.passHash)||c.passLen<4||c.passLen>8){
+      c.passLen=0; c.passHash=''; c.passSalt='';
+    }
+    return c;
+  }
+  function lkPad2(n){ return n<10?'0'+n:String(n); }
+  function lkFmtDate(d){
+    var wd=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+    return (d.getMonth()+1)+'月'+d.getDate()+'日 '+wd[d.getDay()];
+  }
+  function lkFmtTime(d){ return lkPad2(d.getHours())+':'+lkPad2(d.getMinutes()); }
+  function lkSameDay(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); }
+  function lkAgo(ts){
+    var t=Number(ts)||0; if(!t) return '';
+    var d=new Date(t), now=new Date(), diff=now.getTime()-t;
+    if(diff>=0 && diff<60000) return '现在';
+    if(lkSameDay(d,now)) return lkFmtTime(d);
+    return (d.getMonth()+1)+'月'+d.getDate()+'日';
+  }
+  function lkUsesPass(cfg){ return !!(cfg&&cfg.passLen>=4&&cfg.passLen<=8&&cfg.passHash&&cfg.passSalt); }
+  function lkResolveWallRef(ref){
+    ref=String(ref||'');
+    if(!ref) return '';
+    if(ref.indexOf('@media:')===0){
+      try{
+        var M=window.Media;
+        if(M && typeof M.resolve==='function') return String(M.resolve(ref)||'');
+      }catch(e){}
+      return '';
+    }
+    return ref;
+  }
+  function lkBackgroundCSS(){
+    var cfg=lkGetConfig(), custom=lkResolveWallRef(cfg.bgImage);
+    if(custom) return 'url('+JSON.stringify(custom)+') center/cover no-repeat #0b0d14';
+    var wall='';
+    try{ if(typeof window.__tobiLockWall==='function') wall=String(window.__tobiLockWall()||''); }catch(e){ wall=''; }
+    return wall||'';
+  }
+  function lkReadWallImage(file){
+    return new Promise(function(resolve,reject){
+      if(!file) return reject(new Error('先选择一张图片'));
+      if(file.size && file.size > 25*1024*1024) return reject(new Error('图片超过 25 MB，请先压缩后再试'));
+      var nm=String(file.name||''), tp=String(file.type||'');
+      if(!/^image\//i.test(tp) && !/\.(jpe?g|png|webp|gif|bmp)$/i.test(nm)) return reject(new Error('请选择图片文件'));
+      var fr=new FileReader();
+      fr.onerror=function(){ reject(new Error('这张图片读取失败')); };
+      fr.onload=function(){
+        var img=new Image();
+        img.onerror=function(){ reject(new Error('这张图片无法读取，换一张试试')); };
+        img.onload=function(){
+          try{
+            var w=Number(img.naturalWidth||img.width)||0, h=Number(img.naturalHeight||img.height)||0;
+            if(!w||!h) return reject(new Error('图片尺寸异常'));
+            var max=1600, sc=Math.min(1,max/Math.max(w,h));
+            var cw=Math.max(1,Math.round(w*sc)), ch=Math.max(1,Math.round(h*sc));
+            var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+            var ctx=cv.getContext && cv.getContext('2d');
+            if(!ctx) return reject(new Error('当前浏览器无法处理这张图片'));
+            ctx.fillStyle='#101116'; ctx.fillRect(0,0,cw,ch);
+            ctx.drawImage(img,0,0,cw,ch);
+            var out=cv.toDataURL('image/jpeg',0.86);
+            if(!out || out.length<100) return reject(new Error('图片处理失败'));
+            resolve(out);
+          }catch(e){ reject(new Error('图片处理失败')); }
+        };
+        img.src=String(fr.result||'');
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  function lkSetWallpaperDataUrl(dataUrl){
+    dataUrl=String(dataUrl||'');
+    if(!/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(dataUrl)) return Promise.resolve({ok:false,error:'图片格式不支持'});
+    var cfg=lkGetConfig();
+    return new Promise(function(resolve){
+      function finish(ref){
+        cfg.bgImage=ref;
+        var saved=lkSaveConfig(cfg);
+        if(!saved){
+          resolve({ok:false,error:'锁屏壁纸保存失败，请检查本机存储空间'});
+          return;
+        }
+        if(state.open) lkRefreshBg();
+        resolve({ok:true,cfg:saved});
+      }
+      try{
+        var M=window.Media;
+        if(M && typeof M.hasDB==='function' && M.hasDB() && typeof M.putAsync==='function' && typeof M.camKey==='function'){
+          var key=''; try{ key=M.camKey(dataUrl); }catch(e){ key=''; }
+          if(key && key.indexOf('@media:')===0){
+            M.putAsync(key,dataUrl,function(ok){
+              if(ok) finish(key);
+              else finish(dataUrl);
+            });
+            return;
+          }
+        }
+      }catch(e){}
+      finish(dataUrl);
+    });
+  }
+  function lkSetWallpaperFile(file){
+    return lkReadWallImage(file).then(function(data){ return lkSetWallpaperDataUrl(data); });
+  }
+  function lkClearWallpaper(){
+    var cfg=lkGetConfig();
+    cfg.bgImage='';
+    var saved=lkSaveConfig(cfg);
+    if(!saved) return {ok:false,error:'保存失败，请检查本机存储空间'};
+    if(state.open) lkRefreshBg();
+    return {ok:true,cfg:saved};
+  }
+
+  /* ===================== 本地配置与状态 ===================== */
+  var state={ open:false, passOpen:false, digits:'', checking:false, pending:null, tick:null,
+    sleepT:null, pinT:null, errT:null, shakeT:null, swipeAt:0, down:null };
+  var startupRequested=false, startupDone=false, startupWaiting=false;
+  var ui=null;
+
+  function lkGetConfig(){
+    var raw=null;
+    try{ raw=JSON.parse(localStorage.getItem(CFG_KEY)||'null'); }catch(e){ raw=null; }
+    return lkNormalizeConfig(raw);
+  }
+  function lkSaveConfig(cfg){
+    var c=lkNormalizeConfig(cfg);
+    try{ localStorage.setItem(CFG_KEY,JSON.stringify(c)); return c; }catch(e){ return null; }
+  }
+  var sysHandlers={};
+  function lkNormalizeNote(n){
+    if(!n||typeof n!=='object') return null;
+    var kind=n.kind==='sys'?'sys':'msg';
+    var id=String(n.id||lkUid());
+    var ts=Number(n.ts)||Date.now();
+    if(kind==='msg'){
+      if(!n.rid) return null;
+      var name=lkClean(n.name||'').slice(0,32);
+      var message=lkClean(n.message!=null?n.message:n.text).slice(0,160)||'给你发来一条消息';
+      return {id:id,kind:'msg',rid:String(n.rid),key:'msg:'+n.rid,name:name,title:(name||'TA')+' 发来消息',
+        message:message,glyph:String(n.glyph||name.charAt(0)||'信').slice(0,1),ts:ts};
+    }
+    var title=lkClean(n.title||'').slice(0,40)||'Tobi 通知';
+    var msg=lkClean(n.message).slice(0,160)||'收到一条新通知';
+    var icon=String(n.icon||'').slice(0,24);
+    return {id:id,kind:'sys',rid:'',key:String(n.key||('sys:'+(icon||'app')+'|'+title)),title:title,message:msg,
+      icon:icon,glyph:String(n.glyph||lkGlyph(icon)).slice(0,1),ts:ts};
+  }
+  function lkReadNotes(){
+    var arr=null;
+    try{ arr=JSON.parse(localStorage.getItem(NOTES_KEY)||'null'); }catch(e){ arr=null; }
+    if(!Array.isArray(arr)){
+      var legacy=null;
+      try{ legacy=JSON.parse(localStorage.getItem(NOTE_KEY)||'null'); }catch(e){ legacy=null; }
+      arr=[];
+      if(legacy&&legacy.rid){
+        arr.push({id:lkUid(),kind:'msg',rid:legacy.rid,name:legacy.name,message:legacy.text,ts:legacy.ts});
+      }
+    }
+    var out=[];
+    arr.forEach(function(n){ var x=lkNormalizeNote(n); if(x) out.push(x); });
+    out.sort(function(a,b){ return b.ts-a.ts; });
+    return out.slice(0,MAX_NOTES);
+  }
+  function lkWriteNotes(notes){
+    var arr=(notes||[]).map(lkNormalizeNote).filter(Boolean).sort(function(a,b){ return b.ts-a.ts; }).slice(0,MAX_NOTES);
+    try{
+      localStorage.setItem(NOTES_KEY,JSON.stringify(arr));
+      try{ localStorage.removeItem(NOTE_KEY); }catch(e){}
+      return arr;
+    }catch(e){ return null; }
+  }
+  function lkPruneHandlers(notes){
+    var live={};
+    (notes||[]).forEach(function(n){ if(n&&n.kind==='sys') live[n.id]=1; });
+    Object.keys(sysHandlers).forEach(function(id){ if(!live[id]) delete sysHandlers[id]; });
+  }
+  function lkStoreNote(note){
+    note=lkNormalizeNote(note); if(!note) return false;
+    var all=lkReadNotes();
+    all.forEach(function(n){ if(n.key===note.key&&n.kind==='sys') delete sysHandlers[n.id]; });
+    var next=all.filter(function(n){ return n.key!==note.key; });
+    next.unshift(note);
+    var saved=lkWriteNotes(next);
+    if(!saved) return false;
+    lkPruneHandlers(saved);
+    if(state.open) lkRenderBanner(true);
+    return true;
+  }
+  function lkRemoveNoteById(id,quiet){
+    if(!id) return;
+    var notes=lkReadNotes();
+    var next=notes.filter(function(n){ return n.id!==id; });
+    if(next.length!==notes.length){
+      var saved=lkWriteNotes(next);
+      if(saved){ lkPruneHandlers(saved); if(state.open&&!quiet) lkRenderBanner(false); }
+    }
+  }
+  function lkRemoveNotesByRole(rid){
+    if(!rid) return;
+    var notes=lkReadNotes();
+    var next=notes.filter(function(n){ return !(n.kind==='msg'&&String(n.rid)===String(rid)); });
+    if(next.length!==notes.length){
+      var saved=lkWriteNotes(next);
+      if(saved){ lkPruneHandlers(saved); if(state.open) lkRenderBanner(false); }
+    }
+  }
+  function lkSessionRead(){
+    try{ return sessionStorage.getItem(SESSION_KEY)==='1'; }catch(e){ return false; }
+  }
+  function lkSessionSet(on){
+    try{
+      if(on) sessionStorage.setItem(SESSION_KEY,'1');
+      else sessionStorage.removeItem(SESSION_KEY);
+    }catch(e){}
+  }
+  function lkNoteValid(note){
+    if(!note) return false;
+    if(note.kind==='sys') return true;
+    if(!note.rid) return false;
+    try{ if(typeof window.__tobiLockNoteValid==='function') return !!window.__tobiLockNoteValid(note.rid); }catch(e){}
+    return true;
+  }
+
+  /* ===================== DOM 与开关 ===================== */
+  function lkUI(){
+    if(ui) return ui;
+    ui={
+      root:document.getElementById('tobiLock'),
+      bg:document.getElementById('lkBg'),
+      base:document.getElementById('lkBase'),
+      date:document.getElementById('lkDate'),
+      clock:document.getElementById('lkClock'),
+      topTime:document.getElementById('lkTopTime'),
+      banner:document.getElementById('lkBannerHost'),
+      hint:document.getElementById('lkUnlockHint'),
+      hintTxt:document.getElementById('lkHintTxt'),
+      pass:document.getElementById('lkPass'),
+      passCancel:document.getElementById('lkPassCancel'),
+      forgot:document.getElementById('lkForgot'),
+      forgotNote:document.getElementById('lkForgotNote'),
+      dots:document.getElementById('lkDots'),
+      err:document.getElementById('lkPassErr'),
+      keys:document.getElementById('lkKeys')
+    };
+    return ui;
+  }
+  function lkCanShow(){
+    try{
+      var root=document.documentElement;
+      if(root.classList.contains('need-login')) return false;
+      var sp=document.getElementById('pgSplash');
+      // 开屏开始淡出就可以锁；锁屏层在开屏之上，所以不会露出桌面。
+      if(sp && !sp.classList.contains('fadeout') && !sp.classList.contains('gone')) return false;
+      if(document.querySelector('#ageGate.on')) return false;
+      return true;
+    }catch(e){ return false; }
+  }
+  function lkSetInert(on){
+    try{
+      var kids=document.body.children;
+      for(var i=0;i<kids.length;i++){
+        var el=kids[i];
+        if(!el||el===lkUI().root) continue;
+        if(el.tagName==='SCRIPT'||el.tagName==='STYLE') continue;
+        if(el.id==='ageGate'||el.id==='usageGate'||el.id==='pgLogin'||el.id==='pgSplash') continue;
+        if(on){
+          if(!el.hasAttribute('inert')){
+            el.setAttribute('data-lock-inert','1');
+            el.setAttribute('inert','');
+          }
+        }else if(el.getAttribute('data-lock-inert')==='1'){
+          el.removeAttribute('inert');
+          el.removeAttribute('data-lock-inert');
+        }
+      }
+    }catch(e){}
+  }
+  function lkRefreshBg(){
+    var u=lkUI(); if(!u.bg) return;
+    try{ u.bg.style.background=lkBackgroundCSS(); }catch(e){ u.bg.style.background=''; }
+  }
+  function lkRefreshTime(){
+    var u=lkUI(); if(!u.clock) return;
+    var d=new Date(), cfg=lkGetConfig();
+    if(u.date) u.date.textContent=lkFmtDate(d);
+    u.clock.textContent=lkFmtTime(d);
+    if(u.topTime) u.topTime.textContent=lkFmtTime(d);
+    if(u.hintTxt) u.hintTxt.textContent=lkUsesPass(cfg)?'向上轻扫输入密码':'向上轻扫解锁';
+    if(u.hint) u.hint.setAttribute('aria-label',lkUsesPass(cfg)?'输入锁屏密码':'解锁');
+  }
+
+  /* ===================== 横幅 ===================== */
+  function lkBannerModels(){
+    var cfg=lkGetConfig();
+    if(!cfg.showBanner) return [];
+    if(cfg.preferMsg){
+      var notes=lkReadNotes(), valid=[];
+      notes.forEach(function(n){ if(lkNoteValid(n)) valid.push(n); });
+      if(valid.length!==notes.length) lkWriteNotes(valid);
+      if(valid.length){
+        return valid.map(function(n){ n.time=lkAgo(n.ts); return n; });
+      }
+    }
+    return [{id:'',kind:'custom',rid:'',title:'Tobi · 此刻',message:cfg.bannerText,glyph:'T',ts:0,time:''}];
+  }
+  function lkBannerHTML(m,flash){
+    var label=lkClean(m.title+'：'+m.message);
+    return '<button type="button" class="lk-banner'+(flash?' flash':'')+'" data-lknid="'+lkEsc(m.id||'')+'" aria-label="'+lkEsc(label)+'">'+
+      '<span class="lk-banner-ic" aria-hidden="true">'+lkEsc(m.glyph||'T')+'</span>'+
+      '<span class="lk-banner-body">'+
+        '<span class="lk-banner-hd"><b>'+lkEsc(m.title)+'</b>'+(m.time?'<time>'+lkEsc(m.time)+'</time>':'')+'</span>'+
+        '<span class="lk-banner-msg">'+lkEsc(m.message||'给你发来一条消息')+'</span>'+
+      '</span>'+
+      '<span class="lk-banner-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>'+
+    '</button>';
+  }
+  function lkRenderBanner(flash){
+    var u=lkUI(); if(!u.banner) return;
+    var models=lkBannerModels();
+    u.banner.innerHTML=models.map(function(m,i){ return lkBannerHTML(m,!!flash&&i===0); }).join('');
+  }
+
+  /* ===================== 数字密码 ===================== */
+  function lkDotsRender(){
+    var u=lkUI(); if(!u.dots) return;
+    var cfg=lkGetConfig(), len=Math.max(0,Math.min(8,cfg.passLen||0)), html='';
+    for(var i=0;i<len;i++) html+='<i class="'+(i<state.digits.length?'on':'')+'"></i>';
+    u.dots.innerHTML=html;
+    u.dots.setAttribute('aria-label','已输入 '+state.digits.length+' 位，共 '+len+' 位');
+    if(u.pass) u.pass.classList.toggle('has-digit',state.digits.length>0);
+  }
+  function lkPassHide(clearPending){
+    var u=lkUI();
+    clearTimeout(state.pinT); state.pinT=null;
+    clearTimeout(state.errT); state.errT=null;
+    state.passOpen=false; state.checking=false; state.digits='';
+    if(clearPending) state.pending=null;
+    if(u.pass){ u.pass.classList.remove('on'); u.pass.setAttribute('aria-hidden','true'); }
+    if(u.root) u.root.classList.remove('lk-pass-open');
+    if(u.forgotNote) u.forgotNote.classList.remove('on');
+    if(u.err) u.err.textContent='';
+    lkDotsRender();
+  }
+  function lkPassShow(firstDigit){
+    if(!state.open) return;
+    var cfg=lkGetConfig();
+    if(!lkUsesPass(cfg)){ lkUnlockNow(); return; }
+    var u=lkUI();
+    state.passOpen=true; state.checking=false; state.digits='';
+    if(firstDigit!=null) state.digits=lkPinNorm(firstDigit).slice(0,cfg.passLen);
+    if(u.pass){ u.pass.classList.add('on'); u.pass.setAttribute('aria-hidden','false'); u.pass.scrollTop=0; }
+    if(u.root) u.root.classList.add('lk-pass-open');
+    if(u.forgotNote) u.forgotNote.classList.remove('on');
+    if(u.err) u.err.textContent='';
+    lkRefreshTime();
+    lkDotsRender();
+    try{ u.pass.focus({preventScroll:true}); }catch(e){}
+    if(state.digits.length===cfg.passLen){
+      clearTimeout(state.pinT);
+      state.pinT=setTimeout(lkSubmitPin,90);
+    }
+  }
+  function lkShake(){
+    var u=lkUI(); if(!u.dots) return;
+    u.dots.classList.remove('shake'); void u.dots.offsetWidth; u.dots.classList.add('shake');
+    clearTimeout(state.shakeT);
+    state.shakeT=setTimeout(function(){ if(u.dots) u.dots.classList.remove('shake'); },460);
+  }
+  function lkInputDigit(d){
+    if(!state.open||!state.passOpen) return;
+    var cfg=lkGetConfig();
+    if(!lkUsesPass(cfg)||state.checking) return;
+    var digit=lkPinNorm(d).charAt(0);
+    if(!digit||state.digits.length>=cfg.passLen) return;
+    state.digits+=digit;
+    var u=lkUI(); if(u.err) u.err.textContent='';
+    lkDotsRender();
+    if(state.digits.length===cfg.passLen){
+      clearTimeout(state.pinT);
+      state.pinT=setTimeout(lkSubmitPin,90);
+    }
+  }
+  function lkDeleteDigit(){
+    if(!state.open||!state.passOpen||state.checking) return;
+    clearTimeout(state.pinT); state.pinT=null;
+    state.digits=state.digits.slice(0,-1);
+    var u=lkUI(); if(u.err) u.err.textContent='';
+    lkDotsRender();
+  }
+  function lkSubmitPin(){
+    if(!state.open||!state.passOpen||state.checking) return;
+    var cfg=lkGetConfig();
+    if(!lkUsesPass(cfg)){ lkUnlockNow(); return; }
+    if(state.digits.length!==cfg.passLen) return;
+    state.checking=true;
+    var ok=false;
+    try{ ok=(lkPinHash(state.digits,cfg.passSalt)===String(cfg.passHash).toLowerCase()); }catch(e){ ok=false; }
+    if(ok){
+      lkPassHide(false);
+      lkUnlockNow();
+      return;
+    }
+    state.checking=false; state.digits='';
+    lkDotsRender(); lkShake();
+    var u=lkUI();
+    if(u.err) u.err.textContent='密码不对，请重试';
+    clearTimeout(state.errT);
+    state.errT=setTimeout(function(){ if(u.err) u.err.textContent=''; },1800);
+  }
+  function lkPassCancel(){
+    lkPassHide(true);
+  }
+
+  /* ===================== 显示 / 隐藏 / 解锁 ===================== */
+  function lkUnlockNow(){
+    if(!state.open) return;
+    var pending=state.pending; state.pending=null;
+    lkPassHide(false);
+    lkDismiss();
+    var handler=null;
+    if(pending && pending.sid){ handler=sysHandlers[pending.sid]||null; delete sysHandlers[pending.sid]; }
+    if(pending && pending.noteId) lkRemoveNoteById(pending.noteId,true);
+    if(pending && (pending.rid||handler)){
+      setTimeout(function(){
+        try{
+          if(pending.rid){ if(typeof window.__tobiLockOpenChat==='function') window.__tobiLockOpenChat(pending.rid); }
+          else if(handler) handler();
+        }catch(e){}
+      },140);
+    }
+  }
+  function lkRequestUnlock(){
+    if(!state.open||state.passOpen) return;
+    var cfg=lkGetConfig();
+    if(lkUsesPass(cfg)) lkPassShow(null);
+    else lkUnlockNow();
+  }
+  function lkBannerTap(noteId){
+    if(!state.open||state.passOpen) return;
+    if(!noteId){ state.pending=null; lkRequestUnlock(); return; }
+    var found=null;
+    lkBannerModels().forEach(function(m){ if(m.id&&String(m.id)===String(noteId)) found=m; });
+    if(!found){ state.pending=null; lkRequestUnlock(); return; }
+    state.pending=found.kind==='sys'?{sid:found.id,noteId:found.id}:{rid:found.rid,noteId:found.id,name:found.name||''};
+    lkRequestUnlock();
+  }
+  function lkSyncTopbar(){
+    var u=lkUI(); if(!u.root) return;
+    var on=false;
+    try{ on=document.documentElement.classList.contains('sb-on'); }catch(e){}
+    u.root.classList.toggle('lk-nosb',!on);
+  }
+  function lkShow(){
+    if(state.open||!lkCanShow()) return false;
+    var u=lkUI(); if(!u.root) return false;
+    state.open=true; state.pending=null; state.swipeAt=0; state.down=null;
+    clearTimeout(state.sleepT); state.sleepT=null;
+    u.root.classList.remove('lk-pass-open');
+    u.root.classList.add('on'); u.root.setAttribute('aria-hidden','false');
+    lkSyncTopbar();
+    lkPassHide(false);
+    lkSetInert(true);
+    lkSessionSet(true);
+    lkRefreshBg();
+    lkRefreshTime();
+    lkRenderBanner(false);
+    lkDotsRender();
+    try{ document.documentElement.classList.add('tobi-lock-on'); }catch(e){}
+    clearInterval(state.tick);
+    state.tick=setInterval(lkRefreshTime,1000);
+    try{ u.root.focus({preventScroll:true}); }catch(e){}
+    return true;
+  }
+  function lkDismiss(){
+    if(!state.open) return;
+    var u=lkUI();
+    state.open=false; state.pending=null; state.down=null; state.swipeAt=0;
+    clearInterval(state.tick); state.tick=null;
+    clearTimeout(state.sleepT); state.sleepT=null;
+    clearTimeout(state.errT); state.errT=null;
+    clearTimeout(state.shakeT); state.shakeT=null;
+    if(u.root){
+      // 解锁时直接收起，不把锁屏的淡出和主界面露出的过程叠在一起；下方内容只在关锁的同一帧恢复。
+      u.root.style.transition='none';
+      u.root.classList.remove('on','lk-pass-open');
+      u.root.setAttribute('aria-hidden','true');
+      setTimeout(function(){ if(u.root&&!state.open) u.root.style.transition=''; },80);
+    }
+    lkSetInert(false);
+    lkSessionSet(false);
+    try{ document.documentElement.classList.remove('tobi-lock-on'); }catch(e){}
+  }
+
+  /* ===================== 事件 ===================== */
+  function lkCloseForgot(){
+    var u=lkUI(); if(u.forgotNote) u.forgotNote.classList.remove('on');
+  }
+  function lkClick(e){
+    if(!state.open) return;
+    var t=e.target;
+    if(!t||!t.closest) return;
+    if(state.passOpen&&!t.closest('#lkPass')) return;
+    if(t.closest('#lkUnlockHint')){
+      if(state.swipeAt&&Date.now()-state.swipeAt<450) return;
+      lkRequestUnlock(); return;
+    }
+    var bn=t.closest('.lk-banner');
+    if(bn){ lkBannerTap(bn.getAttribute('data-lknid')||''); return; }
+    if(t.closest('#lkPassCancel')){ lkPassCancel(); return; }
+    if(t.closest('#lkForgot')){
+      var u=lkUI();
+      if(u.forgotNote) u.forgotNote.classList.toggle('on');
+      return;
+    }
+    var d=t.closest('[data-lk-digit]');
+    if(d){ lkInputDigit(d.getAttribute('data-lk-digit')); return; }
+    if(t.closest('[data-lk-del]')){ lkDeleteDigit(); return; }
+  }
+  function lkDown(e){
+    if(!state.open||state.passOpen) return;
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    state.down={x:e.clientX,y:e.clientY,t:Date.now()};
+  }
+  function lkUp(e){
+    if(!state.down||!state.open||state.passOpen){ state.down=null; return; }
+    var p=state.down; state.down=null;
+    var dx=Math.abs(e.clientX-p.x), dy=p.y-e.clientY, dt=Date.now()-p.t;
+    if(dy>=52&&dx<=90&&dt<=1400){
+      state.swipeAt=Date.now();
+      lkRequestUnlock();
+    }
+  }
+  function lkKey(e){
+    if(!state.open) return;
+    // 登录失效、年龄确认或使用时长闸门出现时，它们必须仍能接收键盘；锁屏会在闸门结束后重新露出。
+    try{
+      var rt=document.documentElement;
+      if(rt.classList.contains('need-login')||rt.classList.contains('usageHold')||document.querySelector('#ageGate.on')||document.getElementById('usageGate')) return;
+    }catch(err){}
+    var k=e.key;
+    // 焦点已经在锁屏按钮上（横幅 / 数字键 / 取消等）时，让 Enter / 空格执行按钮本身的无障碍操作。
+    try{
+      if((k==='Enter'||k===' ')&&e.target&&e.target.closest&&e.target.closest('#tobiLock button')){
+        e.stopImmediatePropagation(); return;
+      }
+    }catch(err2){}
+    if(state.passOpen){
+      if(k>='0'&&k<='9'){
+        e.preventDefault(); e.stopImmediatePropagation();
+        if(!e.repeat) lkInputDigit(k);
+        return;
+      }
+      if(k==='Backspace'){
+        e.preventDefault(); e.stopImmediatePropagation();
+        if(!e.repeat) lkDeleteDigit();
+        return;
+      }
+      if(k==='Enter'){
+        e.preventDefault(); e.stopImmediatePropagation();
+        lkSubmitPin(); return;
+      }
+      if(k==='Escape'){
+        e.preventDefault(); e.stopImmediatePropagation();
+        lkPassCancel(); return;
+      }
+      e.stopImmediatePropagation(); return;
+    }
+    if(k==='Enter'||k===' '||k==='ArrowUp'){
+      e.preventDefault(); e.stopImmediatePropagation();
+      lkRequestUnlock(); return;
+    }
+    if(k>='0'&&k<='9'){
+      var cfg=lkGetConfig();
+      if(lkUsesPass(cfg)){
+        e.preventDefault(); e.stopImmediatePropagation();
+        if(!e.repeat) lkPassShow(k);
+        return;
+      }
+    }
+    if(k==='Backspace'){ e.preventDefault(); e.stopImmediatePropagation(); return; }
+    e.stopImmediatePropagation();
+  }
+  function lkStartupTry(attempt){
+    if(startupDone||!startupRequested) return;
+    if(document.documentElement.classList.contains('need-login')){
+      startupWaiting=true; return;
+    }
+    var sp=document.getElementById('pgSplash');
+    var spReady=!sp||sp.classList.contains('fadeout')||sp.classList.contains('gone');
+    if(!spReady&&(attempt||0)<20){
+      setTimeout(function(){ lkStartupTry((attempt||0)+1); },300);
+      return;
+    }
+    if(!spReady) return;
+    if(document.querySelector('#ageGate.on')){
+      setTimeout(function(){ lkStartupTry((attempt||0)+1); },400);
+      return;
+    }
+    startupDone=true; startupWaiting=false;
+    var cfg=lkGetConfig();
+    if(cfg.onLaunch||lkSessionRead()){
+      clearTimeout(state.sleepT);
+      // 同步显示，避免登录完成后先绘出一帧桌面再弹锁屏。
+      if(lkCanShow()) lkShow();
+    }
+  }
+  function lkStartup(){
+    startupRequested=true;
+    lkStartupTry(0);
+  }
+  function lkVisibility(){
+    if(document.hidden){
+      clearTimeout(state.sleepT);
+      state.sleepT=setTimeout(function(){
+        // 不在回调里再判断 document.hidden：有些浏览器会节流/挂起后台定时器，
+        // 等回到前台才执行；只要它是在隐藏期间排队的，就应当锁定。
+        if(!state.open&&lkCanShow()&&lkGetConfig().autoAway) lkShow();
+      },80);
+    }else if(state.open){
+      lkRefreshTime();
+    }
+  }
+  function lkBind(){
+    var u=lkUI(); if(!u.root) return;
+    u.root.addEventListener('click',lkClick);
+    if(u.base){
+      u.base.addEventListener('pointerdown',lkDown);
+      u.base.addEventListener('pointerup',lkUp);
+      u.base.addEventListener('pointercancel',function(){ state.down=null; });
+    }
+    document.addEventListener('keydown',lkKey,true);
+    document.addEventListener('visibilitychange',lkVisibility);
+    window.addEventListener('tobi-verified',function(){
+      if(startupRequested&&!startupDone&&startupWaiting){ startupWaiting=false; lkStartupTry(0); }
+    });
+    window.addEventListener('storage',function(e){
+      if(!state.open||!e) return;
+      if(e.key===CFG_KEY){
+        lkRefreshTime();
+        lkDotsRender();
+        lkRenderBanner(false);
+        if(!lkUsesPass(lkGetConfig())&&state.passOpen) lkPassHide(true);
+      }
+    });
+  }
+
+  /* ===================== 其它模块钩子 ===================== */
+  window.__tobiLockStartup=lkStartup;
+  window.__tobiLockNotify=function(rid,name,text){
+    if(!rid) return;
+    lkStoreNote({kind:'msg',rid:String(rid),name:lkClean(name).slice(0,32),message:lkClean(text).slice(0,160),ts:Date.now()});
+  };
+  window.__tobiLockSystemNotify=function(title,message,iconType,onClick){
+    var id=lkUid();
+    if(typeof onClick==='function') sysHandlers[id]=onClick;
+    lkStoreNote({id:id,kind:'sys',title:title,message:message,icon:iconType||'app',ts:Date.now()});
+  };
+  window.__tobiLockClearNote=function(rid){
+    if(rid){ lkRemoveNotesByRole(rid); return; }
+    var cleared=lkWriteNotes([]);
+    if(cleared){ Object.keys(sysHandlers).forEach(function(id){ delete sysHandlers[id]; }); if(state.open) lkRenderBanner(false); }
+  };
+
+  /* ===================== 设置页 API ===================== */
+  window.TobiLock={
+    version:'1.0',
+    getConfig:lkGetConfig,
+    update:function(patch){
+      var cfg=lkGetConfig(), p=patch&&typeof patch==='object'?patch:{};
+      ['onLaunch','autoAway','showBanner','preferMsg','bannerText'].forEach(function(k){
+        if(Object.prototype.hasOwnProperty.call(p,k)) cfg[k]=p[k];
+      });
+      var saved=lkSaveConfig(cfg);
+      if(saved&&state.open){
+        lkRefreshTime();
+        lkRenderBanner(false);
+      }
+      return saved;
+    },
+    setPassword:function(pin){
+      var p=lkPinNorm(pin);
+      if(p.length<4||p.length>8) return {ok:false,error:'密码需要 4–8 位数字'};
+      if(String(pin).replace(/\D+/g,'')!==String(pin)) return {ok:false,error:'密码只能包含数字'};
+      var cfg=lkGetConfig(), salt=lkNewSalt();
+      cfg.passSalt=salt;
+      cfg.passHash=lkPinHash(p,salt);
+      cfg.passLen=p.length;
+      var saved=lkSaveConfig(cfg);
+      if(!saved) return {ok:false,error:'保存失败，请检查本机存储空间'};
+      return {ok:true,cfg:saved};
+    },
+    clearPassword:function(){
+      var cfg=lkGetConfig();
+      cfg.passSalt=''; cfg.passHash=''; cfg.passLen=0;
+      var saved=lkSaveConfig(cfg);
+      if(!saved) return {ok:false,error:'保存失败，请检查本机存储空间'};
+      return {ok:true,cfg:saved};
+    },
+    checkPassword:function(pin){
+      var cfg=lkGetConfig();
+      if(!lkUsesPass(cfg)) return false;
+      if(String(pin).replace(/\D+/g,'')!==String(pin)) return false;
+      var p=lkPinNorm(pin);
+      if(!p||p.length!==cfg.passLen) return false;
+      return lkPinHash(p,cfg.passSalt)===cfg.passHash;
+    },
+    hasPassword:function(){ return lkUsesPass(lkGetConfig()); },
+    wallpaperStyle:lkBackgroundCSS,
+    hasCustomWallpaper:function(){ return !!lkGetConfig().bgImage; },
+    setWallpaperFile:lkSetWallpaperFile,
+    setWallpaperDataUrl:lkSetWallpaperDataUrl,
+    clearWallpaper:lkClearWallpaper,
+    lock:function(){ return lkShow(); },
+    isLocked:function(){ return state.open; },
+    refresh:function(){
+      if(!state.open) return;
+      lkSyncTopbar(); lkRefreshBg(); lkRefreshTime(); lkRenderBanner(false);
+    },
+    _test:{ sha256:lkSha256, pinHash:lkPinHash, normalize:lkNormalizeConfig, backgroundCSS:lkBackgroundCSS,
+      fmtTime:lkFmtTime, fmtDate:lkFmtDate, ago:lkAgo, bannerModels:lkBannerModels, notes:lkReadNotes, glyph:lkGlyph }
+  };
+
+  lkBind();
 })();
 </script>
 </body>
