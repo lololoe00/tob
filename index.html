@@ -7132,6 +7132,9 @@ html.usageHold body>#usageGate{display:flex!important;visibility:visible!importa
   .st-item .st-del{position:absolute;top:1px;right:1px;width:15px;height:15px;border:0;border-radius:50%;
     background:rgba(0,0,0,.55);color:#fff;font-size:11px;line-height:15px;text-align:center;display:none;z-index:2}
   .st-item.st-manage .st-del{display:block}
+  .st-item .st-ren{position:absolute;top:1px;left:1px;height:15px;padding:0 4px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.55);color:#fff;font-size:9.5px;line-height:15px;text-align:center;display:none;z-index:2}
+  .st-item.st-manage .st-ren{display:block}
   .st-empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);font-size:11.5px;padding:22px 10px;line-height:1.7}
   .st-panel .st-mini{padding:7px 8px;font-size:11.5px}
   /* dock 内顶部一行：分组 + 管理入口 */
@@ -29065,27 +29068,57 @@ function portraitGap122(r){
 }
 var avatarLock122=new Set();
 function candidates122(id){return albumList().filter(x=>x&&x.kind122==='avatar'&&x.role===id)}
-async function rotate122(id){
- if(avatarLock122.has(id)||document.hidden)return;
- let cfg=portraitCfg122(id),r=roleFind(id);if(!r||!roleInCurrentWorld(r)||r.deleted||!cfg.enabled||cfg.next>Date.now())return;
- if($('rf_avatar')||$('f_avatar')||$('sheetBody')&&$('sheetBody').querySelector('#wxAvUrl'))return;
- let gap=portraitGap122(r);if(!isFinite(gap))return;
+// 用户直接开口要换头像 / 催头像（“能不能换个头像”“你怎么还是这个头像”），
+// 不等自主更换的排期，立刻从该角色的「头像」相册里换一张。
+function avatarWish122(txt){
+ let s=String(txt||'').replace(/\s+/g,'');
+ if(!s||s.length>220)return false;
+ if(!/头像|avatar|pfp/i.test(s))return false;
+ // 明确拒绝：“别换 / 不用换 / 先别换”等，不算
+ if(/(别|不要|不用|不必|不想|不许|不准|先别|暂时别|暂时不要|没必要|不需要|懒得|禁止).{0,6}(换|改|变|动).{0,4}头像/.test(s))return false;
+ if(/头像.{0,14}(别|不要|不用|不必|不许|不准|别换|别改|不用换|不要换|不要改|先别换|先别|暂时别)/.test(s))return false;
+ // 已经换完 / 惊讶发问（“我换了新头像”“你怎么换头像了”“你换头像了吗”）不算要求
+ var _ask=/(能不能|可不可以|帮我|帮忙|麻烦|请|换个|换一个|换一下|换张|该换|快换|赶紧)/.test(s);
+ if(!_ask&&/(怎么|为什么|为啥|咋).{0,6}(换|改|更新).{0,4}头像(了|啦|呀|啊|吗|嘛)/.test(s))return false;
+ if(!_ask&&/你.{0,6}(换|改|更新).{0,4}头像(了|吗|嘛|啦|啊)/.test(s))return false;
+ if(!_ask&&/你.{0,6}(换|改|更新)了.{0,8}头像/.test(s))return false;
+ if(!_ask&&/(我|自己).{0,8}(换|改|更新)了.{0,8}(新|个|一个|张)?头像/.test(s))return false;
+ // 直接要求：换个头像 / 改头像 / 换一下头像 / 头像该换了 / 能不能换头像
+ if(/(换|改|变|更新|替换|刷新)[^，。！？!?]{0,8}头像/.test(s))return true;
+ if(/头像[^，。！？!?]{0,10}(换|改|变|更新|替换|刷新)/.test(s))return true;
+ // 嫌头像没换：“你怎么还是这个头像”“头像怎么还是原来的”
+ if(/(怎么|为什么|为啥|咋|怎么还|为什么还|还).{0,10}还是.{0,8}头像/.test(s))return true;
+ if(/头像.{0,10}(怎么|为什么|为啥|咋).{0,8}(还是|还)/.test(s))return true;
+ if(/(你|你的|TA|他|她).{0,6}(还是|还在用|还用的?|仍然是?|一直是).{0,8}头像/.test(s))return true;
+ if(/(怎么|为什么|为啥|咋).{0,6}(没|不).{0,4}(换|改|变).{0,4}头像/.test(s))return true;
+ if(/(change|switch|update).{0,12}(avatar|pfp)/i.test(s))return true;
+ return false;
+}
+async function rotate122(id, force){
+ if(avatarLock122.has(id)||document.hidden)return false;
+ let cfg=portraitCfg122(id),r=roleFind(id);if(!r||!roleInCurrentWorld(r)||r.deleted)return false;
+ if(!force&&(!cfg.enabled||cfg.next>Date.now()))return false;
+ if($('rf_avatar')||$('f_avatar')||$('sheetBody')&&$('sheetBody').querySelector('#wxAvUrl'))return false;
+ let gap=portraitGap122(r);
+ if(!isFinite(gap)){ if(!force)return false; gap=(6+Math.random()*8)*86400000; }
  let old=r.avatar,items=candidates122(id).filter(x=>x.id!==cfg.last&&albumKey(x.src)!==albumKey(old));
- if(!items.length)return;
+ if(!items.length){ if(force)try{toast('「'+String(r.name||'TA')+'」的头像相册里还没有别的照片可以换')}catch(e){} return false; }
  let pick=items[Math.floor(Math.random()*items.length)];
  avatarLock122.add(id);
  try{
  let data=await albumRead(pick.src),now=portraitCfg122(id);
- if(!data||!data.startsWith('data:image/')||roleFind(id)!==r||!roleInCurrentWorld(r)||r.avatar!==old||!now.enabled||now.next>Date.now()||!candidates122(id).some(x=>x.id===pick.id))return;
+ let blocked=force?false:(!now.enabled||now.next>Date.now());
+ if(!data||!data.startsWith('data:image/')||roleFind(id)!==r||!roleInCurrentWorld(r)||r.avatar!==old||blocked||!candidates122(id).some(x=>x.id===pick.id))return false;
  let initial=r.originalAvatar122===undefined;
  if(initial)r.originalAvatar122=old||'';
  r.avatar=data;
- if(!save(K_ROLE,ROLES)){r.avatar=old;if(initial)delete r.originalAvatar122;return}
- writeBucket('portrait122',id,{enabled:true,next:Date.now()+gap,last:pick.id});
+ if(!save(K_ROLE,ROLES)){r.avatar=old;if(initial)delete r.originalAvatar122;return false}
+ writeBucket('portrait122',id,{enabled:force?(cfg.enabled!==false):true,next:Date.now()+gap,last:pick.id});
  if(settings.curRoleId===id){settings.avatarImage=data;saveSettings();renderHeader();renderHeart();if(!isGroupChat())render()}
  if($('pgAlbum').classList.contains('on')&&ALB.owner122===id&&ALB.tab==='albums')albRender();
  if(typeof wxRender==='function'&&typeof homeEl!=='undefined'&&homeEl&&!homeEl.classList.contains('away'))wxRender()
- }catch(err){console.warn('头像更新失败',err)}finally{avatarLock122.delete(id)}
+ return true
+ }catch(err){console.warn('头像更新失败',err);return false}finally{avatarLock122.delete(id)}
 }
 async function due122(){if(document.hidden)return;for(let r of visibleRoles101())await rotate122(r.id)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)due122()});
@@ -34854,9 +34887,9 @@ function wxsOpenSet(){
         wxsSetRow('chat','聊天','自动回复')+
       '</div>'+
       '<div class="wxs-group">'+
-        wxsSetRow('theme','选择主题',skName+' · 经典绿白')+wxsSetRow('general','通用','')+wxsSetRow('privacy','隐私','')+wxsSetRow('about','关于 Tobi','v1.1.225')+
+        wxsSetRow('general','通用','')+wxsSetRow('privacy','隐私','')+wxsSetRow('about','关于 Tobi','v1.1.225')+
       '</div>'+
-      '<p class="wxs-set-note">这是按微信主题做的设置页；点「聊天」「通用」「选择主题」会进入 Tobi 原本对应的设置项。切换主题会同时改变消息、通讯录、发现和我的页面。</p>'+
+      '<p class="wxs-set-note">这是按微信主题做的设置页；点「聊天」「通用」会进入 Tobi 原本对应的设置项。主题可在「我」页点「选择主题」切换；切换后会同时改变消息、通讯录、发现和我的页面。</p>'+
     '</div>';
   $('wxsSetBack').onclick=function(){ pg.classList.remove('on'); };
   Array.prototype.forEach.call(pg.querySelectorAll('[data-set]'), function(b){
@@ -39118,11 +39151,32 @@ if(rounds112[key]%he===0&&!synced)generateHeart(false);
 
   }
 
+  /* 统一消息转文本：text 为空但带卡片的消息也要保留，不能因为 text 为空就把整条丢掉 */
+  function msgCtxText(m){
+    if(!m) return '';
+    var txt=String(m.text||(m.voice&&m.voice.text)||'');
+    if(!m.card) return txt;
+    var c=m.card, ct='';
+    try{
+      if(c.type==='bili' && typeof biliCardCtx==='function') ct=biliCardCtx(c, m.role);
+      else if(c.type==='read-summary' && typeof readCardCtx==='function') ct=readCardCtx(c, m.role, txt);
+      else if(typeof listenCardCtx==='function') ct=listenCardCtx(c, m.role, txt);
+    }catch(e){ ct=''; }
+    if(!ct){ try{ if(typeof cardSummary==='function') ct=cardSummary(m); }catch(e){} }
+    if(!ct){
+      var nm=String(c.name||c.title||c.book||(c.song&&c.song.name)||c.shop||c.item||'').replace(/\s+/g,' ').slice(0,80);
+      ct='【卡片'+(c.type?('·'+c.type):'')+'】'+(nm||'');
+    }
+    if(txt && ct.indexOf(txt)>=0) return ct;
+    return ct + (txt ? ('\n'+txt) : '');
+  }
+  try{ window.msgCtxText=msgCtxText; }catch(e){}
+
   function transcriptOf(list, charName, userName){
     var cn = charName || settings.charName || 'TA';
     var un = userName || activeUserName();
     return list.map(function(m){
-      var body=String(m.text).replace(/\s+/g,' ').slice(0,160);
+      var body=msgCtxText(m).replace(/\s+/g,' ').slice(0,220);
       // 旁白 / 动作不是谁说的话：带上标记，别让记忆把它们写成角色的台词
       if(m.narr) return '（旁白）'+body;
       if(m.act) return '（动作）'+body;
@@ -39154,8 +39208,8 @@ if(rounds112[key]%he===0&&!synced)generateHeart(false);
       if(!Array.isArray(arr)) return;
       var lines=[];
       arr.forEach(function(m){
-        if(!m || !m.text || m.error || m.pending) return;
-        var txt=String(m.text).replace(/\s+/g,' ').slice(0,90);
+        if(!m || !(m.text || m.card || (m.voice&&m.voice.text)) || m.error || m.pending) return;
+        var txt=msgCtxText(m).replace(/\s+/g,' ').slice(0,120);
         lines.push('  '+(m.role==='user'?otherLabel:selfLabel)+'：'+txt);
       });
       if(!lines.length) return;
@@ -39185,7 +39239,7 @@ if(!apiReadyFor('chat')){if(force&&!(ctx&&ctx.silent))toast('请先配置聊天�
     var tok = convToken();   // 心声属于发起时的那个角色，切走后不能再写进别人
     // 线下点头像也走这里：喂线下这一幕的剧情，而不是手机里的聊天记录
     var off = !!(ctx && ctx.offline);
-    var hist = off ? (ctx.hist||[]).slice(-14) : messages.filter(function(m){ return m.text && !m.error; }).slice(-12);
+    var hist = off ? (ctx.hist||[]).slice(-14) : messages.filter(function(m){ return (m.text || m.card || (m.voice&&m.voice.text)) && !m.error; }).slice(-12);
 if(!hist.length){if(force&&!(ctx&&ctx.silent))toast('还没有可推算的对话');return}
     var histText = off ? String(ctx.text||'') : transcriptOf(hist);
     if(off && !histText) return;
@@ -39747,7 +39801,7 @@ want:heartPure(o.want==null?heart.want:o.want).replace(/\s+/g,' '),
 
   function pendingDigest(){
     var last = MEM.lastTs || 0;
-    return messages.filter(function(m){ return m.text && !m.error && (m.ts||0) > last; });
+    return messages.filter(function(m){ return (m.text || m.card) && !m.error && (m.ts||0) > last; });
   }
 
   function normText(s){
@@ -40185,7 +40239,7 @@ if(heartOpen)translateHeart122($('heartCard'));
     } else if(k==='regen'){
       if((typeof isConfigured==='function' && !isConfigured()) && !subApiForApp('chat')){ toast('还没配置模型：右上角设置 → 接口'); return; }
       if(heartBusy112()){ toast('正在生成，稍等一下'); return; }
-      if(!messages.some(function(m){ return m.text && !m.error; })){ toast('先聊几句，才有可推算的内容'); return; }
+      if(!messages.some(function(m){ return (m.text || m.card) && !m.error; })){ toast('先聊几句，才有可推算的内容'); return; }
       toast('正在重新推算这一刻的心声…');
       try{ generateHeart(true); }catch(e){ toast('重新生成失败'); }
     } else if(k==='del'){
@@ -40267,7 +40321,7 @@ heartSyncTick++;heart=JSON.parse(JSON.stringify(HEART_EMPTY));
     syncLen(); ta.addEventListener('input', syncLen);
 
     $('hsAuto').onclick=function(){ this.classList.toggle('on'); };
-$('hsGen').onclick=function(){if(!heartBusy112()&&apiReadyFor('chat')&&messages.some(function(m){return m.text&&!m.error}))toast('正在重新推算…');generateHeart(true)};
+$('hsGen').onclick=function(){if(!heartBusy112()&&apiReadyFor('chat')&&messages.some(function(m){return (m.text||m.card)&&!m.error}))toast('正在重新推算…');generateHeart(true)};
     // 展示方案：点了就地切卡片，保存后才落库
     var _pick=$('hsPick');
     function syncModeHint(){
@@ -40516,7 +40570,7 @@ if(stale&&settings.autoState!==false)generateHeart(false,{silent:true});
     saveMessages();
     abortChatRuntime();   // 上一条还在路上的回复、动画计时器全部作废
     closeSheet(); render(); scrollDown();
-    var hasUser = messages.some(function(m){ return m.role==='user' && m.text && !m.error; });
+    var hasUser = messages.some(function(m){ return m.role==='user' && (m.text||m.card) && !m.error; });
     if(!hasUser){ toast('前面没有可回复的话了'); return; }
     if(!apiReadyFor('chat')){ toast('先去设置里填接口和模型'); return; }
     fireReply();
@@ -42533,6 +42587,8 @@ if(CT==='kin'||CT==='shop')card.classList.add(CT+'107');      if(CT==='bili'){
       var um={ id:uid(), role:'user', text:text, ts:Date.now(), localOnly:true };
       if(quoteMsg) um.q={ name:quoteMsg.name, text:quoteMsg.text, id:quoteMsg.id };
       pushMessage(um);
+      // 用户直接要求换头像 / 催头像：不等自主更换排期，立刻从角色的头像相册换一张
+      try{ if(!isGroupChat() && settings.curRoleId && avatarWish122(text)) rotate122(settings.curRoleId, true); }catch(e){}
       // 深渊回廊：只有玩家亲口说出「我也在玩」，这个角色才算知情
       try{
         if(!isGroupChat() && settings.curRoleId && window.AbyssGame && window.AbyssGame.noteUserMention){
@@ -54848,9 +54904,6 @@ MEM.lastTs=0;MEM.offAfter119=Date.now();
 
       '<div class="grp" id="m_heartgrp" style="display:none"><div class="grp-hd"><span class="cn">心声</span><span class="vdiv"></span><span class="en">Heart</span><span class="r-inline"><button class="jbtn" type="button" id="m_heartopen">打开</button></span></div><div class="grp-hr"></div></div>'+
 
-      '<div class="grp" id="m_skingrp" style="padding:4px 12px 10px">'+
-      '<button class="jbtn" type="button" id="m_theme_pick" style="width:100%;padding:9px 12px;font-size:12.5px">选择主题 · 当前：'+esc(window.TobiChatSkin?window.TobiChatSkin.name():'Tobi 主题')+'</button>'+
-      '</div>'+
       sectionTitle('设置')+
       '<div class="tabs2">'+
         '<button class="tab2 on" data-t="chat" type="button">设置和行为</button>'+
@@ -55494,7 +55547,6 @@ MEM.lastTs=0;MEM.offAfter119=Date.now();
         else _hg.style.display='none';
       }
     }catch(e){}
-    var _mtp=$('m_theme_pick'); if(_mtp) _mtp.onclick=function(){ closeSheet(); try{ window.TobiChatSkin.pick(); }catch(e){} };
     prRender();
     wbRefreshBindingSelect();
     arrangeChatCats();
@@ -58103,8 +58155,8 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
       // 通话不是从零开始：把刚聊过的几句也带上，接得上话题
       var ctx=[];
       try{
-        ctx=messages.filter(function(m){ return m && m.text && (m.role==='user'||m.role==='assistant') && !m.error && !m.pending; })
-                   .slice(-6).map(function(m){ return { role:m.role, text:String(m.text) }; });
+        ctx=messages.filter(function(m){ return m && (m.text||m.card) && (m.role==='user'||m.role==='assistant') && !m.error && !m.pending; })
+                   .slice(-6).map(function(m){ return { role:m.role, text:msgCtxText(m) }; });
       }catch(e){ ctx=[]; }
       var pr=buildPrompt({ callMsgs:ctx.concat(callHist).slice(-16), callMode:true, callType:callType, callOpening:opening });
       payload=pr.messages;
@@ -58785,7 +58837,36 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
         }
       });
     }
+    // 上传时没填名称的旧表情自动补名（表情、表情2…）；
+    // 否则 AI 的「可用表情包」列表里永远不会出现它们，只能叫到内置表情。
+    var _named=false;
+    for(var _gi=0;_gi<g.length;_gi++){
+      var _its=(g[_gi]&&g[_gi].items)||[];
+      for(var _ii=0;_ii<_its.length;_ii++){
+        var _it=_its[_ii];
+        if(_it && _it.img && !_it.builtin && !String(_it.name||'').trim()){
+          _it.name=stickerAutoName('表情', _it, g);
+          _named=true;
+        }
+      }
+    }
+    if(_named){ try{ saveSettings(); }catch(e){} }
     return g;
+  }
+  // 生成不重名的表情名称：优先用上传文件名，其次「表情」加序号；
+  // 名称里的顿号/逗号/换行会破坏提示词中的「可用表情包」列表，统一清理掉。
+  function stickerAutoName(base, self, groups){
+    base=String(base||'').replace(/\.[A-Za-z0-9]{1,5}$/,'').replace(/[、，,。;；\r\n\t]+/g,' ').replace(/\s+/g,' ').trim().slice(0,16) || '表情';
+    var used={};
+    (groups || stickerGroups()).forEach(function(g){
+      ((g&&g.items)||[]).forEach(function(it){
+        if(!it || it===self) return;
+        var nm=String(it.name||'').trim(); if(nm) used[nm]=1;
+      });
+    });
+    if(!used[base]) return base;
+    var i=2; while(used[base+i]) i++;
+    return base+i;
   }
   function stickerGroup(id){
     var g=stickerGroups();
@@ -58950,7 +59031,7 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
         var isImg=!!it.img;
         var inner=isImg?'<img src="'+esc(it.img)+'" alt="表情">':esc(it.emoji||'表情');
         return '<div class="st-item'+(mode==='manage'?' st-manage':'')+'" data-stid="'+esc(it.id)+'">'+
-          inner+(mode==='manage'?'<button class="st-del" type="button" data-stdel="'+esc(it.id)+'" title="删除">×</button>':'')+'</div>';
+          inner+(mode==='manage'?'<button class="st-ren" type="button" data-stren="'+esc(it.id)+'" title="改名">改</button><button class="st-del" type="button" data-stdel="'+esc(it.id)+'" title="删除">×</button>':'')+'</div>';
       }).join('');
       if(!items) items='<div class="st-empty">这个分组还没有表情<br>'+(mode==='manage'?'点下面按钮从相册多选或粘贴图片链接导入':'去「我的 · 表情」里添加')+'</div>';
       var manageBar = mode==='manage'
@@ -58965,7 +59046,7 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
         : '';
       openSheet('<div class="st-panel">'+
         '<h3>表情包</h3>'+
-        (mode==='manage'?'<p class="hint">建分组、从相册多选上传、粘贴图片链接，或导入 TXT / DOCX 文件；聊天里点表情即可发送。</p>':'<p class="hint">点一个表情直接发到聊天里。</p>')+
+        (mode==='manage'?'<p class="hint">建分组、从相册多选上传、粘贴图片链接，或导入 TXT / DOCX 文件；点表情左上角「改」可改名，AI 按名称调用表情。聊天里点表情即可发送。</p>':'<p class="hint">点一个表情直接发到聊天里。</p>')+
         '<div class="st-groups">'+tabs+'</div>'+
         '<div class="st-grid">'+items+'</div>'+manageBar+'</div>', mode==='send');
       bind();
@@ -58978,7 +59059,7 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
         var added=0;
         (items||[]).forEach(function(it){
           if(!it || !it.img || seen[it.img]) return;
-          seen[it.img]=1; cur.items.push({ id:uid(), img:it.img, name:it.name||'' }); added++;
+          seen[it.img]=1; cur.items.push({ id:uid(), img:it.img, name:String(it.name||'').trim() || stickerAutoName('表情', null) }); added++;
         });
         stickerSave(); draw();
         var total=(items||[]).length;
@@ -59019,6 +59100,26 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
             if(settings.stickerHidden.indexOf(id)<0) settings.stickerHidden.push(id);
           }
           stickerSave(); draw(); toast('已删除表情');
+        };
+      });
+      Array.prototype.forEach.call(body.querySelectorAll('[data-stren]'), function(b){
+        b.onclick=function(e){
+          e.stopPropagation();
+          var id=b.getAttribute('data-stren'), cur=stickerGroup(ST_CUR), it=null;
+          for(var i=0;i<(cur.items||[]).length;i++) if(cur.items[i].id===id) it=cur.items[i];
+          if(!it) return;
+          openSheet('<h3>表情改名</h3><p class="hint">AI 按这个名字调用表情，起个短好记的（如「猫猫」「无语」），最多 16 个字。</p>'+
+            '<div class="field"><label>表情名称</label><input id="stnName" type="text" maxlength="16" value="'+esc(it.name||'')+'"></div>'+
+            '<div class="actions"><button class="btn ghost" id="stnCancel" type="button">取消</button><button class="btn primary" id="stnOk" type="button">保存</button></div>');
+          $('stnCancel').onclick=function(){ openStickers('manage'); };
+          $('stnOk').onclick=function(){
+            var nm=$('stnName').value.trim();
+            if(!nm){ toast('填个名称'); return; }
+            var dup=false;
+            stickerGroups().forEach(function(g){ ((g&&g.items)||[]).forEach(function(x){ if(x!==it && String(x.name||'').trim()===nm) dup=true; }); });
+            if(dup){ toast('已有同名表情，换个名字'); return; }
+            it.name=nm; stickerSave(); openStickers('manage'); toast('已改名');
+          };
         };
       });
       var ng=$('stNewGroup'); if(ng) ng.onclick=function(){
@@ -59064,14 +59165,20 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
         cur.items=kept; stickerSave(); draw(); toast('已清理 '+removed+' 个重复表情');
       };
       var al=$('stAlbum'); if(al) al.onclick=function(){
-        pickImages(function(urls){
-          if(!urls.length){ toast('没选到图片'); return; }
+        pickImages(function(list){
+          if(!list.length){ toast('没选到图片'); return; }
           var cur=stickerGroup(ST_CUR); cur.items=cur.items||[];
           var seen={}; cur.items.forEach(function(it){ if(it&&it.img) seen[it.img]=1; });
           var added=0;
-          urls.forEach(function(u){ if(!seen[u]){ cur.items.push({id:uid(),img:u}); seen[u]=1; added++; } });
-          stickerSave(); draw(); toast(added?('已导入 '+added+' 个表情'+(added<urls.length?'（已跳过 '+(urls.length-added)+' 张重复）':'')):'这些图片都已在表情包里');
-        });
+          list.forEach(function(ent){
+            var u=ent&&ent.url?ent.url:ent;
+            if(!u || seen[u]) return;
+            seen[u]=1;
+            cur.items.push({id:uid(),img:u,name:stickerAutoName((ent&&ent.name)||'表情', null)});
+            added++;
+          });
+          stickerSave(); draw(); toast(added?('已导入 '+added+' 个表情'+(added<list.length?'（已跳过 '+(list.length-added)+' 张重复）':'')):'这些图片都已在表情包里');
+        }, true);
       };
       var fl=$('stFile'); if(fl) fl.onclick=function(){
         var inp=document.createElement('input');
@@ -59130,7 +59237,7 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
           var cur=stickerGroup(ST_CUR); cur.items=cur.items||[];
           var seen={}; cur.items.forEach(function(it){ if(it&&it.img) seen[it.img]=1; });
           var added=0;
-          lines.forEach(function(u){ if(!seen[u]){ cur.items.push({id:uid(),img:u}); seen[u]=1; added++; } });
+          lines.forEach(function(u){ if(!seen[u]){ cur.items.push({id:uid(),img:u,name:stickerAutoName('表情', null)}); seen[u]=1; added++; } });
           stickerSave(); draw(); toast(added?('已导入 '+added+' 个表情'+(added<lines.length?'（已跳过 '+(lines.length-added)+' 张重复）':'')):'这些图片都已在表情包里');
         };
       };
@@ -59912,7 +60019,7 @@ return out;
     var story=offStoryLoad(), daily=offMode()!=='script', last=daily?offLastScene(o):null;
     var prevMsgs=last&&last.msgs||[], boundary=last?(Number((prevMsgs[prevMsgs.length-1]||{}).ts)||Number(last.endedAt)||0):0;
 var recent=(daily&&Array.isArray(messages)?messages:[]).filter(function(m){
-      return m&&m.text&&!m.error&&!m.pending&&!m.localOnly&&(!boundary||Number(m.ts)>boundary);
+      return m&&(m.text||m.card)&&!m.error&&!m.pending&&!m.localOnly&&(!boundary||Number(m.ts)>boundary);
     }).slice(-c.ctxTurns);
     var _firstOffTs=daily&&o.meeting?o.meeting.startedAt:0;
     if(!_firstOffTs)for(var _si=0;_si<story.length;_si++){ if(story[_si] && story[_si].ts){ _firstOffTs=Number(story[_si].ts)||0; break; } }
@@ -59926,7 +60033,7 @@ var recent=(daily&&Array.isArray(messages)?messages:[]).filter(function(m){
       if(m.narr) return '（旁白）'+String(m.text||'').replace(/\s+/g,' ').slice(0,120);
       // 线上动描同理：是动作不是台词
       if(m.act) return '（动作）'+String(m.text||'').replace(/\s+/g,' ').slice(0,120);
-      return (m.role==='user'?un:nm)+'：'+String(m.text||'').replace(/\s+/g,' ').slice(0,120);
+      return (m.role==='user'?un:nm)+'：'+msgCtxText(m).replace(/\s+/g,' ').slice(0,150);
     }
     if(preChat.length){
       out.push('【见面之前的线上聊天】');
@@ -60574,12 +60681,12 @@ return {nm:nm,un:raw||'对方',named:!!raw};
   function fanMaterial(){
     var N=fanNames(), nm=N.nm, un=N.un;
     var out=[];
-    var on=(Array.isArray(messages)?messages:[]).filter(function(m){ return m && !m.error && String(m.text||'').trim(); }).slice(-20);
+    var on=(Array.isArray(messages)?messages:[]).filter(function(m){ return m && !m.error && (m.text||m.card); }).slice(-20);
     if(on.length){
       out.push('【线上聊天 · 最近】');
       on.forEach(function(m){
         var who=(m.role==='user')?un:nm;
-        out.push(who+'：'+String(m.text||'').replace(/\s+/g,' ').slice(0,110));
+        out.push(who+'：'+msgCtxText(m).replace(/\s+/g,' ').slice(0,150));
       });
     }
 var st=offMode()==='script'?[]:offStoryLoad();
@@ -65923,7 +66030,7 @@ if(r.networkTouched||roleNetwork(r).length)return;
     }
   }
   // 相册多选 → 逐张压缩为 dataURL，全部完成后回调数组
-  function pickImages(done){
+  function pickImages(done, withMeta){
     var f=document.createElement('input');
     f.type='file'; f.accept='image/*'; f.multiple=true;
     f.onchange=function(){
@@ -65935,7 +66042,12 @@ if(r.networkTouched||roleNetwork(r).length)return;
         var isGif=/image\/gif/i.test(file.type||'') || /\.gif$/i.test(file.name||'');
         fr.onload=function(){
           // GIF 直接保留原始 dataURL，保留动画帧
-          if(isGif){ out[ix]=String(fr.result||''); if(--left===0) done(out.filter(Boolean)); return; }
+          if(isGif){
+            var _gu=String(fr.result||'');
+            out[ix]=withMeta?{url:_gu,name:String(file.name||'')}:_gu;
+            if(--left===0) done(out.filter(Boolean));
+            return;
+          }
           var img=new Image();
           img.onload=function(){
             var max=400, w=img.width, h=img.height;
@@ -65944,7 +66056,7 @@ if(r.networkTouched||roleNetwork(r).length)return;
             var ctx=cv.getContext('2d'); ctx.clearRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
             var url=canvasUrl(cv,ctx,w,h,0.82);
             if(!url){ try{ url=String(fr.result||''); }catch(e){ url=''; } }
-            out[ix]=url;
+            out[ix]=withMeta?{url:url,name:String(file.name||'')}:url;
             if(--left===0) done(out.filter(Boolean));
           };
           img.onerror=function(){ if(--left===0) done(out.filter(Boolean)); };
@@ -66987,9 +67099,9 @@ if(r.networkTouched||roleNetwork(r).length)return;
     var chat=linkedChat(rid);
     var msgs=chat.current?messages:(readBucket('msg',chat.cid)||[]);
     var me=chat.them, you=chat.me;
-    var body=(Array.isArray(msgs)?msgs:[]).filter(function(m){ return m.text && !m.error; })
+    var body=(Array.isArray(msgs)?msgs:[]).filter(function(m){ return (m.text||m.card) && !m.error; })
       .slice(-(n||20)).map(function(m){
-        return (m.role==='user'?you:me)+'：'+String(m.text).replace(/\s+/g,' ').slice(0,90);
+        return (m.role==='user'?you:me)+'：'+msgCtxText(m).replace(/\s+/g,' ').slice(0,120);
       }).join('\n');
     if(!body) return '';
     return '【对话记录】「'+you+'」是用户本人，「'+me+'」是你自己，两边不要弄反。\n'+body;
@@ -73623,13 +73735,9 @@ else data[pmk[1]]=mergeFrame107(pmk[1],data[pmk[1]],rr.slice(pmk[0].length).trim
         '<div class="wx-me-row" id="setMomCfg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="nm">朋友圈发布设置</span><span class="arr"></span></div>'+
         '<div class="wx-me-row" id="setBeauty"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span class="nm">聊天美化</span><span class="arr"></span></div>'+
       '</div>'+
-      '<div class="wx-me-group" style="margin:10px 0 0">'+
-        '<div class="wx-me-row" id="setTheme"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.7 1.8-1.6 0-.9-.5-1.3-.5-2.1 0-.8.7-1.5 1.7-1.5h1.7c1.6 0 2.9-1.2 2.9-3A8.9 8.9 0 0 0 12 3.5z"/><circle cx="8" cy="11.2" r="1" fill="currentColor" stroke="none"/><circle cx="10.2" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg></span><span class="nm">选择主题</span><span class="vdiv"></span><span class="sub">Tobi / 微信 / QQ</span><span class="arr"></span></div>'+
-      '</div>'+
       '<div class="warn">主接口在聊天设置里配置；这里可为朋友圈单独启用副 API。</div>');
     $('setMomCfg').onclick=openMomCfg;
     $('setBeauty').onclick=openBeauty;
-    $('setTheme').onclick=function(){ closeSheet(); try{ window.TobiChatSkin.pick(); }catch(e){ location.href='Tobi-选择主题.html?cur=tobi'; } };
   }
 
   // 消息列表会话长按菜单：置顶 / 取消置顶
@@ -78848,8 +78956,8 @@ controls109(body);
     var recent=[];
     try{
       var src=(Array.isArray(messages)?messages:[]);
-      recent=src.filter(function(m){return m&&(m.text||(m.voice&&m.voice.text));}).slice(-24).map(function(m){
-        return {谁:m.role==='user'?((settings.profile&&settings.profile.name)||settings.userName||'对方'):((r&&r.name)||'角色'),内容:String(m.text||(m.voice&&m.voice.text)||'').replace(/\s+/g,' ').slice(0,170)};
+      recent=src.filter(function(m){return m&&(m.text||m.card||(m.voice&&m.voice.text));}).slice(-24).map(function(m){
+        return {谁:m.role==='user'?((settings.profile&&settings.profile.name)||settings.userName||'对方'):((r&&r.name)||'角色'),内容:msgCtxText(m).replace(/\s+/g,' ').slice(0,170)};
       });
     }catch(e){}
     var mem=readBucket('mem',cid)||{};
@@ -96072,8 +96180,8 @@ var ib=!!XHS_IMG_BUSY[p.id];
         (_uidListen?('\n\n'+_uidListen):'')+
         (song.name?('\n此刻在听：「'+song.name+'」'+(song.artist?' · '+song.artist:'')):'')+
         (_rules?('\n\n'+_rules):'');
-      var recent=(Array.isArray(messages)?messages:[]).filter(function(m){ return m.text && !m.error && !m.pending; }).slice(-10)
-        .map(function(m){ return {role:(m.role==='user'?'user':'assistant'),content:String(m.text)}; });
+      var recent=(Array.isArray(messages)?messages:[]).filter(function(m){ return (m.text||m.card) && !m.error && !m.pending; }).slice(-10)
+        .map(function(m){ return {role:(m.role==='user'?'user':'assistant'),content:msgCtxText(m)}; });
       if(recent.length && recent[recent.length-1].role==='user' && recent[recent.length-1].content===text) recent.pop();
       var uContent=(qNow?('（回复对方刚才说的：「'+String(qNow.text).slice(0,60)+'」）'):'')+text;
       var apiMsgs=[{role:'system',content:sys}].concat(recent).concat([{role:'user',content:uContent}]);
@@ -97092,7 +97200,7 @@ var ib=!!XHS_IMG_BUSY[p.id];
     if(!msgs.length) return;
     var last = 0;
     try{ last = Number(localStorage.getItem(vdMemKey(rid,vid))||0) || 0; }catch(e){}
-    var pend = msgs.filter(function(m){ return (m.ts||0) > last && m.text && !m.err; });
+    var pend = msgs.filter(function(m){ return (m.ts||0) > last && (m.text||m.card) && !m.err; });
     if(!force && pend.length < 6) return;
     if(force && pend.length < 3) return;
     var lockKey = memDigestKey();
@@ -97992,8 +98100,8 @@ var ib=!!XHS_IMG_BUSY[p.id];
           (ctx.pageText?('\n这一页的内容大意：'+ctx.pageText):'')+
           (ctx.markText?('\n对方特别标注/记了笔记的地方：'+ctx.markText):'')+
           '\n用自然、口语、简短的话聊聊这份内容或这些标注，像陪在身边一起读。不要动作描写和旁白，只输出你要说的一句话，不要引号或解释。';
-        var recent=(Array.isArray(messages)?messages:[]).filter(function(m){ return m.text && !m.error && !m.pending; }).slice(-8)
-          .map(function(m){ return {role:(m.role==='user'?'user':'assistant'),content:String(m.text)}; });
+        var recent=(Array.isArray(messages)?messages:[]).filter(function(m){ return (m.text||m.card) && !m.error && !m.pending; }).slice(-8)
+          .map(function(m){ return {role:(m.role==='user'?'user':'assistant'),content:msgCtxText(m)}; });
         var usr=extraUserText?('对方刚说：'+extraUserText+'\n请回应，并结合当前读到的内容或标注。'):'请针对当前读到的内容或标注，说一句话。';
         var _readTok=convToken();
         callAPI([{role:'system',content:sys}].concat(recent).concat([{role:'user',content:usr}]),
@@ -114972,12 +115080,12 @@ if(PH_CLK_TIMER){clearInterval(PH_CLK_TIMER);PH_CLK_TIMER=null}clearGridRefresh(
       arr = br().messagesOf ? br().messagesOf(rid) : (br().messages || []);
     } catch (e) { arr = []; }
     arr = (arr || []).filter(function (m) {
-      return m && m.text && (m.role === 'user' || m.role === 'assistant') && !m.narr && !m.act && !m.sysNote;
+      return m && (m.text || m.card) && (m.role === 'user' || m.role === 'assistant') && !m.narr && !m.act && !m.sysNote;
     }).slice(-16);
     if (!arr.length) return '';
     return arr.map(function (m) {
       var who = m.role === 'user' ? meName('你') : name;
-      var t = String(m.text).replace(/\s+/g, ' ').slice(0, 90);
+      var t = msgCtxText(m).replace(/\s+/g, ' ').slice(0, 110);
       return who + '：' + t;
     }).join('\n');
   }
