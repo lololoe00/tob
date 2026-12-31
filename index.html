@@ -18612,6 +18612,8 @@ html[data-chat-skin="wechat"] #timeline .row.them .msg-stack>.bubble:not(.media-
 html[data-chat-skin="wechat"] #timeline .row.me .msg-stack>.bubble:not(.media-bubble){background:#95ec69;color:#111}
 html[data-chat-skin="qq"] #chatFoot #btnSend:not(.stop){background:#0099ff!important;box-shadow:none}
 html:is([data-chat-skin="qq"],[data-chat-skin="wechat"]) #chatFoot:has(+ :is(#wxsPlus,#qqsPlus).on){padding-bottom:7px}
+/* 微信加号面板打开时，底栏保持紧凑，不再额外垫高 */
+html[data-chat-skin="wechat"] #chatFoot:has(+ #wxsPlus.on){padding-bottom:6px}
 html:not([data-chat-skin="qq"]) #chatHdr .qqs-hdbtn{display:none!important}
 html[data-chat-skin="qq"] #timeline .qdec-av-art{font-size:15px}
 html:is([data-chat-skin="qq"],[data-chat-skin="wechat"]) #timeline .chat-card.money:is(.rp,.tr){margin:0}
@@ -19093,18 +19095,18 @@ html[data-chat-skin="wechat"] #timeline .row.me .bubble{background:#95ec69;color
 html[data-chat-skin="wechat"] #timeline .row.them .bubble:not(.voice):not(.photo):not(.typing):not(.media-bubble)::before{content:'';position:absolute;left:-4.5px;top:13px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:1.5px;z-index:0}
 html[data-chat-skin="wechat"] #timeline .row.me .bubble:not(.voice):not(.photo):not(.typing):not(.media-bubble)::before{content:'';position:absolute;right:-4.5px;top:13px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:1.5px;z-index:0}
 html[data-chat-skin="wechat"] #timeline .row .bubble>*{position:relative;z-index:1}
-html[data-chat-skin="wechat"] #chatFoot{background:#f7f7f7;border-top:0;border-radius:0;box-shadow:none;margin:0;padding:8px 8px calc(10px + var(--safe-b));display:flex!important;align-items:center;gap:6px}
+html[data-chat-skin="wechat"] #chatFoot{background:#f7f7f7;border-top:0;border-radius:0;box-shadow:none;margin:0;padding:6px 8px calc(6px + var(--safe-b));display:flex!important;align-items:center;gap:5px;min-height:0}
 html[data-chat-skin="wechat"] #chatFoot::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(0,0,0,.07);transform:scaleY(.6);pointer-events:none}
 html[data-chat-skin="wechat"] #chatFoot{position:relative}
-html[data-chat-skin="wechat"] #chatFoot .tool{flex:none;width:36px;height:38px;border-radius:8px;background:transparent!important;color:#181818!important;border:0;box-shadow:none;display:grid;place-items:center;padding:0}
+html[data-chat-skin="wechat"] #chatFoot .tool{flex:none;width:34px;height:36px;border-radius:8px;background:transparent!important;color:#181818!important;border:0;box-shadow:none;display:grid;place-items:center;padding:0}
 html[data-chat-skin="wechat"] #chatFoot .tool svg{width:25px;height:25px}
 html[data-chat-skin="wechat"] #chatFoot .tool:active{background:rgba(0,0,0,.06)!important}
 html[data-chat-skin="wechat"] #chatFoot #btnVoice{order:1}
-html[data-chat-skin="wechat"] #chatFoot #input{order:2;flex:1;min-width:0;height:38px;min-height:38px;max-height:38px;padding:0 10px;border:0;border-radius:7px;background:#fff;color:#111;font-size:15.5px;line-height:38px;resize:none;box-shadow:none;font-family:inherit}
+html[data-chat-skin="wechat"] #chatFoot #input{order:2;flex:1;min-width:0;height:36px;min-height:36px;max-height:36px;padding:0 10px;border:0;border-radius:7px;background:#fff;color:#111;font-size:15px;line-height:36px;resize:none;box-shadow:none;font-family:inherit}
 html[data-chat-skin="wechat"] #chatFoot #input::placeholder{color:#b2b2b2}
 html[data-chat-skin="wechat"] #chatFoot #btnSticker{order:3;width:32px;color:#5b5b5b!important}
 html[data-chat-skin="wechat"] #chatFoot #btnPlus{order:4}
-html[data-chat-skin="wechat"] #chatFoot #btnSend{order:5;flex:none;width:auto;min-width:54px;height:36px;padding:0 12px;border-radius:7px;background:#07c160!important;color:#fff!important;display:grid;place-items:center;border:0;box-shadow:none;font-size:14px;font-weight:600;letter-spacing:.5px}
+html[data-chat-skin="wechat"] #chatFoot #btnSend{order:5;flex:none;width:auto;min-width:50px;height:34px;padding:0 11px;border-radius:7px;background:#07c160!important;color:#fff!important;display:grid;place-items:center;border:0;box-shadow:none;font-size:13.5px;font-weight:600;letter-spacing:.5px}
 html[data-chat-skin="wechat"] #chatFoot #btnSend svg{display:none}
 html[data-chat-skin="wechat"] #chatFoot #btnSend::after{content:'发送';display:block;line-height:1}
 html[data-chat-skin="wechat"] #chatFoot #btnSend.stop::after{content:'中断'}
@@ -28422,7 +28424,7 @@ var a=String(r.originalAvatar122!==undefined?r.originalAvatar122:r.avatar||'').t
     try{ if(localStorage.getItem('chat.imgHint.v1')==='1') return; }catch(e){ return; }
     try{ localStorage.setItem('chat.imgHint.v1','1'); }catch(e){}
     setTimeout(function(){
-      try{ toast('TA 想发照片，但还没配图像接口：设置 → 图像生成'); }catch(e){}
+      try{ toast('TA 想发照片，但还没配图像接口：设置 → 图像生成 API'); }catch(e){}
     }, 700);
   }
   // 给一条消息异步配图：没配图像接口就静默跳过，只留配文，不影响聊天
@@ -28544,7 +28546,7 @@ var a=String(r.originalAvatar122!==undefined?r.originalAvatar122:r.avatar||'').t
   // 生成失败后点占位块：先摘掉失败态，再走「再拍一版」的完整流程（保留旧版本、错误文案可读）
   function photoRetryMsg(m){
     if(!m) return false;
-    if(typeof igcAiReady!=='function' || !igcAiReady()){ toast('还没配图像接口：设置 → 图像生成'); return false; }
+    if(typeof igcAiReady!=='function' || !igcAiReady()){ toast('还没配图像接口：设置 → 图像生成 API'); return false; }
     if(!String(m.imgPrompt||'').trim()){ toast('这条没存下生成描述，重拍不了'); return false; }
     m.imgLoading=false; m.imgFail=false; m.imgErr='';
     try{ saveMessages(); }catch(e){}
@@ -28593,7 +28595,7 @@ var a=String(r.originalAvatar122!==undefined?r.originalAvatar122:r.avatar||'').t
     if(!m) return;
     if(m.imgLoading && !_force){ toast('正在拍，稍等'); return; }
     if(!String(m.imgPrompt||'').trim()){ toast('这条没存下生成描述，重拍不了'); return; }
-    if(typeof igcAiReady!=='function' || !igcAiReady()){ toast('还没配图像接口：设置 → 图像生成'); return; }
+    if(typeof igcAiReady!=='function' || !igcAiReady()){ toast('还没配图像接口：设置 → 图像生成 API'); return; }
     var tok=(m._phTok=(m._phTok||0)+1);   // 作废这条消息上还在等的旧请求，避免旧超时把新结果顶掉
     m._phStaleShown=false;
     var had=photoVars(m).length;
@@ -28614,7 +28616,8 @@ var a=String(r.originalAvatar122!==undefined?r.originalAvatar122:r.avatar||'').t
       toast('这张没拍成：等太久没返回');
     }, IMG_WAIT_MS+40000);
     function fin(){ if(_pgDone) return false; _pgDone=true; clearTimeout(guard); return true; }
-    aiGenImage(String(m.imgPrompt),'1024x1024', roleImgOpts(m.rid||settings.curRoleId)).then(function(url){
+    var _imgOpts=m.userAi?{noLock:true,noRef:true}:roleImgOpts(m.rid||settings.curRoleId);
+    aiGenImage(String(m.imgPrompt),'1024x1024', _imgOpts).then(function(url){
       if(tok!==m._phTok) return;
       if(!url) throw new Error('接口没返回图片');
       if(!fin()) return;
@@ -42129,7 +42132,7 @@ if(CT==='kin'||CT==='shop')card.classList.add(CT+'107');      if(CT==='bili'){
               try{ photoRetryMsg(m); }catch(_){}
             };
           } else {
-            ph.textContent='正在拍照…';
+            ph.textContent=(m.imgMode==='ai'&&m.userAi)?'正在生成图片…':'正在拍照…';
           }
           media.appendChild(ph);
         }
@@ -57443,7 +57446,7 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
   // 聊天发照片：真实照片 / AI 提示词照片 / 文字图
   // 提示词与文字图合并成一块，用「启用真实 AI 生图」开关切换（关=文字图，开=AI 图）
   var CP_STATE={mode:'photo', ai:false, img:'', text:''};
-  function chatTextImage(text,aiMode){
+  function chatTextImage(text){
     var cv=document.createElement('canvas'); cv.width=800; cv.height=800;
     var ctx=cv.getContext('2d');
     var g=ctx.createLinearGradient(0,0,800,800);
@@ -57462,8 +57465,8 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
     ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillStyle='rgba(255,255,255,.55)';
     ctx.font='500 22px system-ui,-apple-system,sans-serif';
-    ctx.fillText(aiMode?'AI 生图 · 提示词':'文字图', 400, 96);
-    var body=String(text||'').trim() || (aiMode?'（未填写提示词）':'');
+    ctx.fillText('文字图', 400, 96);
+    var body=String(text||'').trim();
     ctx.fillStyle='rgba(255,255,255,.95)';
     ctx.font='600 40px system-ui,-apple-system,sans-serif';
     var maxW=620, lines=[], line='';
@@ -57479,7 +57482,7 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
     lines.forEach(function(L,i){ ctx.fillText(L,400,startY+i*lh); });
     ctx.fillStyle='rgba(255,255,255,.4)';
     ctx.font='400 20px system-ui,-apple-system,sans-serif';
-    ctx.fillText(aiMode?'（生图接口待接入 · 当前为提示词占位图）':'小手机 · 文字图', 400, 720);
+    ctx.fillText('小手机 · 文字图', 400, 720);
     return cv.toDataURL('image/jpeg',0.86);
   }
   /* 给小焦糖发文件：文本类直接读文字，图片直接走读图（多模态/识图） */
@@ -57547,6 +57550,8 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
       var li=$('cpLinkIn'); if(li && li.value.trim()) s.img=li.value.trim();
     }
     function draw(){
+      var aiReady=false;
+      try{ aiReady=!!(typeof igcAiReady==='function' && igcAiReady()); }catch(e){}
       var tabs='<div class="igc-tabs cp-tabs">'+
         '<button class="igc-tab'+(s.mode==='photo'?' on':'')+'" data-cpm="photo" type="button">真实照片</button>'+
         '<button class="igc-tab'+(s.mode==='prompt'?' on':'')+'" data-cpm="prompt" type="button">AI 提示词</button>'+
@@ -57564,7 +57569,11 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
           '<div class="cp-swrow"><div class="cp-swlab"><b>启用真实 AI 生图</b>'+
             '<small>关闭 → 发文字图；开启 → 按提示词生成真实 AI 图</small></div>'+
             '<span class="sw'+(s.ai?' on':'')+'" id="cpAiSw"></span></div>'+
-          (s.ai?'<div class="warn" style="margin-top:8px">生图接口尚未接入，当前先发一张带提示词的占位图；提示词会随消息保存，接入后可直接换成真实 AI 图。</div>':'');
+          (s.ai
+            ? (aiReady
+                ? '<div class="hint" style="margin-top:8px">已接入图像 API：发送后会调用「图像生成 API」真实生图；失败可直接点聊天里的照片重试。</div>'
+                : '<div class="warn" style="margin-top:8px">还没配置图像 API：请到「设置 → 图像生成 API」填写；也可以关闭「启用真实 AI 生图」改发文字图。</div>')
+            : '');
       }
       openSheet('<h3>发照片</h3>'+tabs+media+
         '<div class="actions"><button class="btn ghost" id="cpCancel" type="button">取消</button>'+
@@ -57593,11 +57602,19 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
         }else{
           var tx=String(s.text||'').trim();
           if(!tx){ toast(s.ai?'先写一段 AI 生图提示词':'先写文字图内容'); return; }
-          img=chatTextImage(tx,s.ai);
-          if(s.ai) prompt=tx;
+          if(s.ai){
+            if(typeof igcAiReady!=='function' || !igcAiReady()){ toast('还没配置图像 API：设置 → 图像生成 API'); return; }
+            prompt=tx;
+          }else{
+            img=chatTextImage(tx);
+          }
         }
         var m={ id:uid(), role:'user', text:'', img:img, photo:true, ts:Date.now(), localOnly:true };
-        if(prompt) m.aiPrompt=prompt;
+        var aiPhoto=!!(s.mode==='prompt'&&s.ai);
+        if(prompt){
+          m.aiPrompt=prompt;
+          if(aiPhoto){ m.imgPrompt=prompt; m.userAi=true; m.imgLoading=true; m.imgAt=Date.now(); }
+        }
         if(s.mode!=='photo'){
           m.imgMode=s.ai?'ai':'text';
           // 文字图把图上的字一起存下来：模型看不到图，靠这段文字才知道对方发了什么
@@ -57606,7 +57623,12 @@ else if(el.classList.contains('pr-item')){var show=(el.textContent+(cat?cat.text
         pushMessage(m); render(); scrollDown(); closeSheet();
         try{ markUserActive(); }catch(e){}
         try{ updateSend(); }catch(e){}
-        toast('照片已发出');
+        if(aiPhoto){
+          toast('正在生成图片…');
+          try{ photoRegen(m, false, true); }catch(e){ toast('生图失败：'+String((e&&e.message)||e).slice(0,40)); }
+        }else{
+          toast('照片已发出');
+        }
         // 和发文字一样进入「排队 → 自动回复」流程：不开自动回复时，发送键会亮，
         // 用户再按一下也能上传；以前图片消息没有排队标记，发完就彻底没有下文了。
         try{ scheduleAutoFlush(); }catch(e){}
